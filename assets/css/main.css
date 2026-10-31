@@ -18,6 +18,12 @@
 @import url("./components/doctors.css");
 @import url("./components/gallery.css");
 @import url("./components/services.css");
+@import url("./components/service-catalog.css");
+@import url("./components/service-content.css");
+@import url("./components/service-related.css");
+@import url("./components/service-extras.css");
+@import url("./components/service-field.css");
+@import url("./components/landing-shared.css");
 @import url("./components/stages.css");
 @import url("./components/prices.css");
 @import url("./components/promotions.css");

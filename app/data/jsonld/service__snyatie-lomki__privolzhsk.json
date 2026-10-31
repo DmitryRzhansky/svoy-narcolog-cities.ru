@@ -1,0 +1,37 @@
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "Снятие ломки в Приволжске",
+  "description": "Снятие ломки в Приволжске — отдельный этап лечения абстинентного состояния, а не весь курс лечения зависимости. Где его проводить, дома или в палате, решают после оценки рисков.",
+  "url": "https://svoy-narcolog.ru/uslugi/snyatie-lomki/oblast/privolzhsk/",
+  "inLanguage": "ru-RU",
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Главная",
+        "item": "https://svoy-narcolog.ru/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Услуги",
+        "item": "https://svoy-narcolog.ru/uslugi/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Снятие ломки",
+        "item": "https://svoy-narcolog.ru/uslugi/snyatie-lomki/oblast/privolzhsk/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Приволжск",
+        "item": "https://svoy-narcolog.ru/uslugi/snyatie-lomki/oblast/privolzhsk/"
+      }
+    ]
+  }
+}

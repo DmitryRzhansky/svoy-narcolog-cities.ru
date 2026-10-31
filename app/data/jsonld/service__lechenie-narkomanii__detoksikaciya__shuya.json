@@ -1,0 +1,37 @@
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "Детоксикация от наркотиков в Шуе",
+  "description": "Детоксикация от наркотиков в Шуе. Снятие ломки — отдельный этап лечения абстинентного состояния, а не весь курс лечения зависимости. Где его проводить, дома или в палате, решают после оценки рисков.",
+  "url": "https://svoy-narcolog.ru/uslugi/lechenie-narkomanii/detoksikaciya/oblast/shuya/",
+  "inLanguage": "ru-RU",
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Главная",
+        "item": "https://svoy-narcolog.ru/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Услуги",
+        "item": "https://svoy-narcolog.ru/uslugi/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Лечение наркомании",
+        "item": "https://svoy-narcolog.ru/uslugi/lechenie-narkomanii/oblast/shuya/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Шуя",
+        "item": "https://svoy-narcolog.ru/uslugi/lechenie-narkomanii/detoksikaciya/oblast/shuya/"
+      }
+    ]
+  }
+}

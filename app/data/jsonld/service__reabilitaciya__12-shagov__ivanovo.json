@@ -1,0 +1,37 @@
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "Реабилитация по программе «12 шагов» в Иванове",
+  "description": "Реабилитация по программе «12 шагов» в Иванове. Уточните формат встреч, правила участия и сочетание программы с медицинской помощью.",
+  "url": "https://svoy-narcolog.ru/uslugi/reabilitaciya/12-shagov/",
+  "inLanguage": "ru-RU",
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Главная",
+        "item": "https://svoy-narcolog.ru/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Услуги",
+        "item": "https://svoy-narcolog.ru/uslugi/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Реабилитация",
+        "item": "https://svoy-narcolog.ru/uslugi/reabilitaciya/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Иваново",
+        "item": "https://svoy-narcolog.ru/uslugi/reabilitaciya/12-shagov/"
+      }
+    ]
+  }
+}

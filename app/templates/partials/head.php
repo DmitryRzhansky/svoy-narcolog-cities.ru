@@ -1,0 +1,54 @@
+<?php
+if (!defined('SITE_RENDERING')) {
+    http_response_code(404);
+    exit;
+}
+$headEscape = static function ($value): string {
+    return htmlspecialchars(is_scalar($value) ? (string) $value : '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+};
+?>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="yandex-verification" content="e52bf91dcdfc8ce1">
+    <meta name="google-site-verification" content="yCi9iWCC5wzStGNC5Ev62zSTNNNmQkoJSesGzlP1YvE">
+    <meta name="google-site-verification" content="aCqbwEOm7s7u3tb_JInM-P9Cx8lxqGPysd2LHeRcYpE">
+    <title><?= $headEscape($page['title'] ?? '') ?></title>
+    <meta name="description" content="<?= $headEscape($page['description'] ?? '') ?>">
+    <link rel="canonical" href="<?= $headEscape($page['canonical'] ?? '') ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Свой нарколог">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="<?= $headEscape($page['og_title'] ?? '') ?>">
+    <meta property="og:description" content="<?= $headEscape($page['og_description'] ?? '') ?>">
+    <meta property="og:url" content="<?= $headEscape($page['og_url'] ?? '') ?>">
+    <meta property="og:image" content="https://svoy-narcolog.ru/assets/images/logo-mark.png">
+    <meta property="og:image:secure_url" content="https://svoy-narcolog.ru/assets/images/logo-mark.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="354">
+    <meta property="og:image:height" content="458">
+    <meta property="og:image:alt" content="Свой нарколог">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= $headEscape($page['twitter_title'] ?? '') ?>">
+    <meta name="twitter:description" content="<?= $headEscape($page['twitter_description'] ?? '') ?>">
+    <meta name="twitter:image" content="https://svoy-narcolog.ru/assets/images/logo-mark.png">
+    <meta name="twitter:image:alt" content="Свой нарколог">
+    <link rel="icon" href="<?= $headEscape($page['icon_href'] ?? '') ?>" type="image/png">
+    <link rel="stylesheet" href="<?= $headEscape($page['stylesheet_href'] ?? '') ?>">
+    <script type="application/ld+json">
+<?php readfile($jsonLdFile); echo "\r\n"; ?>
+    </script>
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113058828', 'ym');
+
+      ym(113058828, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/113058828" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+    <script src="//cdn.callibri.ru/callibri.js" type="text/javascript" charset="utf-8" defer></script>

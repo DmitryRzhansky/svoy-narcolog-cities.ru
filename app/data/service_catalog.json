@@ -1,0 +1,398 @@
+[
+  {
+    "category": "drug_treatment",
+    "title": "Лечение наркомании",
+    "services": [
+      {
+        "service_name": "Лечение наркомании",
+        "slug": "lechenie-narkomanii",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/"
+      },
+      {
+        "service_name": "Лечение наркомании в стационаре",
+        "slug": "lechenie-narkomanii/v-stacionare",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/v-stacionare/"
+      },
+      {
+        "service_name": "Лечение наркомании на дому",
+        "slug": "lechenie-narkomanii/na-domu",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/na-domu/"
+      },
+      {
+        "service_name": "Амбулаторное лечение наркомании",
+        "slug": "lechenie-narkomanii/ambulatorno",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/ambulatorno/"
+      },
+      {
+        "service_name": "Медикаментозное лечение наркомании",
+        "slug": "lechenie-narkomanii/medikamentoznoe",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/medikamentoznoe/"
+      },
+      {
+        "service_name": "Детоксикация от наркотиков",
+        "slug": "lechenie-narkomanii/detoksikaciya",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/detoksikaciya/"
+      },
+      {
+        "service_name": "УБОД",
+        "slug": "lechenie-narkomanii/detoksikaciya/ubod",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/detoksikaciya/ubod/"
+      },
+      {
+        "service_name": "Капельница при наркотической интоксикации",
+        "slug": "lechenie-narkomanii/detoksikaciya/kapelnica",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/detoksikaciya/kapelnica/"
+      },
+      {
+        "service_name": "Лечение героиновой зависимости",
+        "slug": "lechenie-narkomanii/geroin",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/geroin/"
+      },
+      {
+        "service_name": "Лечение метадоновой зависимости",
+        "slug": "lechenie-narkomanii/metadon",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/metadon/"
+      },
+      {
+        "service_name": "Лечение мефедроновой зависимости",
+        "slug": "lechenie-narkomanii/mefedron",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/mefedron/"
+      },
+      {
+        "service_name": "Лечение кокаиновой зависимости",
+        "slug": "lechenie-narkomanii/kokain",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/kokain/"
+      },
+      {
+        "service_name": "Лечение амфетаминовой зависимости",
+        "slug": "lechenie-narkomanii/amfetamin",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/amfetamin/"
+      },
+      {
+        "service_name": "Лечение метамфетаминовой зависимости",
+        "slug": "lechenie-narkomanii/metamfetamin",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/metamfetamin/"
+      },
+      {
+        "service_name": "Лечение зависимости от спайса",
+        "slug": "lechenie-narkomanii/spajs",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/spajs/"
+      },
+      {
+        "service_name": "Лечение зависимости от гашиша",
+        "slug": "lechenie-narkomanii/gashish",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/gashish/"
+      },
+      {
+        "service_name": "Лечение зависимости от марихуаны",
+        "slug": "lechenie-narkomanii/marihuana",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/marihuana/"
+      },
+      {
+        "service_name": "Лечение зависимости от солей",
+        "slug": "lechenie-narkomanii/soli",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/soli/"
+      },
+      {
+        "service_name": "Лечение зависимости от Альфа-PVP",
+        "slug": "lechenie-narkomanii/alfa-pvp",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/alfa-pvp/"
+      },
+      {
+        "service_name": "Лечение зависимости от бутирата",
+        "slug": "lechenie-narkomanii/butirat",
+        "category": "drug_treatment",
+        "url": "/uslugi/lechenie-narkomanii/butirat/"
+      }
+    ]
+  },
+  {
+    "category": "decoding",
+    "title": "Раскодирование",
+    "services": [
+      {
+        "service_name": "Раскодирование",
+        "slug": "kodirovanie/raskodirovanie",
+        "category": "decoding",
+        "url": "/uslugi/kodirovanie/raskodirovanie/"
+      },
+      {
+        "service_name": "Раскодирование от Эспераля",
+        "slug": "kodirovanie/raskodirovanie/esperal",
+        "category": "decoding",
+        "url": "/uslugi/kodirovanie/raskodirovanie/esperal/"
+      },
+      {
+        "service_name": "Раскодирование от Аквилонга",
+        "slug": "kodirovanie/raskodirovanie/akvilong",
+        "category": "decoding",
+        "url": "/uslugi/kodirovanie/raskodirovanie/akvilong/"
+      },
+      {
+        "service_name": "Раскодирование от Алгоминала",
+        "slug": "kodirovanie/raskodirovanie/algominal",
+        "category": "decoding",
+        "url": "/uslugi/kodirovanie/raskodirovanie/algominal/"
+      },
+      {
+        "service_name": "Раскодирование от дисульфирама",
+        "slug": "kodirovanie/raskodirovanie/disulfiram",
+        "category": "decoding",
+        "url": "/uslugi/kodirovanie/raskodirovanie/disulfiram/"
+      },
+      {
+        "service_name": "Раскодирование от налтрексона",
+        "slug": "kodirovanie/raskodirovanie/naltrekson",
+        "category": "decoding",
+        "url": "/uslugi/kodirovanie/raskodirovanie/naltrekson/"
+      },
+      {
+        "service_name": "Раскодирование от Вивитрола",
+        "slug": "kodirovanie/raskodirovanie/vivitrol",
+        "category": "decoding",
+        "url": "/uslugi/kodirovanie/raskodirovanie/vivitrol/"
+      },
+      {
+        "service_name": "Раскодирование от Торпедо",
+        "slug": "kodirovanie/raskodirovanie/torpedo",
+        "category": "decoding",
+        "url": "/uslugi/kodirovanie/raskodirovanie/torpedo/"
+      }
+    ]
+  },
+  {
+    "category": "withdrawal",
+    "title": "Снятие ломки",
+    "services": [
+      {
+        "service_name": "Снятие ломки",
+        "slug": "snyatie-lomki",
+        "category": "withdrawal",
+        "url": "/uslugi/snyatie-lomki/"
+      },
+      {
+        "service_name": "Снятие ломки на дому",
+        "slug": "snyatie-lomki/na-domu",
+        "category": "withdrawal",
+        "url": "/uslugi/snyatie-lomki/na-domu/"
+      },
+      {
+        "service_name": "Снятие ломки в стационаре",
+        "slug": "snyatie-lomki/v-stacionare",
+        "category": "withdrawal",
+        "url": "/uslugi/snyatie-lomki/v-stacionare/"
+      }
+    ]
+  },
+  {
+    "category": "alcohol_treatment",
+    "title": "Лечение алкоголизма",
+    "services": [
+      {
+        "service_name": "Лечение алкоголизма",
+        "slug": "lechenie-alkogolizma",
+        "category": "alcohol_treatment",
+        "url": "/uslugi/lechenie-alkogolizma/"
+      },
+      {
+        "service_name": "Лечение алкоголизма на дому",
+        "slug": "lechenie-alkogolizma/na-domu",
+        "category": "alcohol_treatment",
+        "url": "/uslugi/lechenie-alkogolizma/na-domu/"
+      },
+      {
+        "service_name": "Лечение алкоголизма в стационаре",
+        "slug": "lechenie-alkogolizma/v-stacionare",
+        "category": "alcohol_treatment",
+        "url": "/uslugi/lechenie-alkogolizma/v-stacionare/"
+      },
+      {
+        "service_name": "Амбулаторное лечение алкоголизма",
+        "slug": "lechenie-alkogolizma/ambulatorno",
+        "category": "alcohol_treatment",
+        "url": "/uslugi/lechenie-alkogolizma/ambulatorno/"
+      },
+      {
+        "service_name": "Лечение женского алкоголизма",
+        "slug": "lechenie-alkogolizma/zhenskij-alkogolizm",
+        "category": "alcohol_treatment",
+        "url": "/uslugi/lechenie-alkogolizma/zhenskij-alkogolizm/"
+      },
+      {
+        "service_name": "Лечение мужского алкоголизма",
+        "slug": "lechenie-alkogolizma/muzhskoj-alkogolizm",
+        "category": "alcohol_treatment",
+        "url": "/uslugi/lechenie-alkogolizma/muzhskoj-alkogolizm/"
+      },
+      {
+        "service_name": "Лечение пивного алкоголизма",
+        "slug": "lechenie-alkogolizma/pivnoj-alkogolizm",
+        "category": "alcohol_treatment",
+        "url": "/uslugi/lechenie-alkogolizma/pivnoj-alkogolizm/"
+      },
+      {
+        "service_name": "Лечение хронического алкоголизма",
+        "slug": "lechenie-alkogolizma/hronicheskij-alkogolizm",
+        "category": "alcohol_treatment",
+        "url": "/uslugi/lechenie-alkogolizma/hronicheskij-alkogolizm/"
+      },
+      {
+        "service_name": "Лечение алкоголизма у пожилых",
+        "slug": "lechenie-alkogolizma/u-pozhilyh",
+        "category": "alcohol_treatment",
+        "url": "/uslugi/lechenie-alkogolizma/u-pozhilyh/"
+      },
+      {
+        "service_name": "Лечение алкоголизма без кодирования",
+        "slug": "lechenie-alkogolizma/bez-kodirovaniya",
+        "category": "alcohol_treatment",
+        "url": "/uslugi/lechenie-alkogolizma/bez-kodirovaniya/"
+      },
+      {
+        "service_name": "Лечение подросткового алкоголизма",
+        "slug": "lechenie-alkogolizma/podrostkovyj",
+        "category": "alcohol_treatment",
+        "url": "/uslugi/lechenie-alkogolizma/podrostkovyj/"
+      },
+      {
+        "service_name": "Лечение алкогольного делирия",
+        "slug": "lechenie-alkogolizma/alkogolnyj-delirij",
+        "category": "alcohol_treatment",
+        "url": "/uslugi/lechenie-alkogolizma/alkogolnyj-delirij/"
+      }
+    ]
+  },
+  {
+    "category": "diagnostics",
+    "title": "Диагностика зависимостей",
+    "services": [
+      {
+        "service_name": "Диагностика зависимостей",
+        "slug": "diagnostika",
+        "category": "diagnostics",
+        "url": "/uslugi/diagnostika/"
+      },
+      {
+        "service_name": "Анализы на наркотики",
+        "slug": "diagnostika/analizy-na-narkotiki",
+        "category": "diagnostics",
+        "url": "/uslugi/diagnostika/analizy-na-narkotiki/"
+      }
+    ]
+  },
+  {
+    "category": "toxicomania",
+    "title": "Лечение токсикомании",
+    "services": [
+      {
+        "service_name": "Лечение токсикомании",
+        "slug": "drugie-zavisimosti/toksikomaniya",
+        "category": "toxicomania",
+        "url": "/uslugi/drugie-zavisimosti/toksikomaniya/"
+      }
+    ]
+  },
+  {
+    "category": "medication_dependence",
+    "title": "Помощь при лекарственной зависимости",
+    "services": [
+      {
+        "service_name": "Лечение лекарственной зависимости",
+        "slug": "drugie-zavisimosti/lekarstvennaya",
+        "category": "medication_dependence",
+        "url": "/uslugi/drugie-zavisimosti/lekarstvennaya/"
+      },
+      {
+        "service_name": "Лечение зависимости от бензодиазепинов",
+        "slug": "drugie-zavisimosti/lekarstvennaya/benzodiazepiny",
+        "category": "medication_dependence",
+        "url": "/uslugi/drugie-zavisimosti/lekarstvennaya/benzodiazepiny/"
+      },
+      {
+        "service_name": "Лечение зависимости от феназепама",
+        "slug": "drugie-zavisimosti/lekarstvennaya/fenazepam",
+        "category": "medication_dependence",
+        "url": "/uslugi/drugie-zavisimosti/lekarstvennaya/fenazepam/"
+      },
+      {
+        "service_name": "Лечение зависимости от габапентина",
+        "slug": "drugie-zavisimosti/lekarstvennaya/gabapentin",
+        "category": "medication_dependence",
+        "url": "/uslugi/drugie-zavisimosti/lekarstvennaya/gabapentin/"
+      },
+      {
+        "service_name": "Лечение зависимости от кодеина",
+        "slug": "drugie-zavisimosti/lekarstvennaya/kodein",
+        "category": "medication_dependence",
+        "url": "/uslugi/drugie-zavisimosti/lekarstvennaya/kodein/"
+      },
+      {
+        "service_name": "Лечение зависимости от прегабалина",
+        "slug": "drugie-zavisimosti/lekarstvennaya/pregabalin",
+        "category": "medication_dependence",
+        "url": "/uslugi/drugie-zavisimosti/lekarstvennaya/pregabalin/"
+      },
+      {
+        "service_name": "Лечение зависимости от трамадола",
+        "slug": "drugie-zavisimosti/lekarstvennaya/tramadol",
+        "category": "medication_dependence",
+        "url": "/uslugi/drugie-zavisimosti/lekarstvennaya/tramadol/"
+      }
+    ]
+  },
+  {
+    "category": "rehabilitation",
+    "title": "Реабилитация",
+    "services": [
+      {
+        "service_name": "Реабилитация при зависимости",
+        "slug": "reabilitaciya",
+        "category": "rehabilitation",
+        "url": "/uslugi/reabilitaciya/"
+      },
+      {
+        "service_name": "Реабилитация по программе «12 шагов»",
+        "slug": "reabilitaciya/12-shagov",
+        "category": "rehabilitation",
+        "url": "/uslugi/reabilitaciya/12-shagov/"
+      },
+      {
+        "service_name": "Реабилитация после лечения алкогольной зависимости",
+        "slug": "reabilitaciya/alkogolizm",
+        "category": "rehabilitation",
+        "url": "/uslugi/reabilitaciya/alkogolizm/"
+      },
+      {
+        "service_name": "Реабилитация после употребления наркотиков",
+        "slug": "reabilitaciya/narkomaniya",
+        "category": "rehabilitation",
+        "url": "/uslugi/reabilitaciya/narkomaniya/"
+      },
+      {
+        "service_name": "Ресоциализация после лечения зависимости",
+        "slug": "reabilitaciya/resocializaciya",
+        "category": "rehabilitation",
+        "url": "/uslugi/reabilitaciya/resocializaciya/"
+      }
+    ]
+  }
+]

@@ -1,0 +1,108 @@
+{
+  "provider": "OSRM public routing service",
+  "profile": "driving",
+  "rechecked_on_utc_date": "2026-10-31",
+  "origin": {
+    "label": "ул. Жиделёва, 21, Иваново",
+    "latitude": 57.011084,
+    "longitude": 40.967878,
+    "note": "OSRM привязывает исходную точку к ближайшей дороге; при первом расчёте привязка была 57.011086, 40.967952."
+  },
+  "planning_range_method": "±15% от расчётной длительности OSRM; это не данные о пробках и не обещание времени приезда специалиста.",
+  "destination_method": "Для городов за пределами Иванова взята первая точка построенного маршрута внутри соответствующего контура населённого пункта OSM.",
+  "boundary_source": "https://nominatim.openstreetmap.org/lookup?format=jsonv2&osm_ids=R389790,R3443011,R3442996,R3443000,R3443018,R3443027&polygon_geojson=1",
+  "cities": {
+    "ivanovo": {
+      "status": "origin_inside_city",
+      "captured_at_utc": "2026-10-31T20:59:11.749Z",
+      "osm_relation": "https://www.openstreetmap.org/relation/389790",
+      "note": "Исходная точка уже внутри контура Иванова; нулевой маршрут не является оценкой времени до адреса клиента.",
+      "request_url": "https://router.project-osrm.org/route/v1/driving/40.967878,57.011084;40.967878,57.011084?overview=false&steps=false&alternatives=true"
+    },
+    "shuya": {
+      "status": "estimated",
+      "latitude": 56.861846,
+      "longitude": 41.322303,
+      "distance_km": 29.3,
+      "duration_minutes": 35.6,
+      "planning_minutes": [
+        30.3,
+        41.0
+      ],
+      "osm_relation": "https://www.openstreetmap.org/relation/3443011",
+      "endpoint_note": "Первая маршрутная точка внутри контура; дорога OSM без названия.",
+      "captured_at_utc": "2026-10-31T20:59:12.145Z",
+      "request_url": "https://router.project-osrm.org/route/v1/driving/40.967878,57.011084;41.322303,56.861846?overview=false&steps=false&alternatives=true"
+    },
+    "kineshma": {
+      "status": "estimated",
+      "latitude": 57.422307,
+      "longitude": 42.083559,
+      "distance_km": 99.83,
+      "duration_minutes": 88.7,
+      "planning_minutes": [
+        75.4,
+        102.0
+      ],
+      "osm_relation": "https://www.openstreetmap.org/relation/3442996",
+      "endpoint_note": "Первая маршрутная точка внутри контура, подъезд по 24К-111.",
+      "captured_at_utc": "2026-10-31T20:59:12.536Z",
+      "request_url": "https://router.project-osrm.org/route/v1/driving/40.967878,57.011084;42.083559,57.422307?overview=false&steps=false&alternatives=true"
+    },
+    "kokhma": {
+      "status": "estimated",
+      "latitude": 56.942363,
+      "longitude": 41.059912,
+      "distance_km": 10.56,
+      "duration_minutes": 14.9,
+      "planning_minutes": [
+        12.6,
+        17.1
+      ],
+      "osm_relation": "https://www.openstreetmap.org/relation/3443000",
+      "endpoint_note": "Первая маршрутная точка внутри контура, подъезд по Ивановской улице.",
+      "captured_at_utc": "2026-10-31T20:59:12.911Z",
+      "request_url": "https://router.project-osrm.org/route/v1/driving/40.967878,57.011084;41.059912,56.942363?overview=false&steps=false&alternatives=true"
+    },
+    "furmanov": {
+      "status": "estimated",
+      "latitude": 57.234548,
+      "longitude": 41.137748,
+      "distance_km": 30.76,
+      "duration_minutes": 30.3,
+      "planning_minutes": [
+        25.8,
+        34.8
+      ],
+      "osm_relation": "https://www.openstreetmap.org/relation/3443018",
+      "endpoint_note": "Первая маршрутная точка внутри контура, подъезд по Большой Фурмановской улице.",
+      "captured_at_utc": "2026-10-31T20:59:13.280Z",
+      "request_url": "https://router.project-osrm.org/route/v1/driving/40.967878,57.011084;41.137748,57.234548?overview=false&steps=false&alternatives=true"
+    },
+    "privolzhsk": {
+      "status": "estimated",
+      "latitude": 57.366205,
+      "longitude": 41.271862,
+      "distance_km": 48.15,
+      "duration_minutes": 44.8,
+      "planning_minutes": [
+        38.1,
+        51.5
+      ],
+      "osm_relation": "https://www.openstreetmap.org/relation/3443027",
+      "endpoint_note": "Первая маршрутная точка внутри контура, подъезд по дороге «Золотое кольцо».",
+      "captured_at_utc": "2026-10-31T20:59:13.635Z",
+      "request_url": "https://router.project-osrm.org/route/v1/driving/40.967878,57.011084;41.271862,57.366205?overview=false&steps=false&alternatives=true"
+    },
+    "oblast": {
+      "status": "address_required",
+      "note": "Для Ивановской области нет единственной точки назначения; оценка зависит от населённого пункта и адреса."
+    }
+  },
+  "limitations": [
+    "Запросы при повторной проверке вернули HTTP 200 и code=Ok; data_version сервером не предоставлен.",
+    "OSRM не использует текущие дорожные пробки в этом расчёте.",
+    "Граница OSM — ориентир для точки въезда по выбранному маршруту, а не официальный адрес или граница муниципального образования.",
+    "Расчёт не включает время выезда и прибытия врача к конкретному адресу."
+  ]
+}

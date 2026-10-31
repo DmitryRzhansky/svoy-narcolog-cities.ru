@@ -96,7 +96,9 @@ export function initDropdowns() {
     }
 
     window.requestAnimationFrame(() => {
-      fitMenuToViewport(item);
+      if (item.classList.contains("is-open")) {
+        fitMenuToViewport(item);
+      }
     });
   };
 
@@ -133,11 +135,14 @@ export function initDropdowns() {
     const scheduleClose = () => {
       window.clearTimeout(closeTimer);
       closeTimer = window.setTimeout(() => {
-        setOpen(item, false);
+        if (!item.contains(document.activeElement)) {
+          setOpen(item, false);
+        }
       }, 220);
     };
 
     button.addEventListener("click", () => {
+      window.clearTimeout(closeTimer);
       const willOpen = !item.classList.contains("is-open");
       closeConflicting(item);
       setOpen(item, willOpen);
@@ -168,11 +173,25 @@ export function initDropdowns() {
         setOpen(item, false);
       }
     });
+
+    item.addEventListener("focusin", () => {
+      window.clearTimeout(closeTimer);
+    });
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") {
       return;
+    }
+
+    if (desktopQuery.matches && event.target instanceof Element) {
+      const focusedItem = event.target.closest("[data-dropdown].is-open");
+      if (focusedItem) {
+        const toggle = getToggle(focusedItem);
+        setOpen(focusedItem, false);
+        toggle?.focus();
+        return;
+      }
     }
 
     closeAll();
@@ -185,6 +204,8 @@ export function initDropdowns() {
 
     closeAll();
   });
+
+  desktopQuery.addEventListener("change", closeAll);
 
   window.addEventListener(
     "resize",
