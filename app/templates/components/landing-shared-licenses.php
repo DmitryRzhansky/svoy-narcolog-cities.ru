@@ -79,7 +79,26 @@
             </ul>
 
             <div class="licenses__details">
-              <div class="licenses__legal-block"><span class="licenses__badge">Партнёр</span><p class="licenses__legal"><strong>ООО «Доверие+»</strong><br>Медицинская лицензия № Л041-01132-76/01205418.<br><a href="/litsenziya/">Реквизиты и разрешительные документы</a></p></div>
+              <div class="licenses__legal-block">
+                <span class="licenses__badge">Партнёр</span>
+                <p class="licenses__legal">
+                  <strong>ООО «Доверие+»</strong><br>
+                  ИНН: 7604396238;<br>
+                  КПП: 760401001;<br>
+                  ОГРН: 1247600002330;<br>
+                  Адрес: 150040, г.&nbsp;Ярославль, ул.&nbsp;Свердлова, зд.&nbsp;25Г, пом.&nbsp;2;<br>
+                  Директор: Волков Иван Александрович;<br>
+                  Медицинская лицензия — Л041-01132-76/01205418, выдана 20.05.2024 Министерством здравоохранения Ярославской области;<br>
+                  Начало срока действия лицензии — 20&nbsp;мая 2024&nbsp;г.;<br>
+                  Окончание срока действия лицензии — бессрочно.<br>
+                </p>
+                <a class="licenses__legal-link" href="/litsenziya/">
+                  <span>Реквизиты и разрешительные документы</span>
+                  <span class="licenses__legal-link-icon" aria-hidden="true">
+                    <span class="icon icon--paperclip"></span>
+                  </span>
+                </a>
+              </div>
               <img
                 class="licenses__seal"
                 src="/assets/images/licenses/license-seal.webp"

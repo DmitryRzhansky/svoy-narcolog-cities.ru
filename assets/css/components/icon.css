@@ -144,6 +144,11 @@
   mask-image: url("../../icons/paper-plane-tilt.svg");
 }
 
+.icon--paperclip {
+  -webkit-mask-image: url("../../icons/paperclip.svg");
+  mask-image: url("../../icons/paperclip.svg");
+}
+
 .icon--clock-countdown {
   -webkit-mask-image: url("../../icons/clock-countdown.svg");
   mask-image: url("../../icons/clock-countdown.svg");
