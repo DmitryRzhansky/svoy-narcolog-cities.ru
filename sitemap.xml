@@ -237,62 +237,6 @@
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://svoy-narcolog.ru/uslugi/diagnostika/</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://svoy-narcolog.ru/uslugi/diagnostika/analizy-na-narkotiki/</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://svoy-narcolog.ru/uslugi/diagnostika/analizy-na-narkotiki/oblast/</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://svoy-narcolog.ru/uslugi/diagnostika/analizy-na-narkotiki/oblast/furmanov/</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://svoy-narcolog.ru/uslugi/diagnostika/analizy-na-narkotiki/oblast/kineshma/</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://svoy-narcolog.ru/uslugi/diagnostika/analizy-na-narkotiki/oblast/kokhma/</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://svoy-narcolog.ru/uslugi/diagnostika/analizy-na-narkotiki/oblast/privolzhsk/</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://svoy-narcolog.ru/uslugi/diagnostika/analizy-na-narkotiki/oblast/shuya/</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://svoy-narcolog.ru/uslugi/diagnostika/oblast/</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://svoy-narcolog.ru/uslugi/diagnostika/oblast/furmanov/</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://svoy-narcolog.ru/uslugi/diagnostika/oblast/kineshma/</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://svoy-narcolog.ru/uslugi/diagnostika/oblast/kokhma/</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://svoy-narcolog.ru/uslugi/diagnostika/oblast/privolzhsk/</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://svoy-narcolog.ru/uslugi/diagnostika/oblast/shuya/</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://svoy-narcolog.ru/uslugi/drugie-zavisimosti/lekarstvennaya/</loc>
     <priority>0.7</priority>
   </url>

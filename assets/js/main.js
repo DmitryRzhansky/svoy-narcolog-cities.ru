@@ -9,11 +9,13 @@ import { initPricesTabs } from "./modules/prices-tabs.js";
 import { initCasesSlider } from "./modules/cases-slider.js";
 import { initReviewsSlider } from "./modules/reviews-slider.js";
 import { initSlider } from "./modules/slider.js";
+import { initServicesMegaMenu } from "./modules/services-mega-menu.js";
 
 function initApp() {
   initMenu();
   initHeaderScroll();
   initDropdowns();
+  initServicesMegaMenu();
   initSlider();
   initPricesTabs();
   initReviewsSlider();

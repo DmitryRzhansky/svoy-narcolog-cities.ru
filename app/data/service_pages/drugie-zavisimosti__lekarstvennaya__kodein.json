@@ -208,13 +208,6 @@
         "description": "Врач оценивает медицинское назначение, фактический приём и безопасные варианты дальнейшего лечения."
       },
       {
-        "title": "Диагностика зависимостей",
-        "url": "/uslugi/diagnostika/",
-        "slug": "diagnostika",
-        "category": "diagnostics",
-        "description": "Врачебная оценка помогает понять, какие вопросы требуют обследования, консультации или лечения."
-      },
-      {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/",
         "slug": "lechenie-narkomanii",
@@ -260,13 +253,6 @@
         "slug": "drugie-zavisimosti/lekarstvennaya",
         "category": "medication_dependence",
         "description": "Врач оценивает медицинское назначение, фактический приём и безопасные варианты дальнейшего лечения."
-      },
-      {
-        "title": "Диагностика зависимостей",
-        "url": "/uslugi/diagnostika/",
-        "slug": "diagnostika",
-        "category": "diagnostics",
-        "description": "Врачебная оценка помогает понять, какие вопросы требуют обследования, консультации или лечения."
       },
       {
         "title": "Лечение наркомании",
@@ -500,13 +486,6 @@
         "description": "Врач оценивает медицинское назначение, фактический приём и безопасные варианты дальнейшего лечения."
       },
       {
-        "title": "Диагностика зависимостей",
-        "url": "/uslugi/diagnostika/oblast/shuya/",
-        "slug": "diagnostika",
-        "category": "diagnostics",
-        "description": "Врачебная оценка помогает понять, какие вопросы требуют обследования, консультации или лечения."
-      },
-      {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/shuya/",
         "slug": "lechenie-narkomanii",
@@ -552,13 +531,6 @@
         "slug": "drugie-zavisimosti/lekarstvennaya",
         "category": "medication_dependence",
         "description": "Врач оценивает медицинское назначение, фактический приём и безопасные варианты дальнейшего лечения."
-      },
-      {
-        "title": "Диагностика зависимостей",
-        "url": "/uslugi/diagnostika/oblast/shuya/",
-        "slug": "diagnostika",
-        "category": "diagnostics",
-        "description": "Врачебная оценка помогает понять, какие вопросы требуют обследования, консультации или лечения."
       },
       {
         "title": "Лечение наркомании",
@@ -792,13 +764,6 @@
         "description": "Врач оценивает медицинское назначение, фактический приём и безопасные варианты дальнейшего лечения."
       },
       {
-        "title": "Диагностика зависимостей",
-        "url": "/uslugi/diagnostika/oblast/kineshma/",
-        "slug": "diagnostika",
-        "category": "diagnostics",
-        "description": "Врачебная оценка помогает понять, какие вопросы требуют обследования, консультации или лечения."
-      },
-      {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/kineshma/",
         "slug": "lechenie-narkomanii",
@@ -844,13 +809,6 @@
         "slug": "drugie-zavisimosti/lekarstvennaya",
         "category": "medication_dependence",
         "description": "Врач оценивает медицинское назначение, фактический приём и безопасные варианты дальнейшего лечения."
-      },
-      {
-        "title": "Диагностика зависимостей",
-        "url": "/uslugi/diagnostika/oblast/kineshma/",
-        "slug": "diagnostika",
-        "category": "diagnostics",
-        "description": "Врачебная оценка помогает понять, какие вопросы требуют обследования, консультации или лечения."
       },
       {
         "title": "Лечение наркомании",
@@ -1084,13 +1042,6 @@
         "description": "Врач оценивает медицинское назначение, фактический приём и безопасные варианты дальнейшего лечения."
       },
       {
-        "title": "Диагностика зависимостей",
-        "url": "/uslugi/diagnostika/oblast/kokhma/",
-        "slug": "diagnostika",
-        "category": "diagnostics",
-        "description": "Врачебная оценка помогает понять, какие вопросы требуют обследования, консультации или лечения."
-      },
-      {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/kokhma/",
         "slug": "lechenie-narkomanii",
@@ -1136,13 +1087,6 @@
         "slug": "drugie-zavisimosti/lekarstvennaya",
         "category": "medication_dependence",
         "description": "Врач оценивает медицинское назначение, фактический приём и безопасные варианты дальнейшего лечения."
-      },
-      {
-        "title": "Диагностика зависимостей",
-        "url": "/uslugi/diagnostika/oblast/kokhma/",
-        "slug": "diagnostika",
-        "category": "diagnostics",
-        "description": "Врачебная оценка помогает понять, какие вопросы требуют обследования, консультации или лечения."
       },
       {
         "title": "Лечение наркомании",
@@ -1376,13 +1320,6 @@
         "description": "Врач оценивает медицинское назначение, фактический приём и безопасные варианты дальнейшего лечения."
       },
       {
-        "title": "Диагностика зависимостей",
-        "url": "/uslugi/diagnostika/oblast/furmanov/",
-        "slug": "diagnostika",
-        "category": "diagnostics",
-        "description": "Врачебная оценка помогает понять, какие вопросы требуют обследования, консультации или лечения."
-      },
-      {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/furmanov/",
         "slug": "lechenie-narkomanii",
@@ -1428,13 +1365,6 @@
         "slug": "drugie-zavisimosti/lekarstvennaya",
         "category": "medication_dependence",
         "description": "Врач оценивает медицинское назначение, фактический приём и безопасные варианты дальнейшего лечения."
-      },
-      {
-        "title": "Диагностика зависимостей",
-        "url": "/uslugi/diagnostika/oblast/furmanov/",
-        "slug": "diagnostika",
-        "category": "diagnostics",
-        "description": "Врачебная оценка помогает понять, какие вопросы требуют обследования, консультации или лечения."
       },
       {
         "title": "Лечение наркомании",
@@ -1668,13 +1598,6 @@
         "description": "Врач оценивает медицинское назначение, фактический приём и безопасные варианты дальнейшего лечения."
       },
       {
-        "title": "Диагностика зависимостей",
-        "url": "/uslugi/diagnostika/oblast/privolzhsk/",
-        "slug": "diagnostika",
-        "category": "diagnostics",
-        "description": "Врачебная оценка помогает понять, какие вопросы требуют обследования, консультации или лечения."
-      },
-      {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/privolzhsk/",
         "slug": "lechenie-narkomanii",
@@ -1720,13 +1643,6 @@
         "slug": "drugie-zavisimosti/lekarstvennaya",
         "category": "medication_dependence",
         "description": "Врач оценивает медицинское назначение, фактический приём и безопасные варианты дальнейшего лечения."
-      },
-      {
-        "title": "Диагностика зависимостей",
-        "url": "/uslugi/diagnostika/oblast/privolzhsk/",
-        "slug": "diagnostika",
-        "category": "diagnostics",
-        "description": "Врачебная оценка помогает понять, какие вопросы требуют обследования, консультации или лечения."
       },
       {
         "title": "Лечение наркомании",
@@ -1960,13 +1876,6 @@
         "description": "Врач оценивает медицинское назначение, фактический приём и безопасные варианты дальнейшего лечения."
       },
       {
-        "title": "Диагностика зависимостей",
-        "url": "/uslugi/diagnostika/oblast/",
-        "slug": "diagnostika",
-        "category": "diagnostics",
-        "description": "Врачебная оценка помогает понять, какие вопросы требуют обследования, консультации или лечения."
-      },
-      {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/",
         "slug": "lechenie-narkomanii",
@@ -2012,13 +1921,6 @@
         "slug": "drugie-zavisimosti/lekarstvennaya",
         "category": "medication_dependence",
         "description": "Врач оценивает медицинское назначение, фактический приём и безопасные варианты дальнейшего лечения."
-      },
-      {
-        "title": "Диагностика зависимостей",
-        "url": "/uslugi/diagnostika/oblast/",
-        "slug": "diagnostika",
-        "category": "diagnostics",
-        "description": "Врачебная оценка помогает понять, какие вопросы требуют обследования, консультации или лечения."
       },
       {
         "title": "Лечение наркомании",

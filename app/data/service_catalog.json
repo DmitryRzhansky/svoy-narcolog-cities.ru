@@ -282,79 +282,55 @@
     ]
   },
   {
-    "category": "diagnostics",
-    "title": "Диагностика зависимостей",
-    "services": [
-      {
-        "service_name": "Диагностика зависимостей",
-        "slug": "diagnostika",
-        "category": "diagnostics",
-        "url": "/uslugi/diagnostika/"
-      },
-      {
-        "service_name": "Анализы на наркотики",
-        "slug": "diagnostika/analizy-na-narkotiki",
-        "category": "diagnostics",
-        "url": "/uslugi/diagnostika/analizy-na-narkotiki/"
-      }
-    ]
-  },
-  {
-    "category": "toxicomania",
-    "title": "Лечение токсикомании",
+    "category": "other_dependencies",
+    "title": "Другие зависимости",
     "services": [
       {
         "service_name": "Лечение токсикомании",
         "slug": "drugie-zavisimosti/toksikomaniya",
-        "category": "toxicomania",
+        "category": "other_dependencies",
         "url": "/uslugi/drugie-zavisimosti/toksikomaniya/"
-      }
-    ]
-  },
-  {
-    "category": "medication_dependence",
-    "title": "Помощь при лекарственной зависимости",
-    "services": [
+      },
       {
         "service_name": "Лечение лекарственной зависимости",
         "slug": "drugie-zavisimosti/lekarstvennaya",
-        "category": "medication_dependence",
+        "category": "other_dependencies",
         "url": "/uslugi/drugie-zavisimosti/lekarstvennaya/"
       },
       {
         "service_name": "Лечение зависимости от бензодиазепинов",
         "slug": "drugie-zavisimosti/lekarstvennaya/benzodiazepiny",
-        "category": "medication_dependence",
+        "category": "other_dependencies",
         "url": "/uslugi/drugie-zavisimosti/lekarstvennaya/benzodiazepiny/"
       },
       {
         "service_name": "Лечение зависимости от феназепама",
         "slug": "drugie-zavisimosti/lekarstvennaya/fenazepam",
-        "category": "medication_dependence",
+        "category": "other_dependencies",
         "url": "/uslugi/drugie-zavisimosti/lekarstvennaya/fenazepam/"
       },
       {
         "service_name": "Лечение зависимости от габапентина",
         "slug": "drugie-zavisimosti/lekarstvennaya/gabapentin",
-        "category": "medication_dependence",
+        "category": "other_dependencies",
         "url": "/uslugi/drugie-zavisimosti/lekarstvennaya/gabapentin/"
       },
       {
         "service_name": "Лечение зависимости от кодеина",
         "slug": "drugie-zavisimosti/lekarstvennaya/kodein",
-        "category": "medication_dependence",
+        "category": "other_dependencies",
         "url": "/uslugi/drugie-zavisimosti/lekarstvennaya/kodein/"
       },
       {
         "service_name": "Лечение зависимости от прегабалина",
         "slug": "drugie-zavisimosti/lekarstvennaya/pregabalin",
-        "category": "medication_dependence",
+        "category": "other_dependencies",
         "url": "/uslugi/drugie-zavisimosti/lekarstvennaya/pregabalin/"
       },
       {
         "service_name": "Лечение зависимости от трамадола",
         "slug": "drugie-zavisimosti/lekarstvennaya/tramadol",
-        "category": "medication_dependence",
+        "category": "other_dependencies",
         "url": "/uslugi/drugie-zavisimosti/lekarstvennaya/tramadol/"
       }
     ]

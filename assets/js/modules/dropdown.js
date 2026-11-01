@@ -39,6 +39,23 @@ export function initDropdowns() {
     const viewportWidth = window.innerWidth;
     const rect = menu.getBoundingClientRect();
 
+    if (menu.classList.contains("nav__dropdown--services")) {
+      const itemRect = item.getBoundingClientRect();
+      const left = Math.max(viewportGap, (viewportWidth - rect.width) / 2);
+      let top = itemRect.bottom + 14;
+
+      if (top + rect.height > viewportHeight - viewportGap) {
+        top = Math.max(viewportGap, viewportHeight - viewportGap - rect.height);
+      }
+
+      menu.style.position = "fixed";
+      menu.style.top = `${top}px`;
+      menu.style.left = `${left}px`;
+      menu.style.right = "auto";
+      menu.style.bottom = "auto";
+      return;
+    }
+
     if (isSubmenu) {
       const itemRect = item.getBoundingClientRect();
       const submenuGap = 6;
