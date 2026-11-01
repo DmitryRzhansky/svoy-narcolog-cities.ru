@@ -26,6 +26,14 @@
   line-height: 1.5;
 }
 
+.stats__source {
+  margin: 1rem 0 0;
+  color: rgba(23, 58, 81, 0.62);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
 .stats__panel {
   margin: 0;
   padding: 0.35rem;

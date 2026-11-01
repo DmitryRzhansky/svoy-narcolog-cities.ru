@@ -43,6 +43,7 @@ $fieldVehicles = [
 <section class="stats" aria-labelledby="field-stats-title">
   <div class="stats__header"><h2 class="stats__title" id="field-stats-title"><?= $fieldHeading('Статистика обращений: ' . $fieldLocationName) ?></h2></div>
   <ul class="stats__panel"><?php foreach ($fieldStats as $stat): ?><li class="stats__item"><p class="stats__value"><?= $fieldEscape($stat['value'] ?? '') ?></p><p class="stats__label"><?= $fieldEscape($stat['label'] ?? '') ?></p><p class="stats__note"><?= $fieldEscape($stat['note'] ?? '') ?></p></li><?php endforeach; ?></ul>
+  <p class="stats__source">Мы собираем статистику на основе данных колл-трекинга и обновляем её каждые 12 месяцев.</p>
 </section>
 <?php endif; ?>
 <section class="service-page__section service-field-rich" aria-labelledby="field-service-title" data-outreach-tabs>

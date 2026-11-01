@@ -1773,6 +1773,7 @@
             <p class="stats__note">состояние стабилизировали капельницей без срочной госпитализации</p>
           </li>
         </ul>
+        <p class="stats__source">Мы собираем статистику на основе данных колл-трекинга и обновляем её каждые 12 месяцев.</p>
       </section>
 <section class="consult-banner" aria-labelledby="consult-banner-title">
         <div class="consult-banner__card">
