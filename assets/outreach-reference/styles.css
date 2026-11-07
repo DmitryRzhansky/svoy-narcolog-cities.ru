@@ -5,11 +5,11 @@
 html { scroll-padding-top: 1.25rem; }
 body { margin: 0; min-width: 320px; background: #fff; }
 body > main.service-page { display: block; width: 100%; }
-/* The site hero normally tucks beneath the global header. In this file it starts at the top. */
+/* Service detail pages share the homepage header-over-hero layout. */
 .service-page > .hero {
   min-height: 0;
-  margin: 0.75rem auto var(--section-space);
-  padding-top: 0.25rem;
+  margin: -8.85rem auto var(--section-space);
+  padding-top: 10.5rem;
 }
 .service-page > .hero .hero__layout { min-height: 0; }
 .service-page > .hero .hero__content { padding-top: 0; }
@@ -17,6 +17,13 @@ body > main.service-page { display: block; width: 100%; }
 .service-page > section:last-child { margin-bottom: 2.5rem; }
 .service-page img { max-width: 100%; }
 [hidden] { display: none !important; }
+
+@media (max-width: 63.99rem) {
+  .service-page > .hero {
+    margin-top: -9.15rem;
+    padding-top: 11.15rem;
+  }
+}
 
 .standalone-lightbox {
   position: fixed;

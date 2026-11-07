@@ -501,7 +501,7 @@ if ($clinicLocationMarkup !== '') {
 
 echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css">' . "\n";
-echo '<link rel="stylesheet" href="/assets/outreach-reference/styles.css">' . "\n";
+echo '<link rel="stylesheet" href="/assets/outreach-reference/styles.css?v=service-hero-header-20261107-1">' . "\n";
 $mainClass = $isOutreach ? 'service-page service-page--outreach' : 'service-page service-page--adapted';
 echo '<main id="content" class="' . $referenceEscape($mainClass) . '">' . "\n" . $referenceMarkup . "\n</main>\n";
 echo "\n<script type=\"module\" src=\"/assets/js/modules/service-outreach-rich.js?v=reference-service-copy-20261106-1\"></script>\n";

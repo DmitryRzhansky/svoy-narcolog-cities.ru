@@ -10,7 +10,7 @@ $headPath = parse_url((string) ($page['canonical'] ?? ''), PHP_URL_PATH);
 $headIsServiceRoute = is_string($headPath) && str_starts_with($headPath, '/uslugi/');
 $headStylesheet = is_scalar($page['stylesheet_href'] ?? null) ? (string) $page['stylesheet_href'] : '';
 if ($headIsServiceRoute && $headStylesheet !== '') {
-    $headStylesheet .= (str_contains($headStylesheet, '?') ? '&' : '?') . 'v=all-service-pages-20261106-4';
+    $headStylesheet .= (str_contains($headStylesheet, '?') ? '&' : '?') . 'v=service-hero-header-20261107-1';
 }
 ?>
     <meta charset="utf-8">

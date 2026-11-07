@@ -181,8 +181,8 @@
 .service-page--adapted > .hero {
   width: min(calc(100% - 1rem), 90rem);
   min-height: 0;
-  margin: 1rem auto clamp(1.25rem, 3vw, 2.5rem);
-  padding: clamp(1.25rem, 4vw, 3.5rem);
+  margin: -8.85rem auto clamp(1.25rem, 3vw, 2.5rem);
+  padding: 10.5rem clamp(1.25rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3.5rem);
   border-radius: clamp(1.25rem, 3vw, 2rem);
 }
 .service-page--adapted > .hero .hero__layout { align-items: center; gap: clamp(1.25rem, 3vw, 3rem); }
@@ -371,21 +371,12 @@
 .service-page,
 .service-page--adapted { overflow-x: clip; }
 
-@media (min-width: 64rem) {
-  body:has(main#content.service-page--adapted, main#content.service-page--outreach) .header .nav__dropdown--services {
-    position: fixed;
-    top: 5.75rem;
-    right: auto;
-    left: 50%;
-    width: min(70rem, calc(100vw - 2rem));
-    max-width: calc(100vw - 2rem);
-    max-height: calc(100vh - 7rem);
-    overflow: auto;
-    transform: translateX(-50%);
-  }
-}
-
 @media (max-width: 63.99rem) {
+  .service-page--adapted > .hero {
+    margin-top: -9.15rem;
+    padding-top: 11.15rem;
+  }
+
   .service-page--adapted > .hero .hero__features { grid-template-columns: 1fr; }
   .service-page--adapted > .hero .hero__person { min-height: 26rem; }
   .service-page--adapted .service-content-section__grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -393,7 +384,7 @@
   .service-page--adapted .stages__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 47.99rem) {
-  .service-page--adapted > .hero { width: calc(100% - .75rem); margin-top: .5rem; padding: 1.15rem; }
+  .service-page--adapted > .hero { width: calc(100% - .75rem); padding: 11.15rem 1.15rem 1.15rem; }
   .service-page--adapted > .hero .hero__features { grid-template-columns: 1fr; }
   .service-page--adapted > .hero .hero__person { min-height: 12rem; }
   .service-page--adapted > .hero .hero__photo,
