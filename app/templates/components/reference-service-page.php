@@ -282,7 +282,11 @@ if ($faqItems) {
     $referenceMarkup = preg_replace('~<section\b(?=[^>]*\bclass="[^"]*\bfaq\b)[^>]*>.*?</section>~si', $faqMarkup, $referenceMarkup, 1) ?? $referenceMarkup;
 }
 
-if ($reviewItems) {
+$reviewsMarkup = is_string($serviceContent['reviews_markup'] ?? null) ? trim($serviceContent['reviews_markup']) : '';
+if ($reviewsMarkup !== '' && !str_contains($reviewsMarkup, 'reviews--restored')) {
+    $reviewsMarkup = preg_replace('~(<section\b[^>]*\bclass="[^"]*\breviews\b[^"]*)"~si', '$1 reviews--restored"', $reviewsMarkup, 1) ?? $reviewsMarkup;
+}
+if ($reviewsMarkup === '' && $reviewItems) {
     $reviewCards = '';
     foreach ($reviewItems as $review) {
         if (!is_array($review)) { continue; }
@@ -295,8 +299,10 @@ if ($reviewItems) {
         $sourceIcon = is_string($review['source_icon'] ?? null) && str_starts_with($review['source_icon'], '/assets/') && is_file($referenceRoot . $review['source_icon']) ? $review['source_icon'] : '';
         $rating = max(0, min(5, (int) ($review['rating'] ?? 0)));
         $reviewCards .= '<li class="reviews__item"><article class="review-card">';
-        $reviewCards .= $avatar !== '' ? '<img alt="" class="review-card__avatar" decoding="async" height="64" loading="lazy" src="' . $referenceEscape($avatar) . '" width="64">' : '<span aria-hidden="true" class="review-card__avatar service-page__avatar">' . $referenceEscape($initials) . '</span>';
-        $reviewCards .= '<p class="review-card__name">' . $referenceEscape($author) . '</p>';
+        $reviewCards .= $avatar !== ''
+            ? '<img alt="" class="review-card__avatar" decoding="async" height="80" loading="lazy" src="' . $referenceEscape($avatar) . '" width="80">'
+            : '<span aria-hidden="true" class="review-card__avatar service-page__avatar">' . $referenceEscape($initials) . '</span>';
+        $reviewCards .= '<span class="review-card__name">' . $referenceEscape($author) . '</span>';
         if (!empty($review['date']) || !empty($review['source'])) {
             $reviewCards .= '<p class="review-card__meta"><span>' . $referenceEscape($review['date'] ?? '') . '</span>';
             if ($sourceIcon !== '') { $reviewCards .= '<img alt="" class="review-card__source-icon" decoding="async" height="14" loading="lazy" src="' . $referenceEscape($sourceIcon) . '" width="14">'; }
@@ -310,9 +316,11 @@ if ($reviewItems) {
         $reviewCards .= '<p class="review-card__text">' . $referenceText($review['text'] ?? '') . '</p></article></li>';
     }
     if ($reviewCards !== '') {
-        $referenceMarkup = preg_replace('~(<ul\b[^>]*class="[^"]*\breviews__track\b[^"]*"[^>]*>).*?(</ul>)~si', '$1' . $reviewCards . '$2', $referenceMarkup, 1) ?? $referenceMarkup;
+        $reviewsMarkup = '<section aria-labelledby="reviews-title" class="reviews reviews--restored" data-reviews><div class="reviews__header"><h2 class="reviews__title" id="reviews-title"><span class="title-accent">Отзывы</span> наших клиентов</h2><div class="reviews__controls"><button aria-label="Предыдущие отзывы" class="slider-nav slider-nav--prev" data-reviews-prev type="button"><span aria-hidden="true" class="icon icon--arrow"></span></button><button aria-label="Следующие отзывы" class="slider-nav slider-nav--next" data-reviews-next type="button"><span aria-hidden="true" class="icon icon--arrow"></span></button></div></div><div class="reviews__viewport"><ul aria-label="Отзывы пациентов" class="reviews__track" data-reviews-track>' . $reviewCards . '</ul></div></section>';
     }
 }
+[$referenceMarkup, $unusedReferenceReviewsMarkup] = $extractSectionByClass($referenceMarkup, 'reviews', '___SERVICE_REVIEWS_SECTION___');
+$referenceMarkup = str_replace('___SERVICE_REVIEWS_SECTION___', $reviewsMarkup, $referenceMarkup);
 
 if (!empty($serviceContent['sections']) && is_array($serviceContent['sections'])) {
     $extraSections = '';
@@ -488,7 +496,7 @@ if ($clinicLocationMarkup !== '') {
 
 echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css">' . "\n";
-echo '<link rel="stylesheet" href="/assets/outreach-reference/styles.css?v=service-hero-header-20261107-1">' . "\n";
+echo '<link rel="stylesheet" href="/assets/outreach-reference/styles.css?v=service-reviews-restored-20261107-1">' . "\n";
 $mainClass = $isOutreach ? 'service-page service-page--outreach' : 'service-page service-page--adapted';
 echo '<main id="content" class="' . $referenceEscape($mainClass) . '">' . "\n" . $referenceMarkup . "\n</main>\n";
 echo "\n<script type=\"module\" src=\"/assets/js/modules/service-outreach-rich.js?v=reference-service-copy-20261106-1\"></script>\n";

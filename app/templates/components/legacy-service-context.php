@@ -58,6 +58,14 @@ $serviceContent = [
     'source_slug' => $legacyMatch[1],
     'service_mode' => $legacyService['outreach'] ? 'outreach' : 'mixed',
 ];
+$legacyTemplateId = is_string($page['id'] ?? null) && preg_match('/\A[a-z0-9_-]+\z/', $page['id']) === 1 ? $page['id'] : '';
+$legacyTemplateFile = $legacyTemplateId !== '' ? dirname(__DIR__) . '/pages/' . $legacyTemplateId . '.php' : '';
+$legacyTemplateMarkup = $legacyTemplateFile !== '' && is_file($legacyTemplateFile) ? file_get_contents($legacyTemplateFile) : false;
+if (is_string($legacyTemplateMarkup)
+    && preg_match('~<section\b(?=[^>]*\bclass="[^"]*\breviews\b[^"]*")[^>]*>.*?</section>~si', $legacyTemplateMarkup, $legacyReviewsMatch) === 1) {
+    $serviceContent['reviews_markup'] = preg_replace('~((?:src|href)=")(?:(?:\.\./)+)assets/~i', '$1/assets/', $legacyReviewsMatch[0]) ?? $legacyReviewsMatch[0];
+}
+
 if ($legacyMatch[1] === 'kodirovanie-ot-alkogolya') {
     $cityPrep = $legacyCity['prep'];
     $serviceContent = array_merge($serviceContent, [
@@ -129,9 +137,6 @@ if ($legacyMatch[1] === 'kodirovanie-ot-alkogolya') {
     $legacyCodingSections = [];
     $serviceContent['faq'] = [];
     $serviceContent['reviews'] = [];
-    $legacyTemplateId = is_string($page['id'] ?? null) && preg_match('/\A[a-z0-9_-]+\z/', $page['id']) === 1 ? $page['id'] : '';
-    $legacyTemplateFile = $legacyTemplateId !== '' ? dirname(__DIR__) . '/pages/' . $legacyTemplateId . '.php' : '';
-    $legacyTemplateMarkup = $legacyTemplateFile !== '' && is_file($legacyTemplateFile) ? file_get_contents($legacyTemplateFile) : false;
     if (is_string($legacyTemplateMarkup)) {
         foreach (['geography--districts', 'guidelines', 'stats'] as $legacySectionName) {
             $legacySectionPattern = '~<section\b(?=[^>]*\bclass="[^"]*\b' . preg_quote($legacySectionName, '~') . '\b[^"]*")[^>]*>.*?</section>~si';
