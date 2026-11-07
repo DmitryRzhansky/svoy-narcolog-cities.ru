@@ -102,7 +102,7 @@
 .service-payment--outreach .service-payment__method { display: flex; min-width: 0; min-height: 4rem; align-items: center; gap: .65rem; padding: .75rem; border: 1px solid rgba(23,58,81,.08); border-radius: .9rem; background: #fff; font-weight: 600; }
 .service-payment--outreach .service-payment__method-icon { display: grid; flex: 0 0 2rem; width: 2rem; height: 2rem; place-items: center; border-radius: 50%; background: #e8f3f8; color: #287fa5; }
 .service-payment--outreach .service-payment__method-icon .icon { width: 1.1rem; height: 1.1rem; }
-.service-payment--outreach .service-payment__notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: .25rem 0 0; padding: 0; list-style: none; }
+.service-payment--outreach .service-payment__notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 0; padding: 0; list-style: none; }
 .service-payment--outreach .service-payment__note { padding: 1rem; border: 1px solid rgba(23,58,81,.09); border-radius: .95rem; background: #fff; line-height: 1.55; }
 .service-payment--outreach .service-payment__note-title { margin: 0 0 .5rem; font-size: 1rem; line-height: 1.35; }
 .service-payment--outreach .service-payment__note p { margin: 0; color: rgba(23,58,81,.82); font-size: .9rem; }
