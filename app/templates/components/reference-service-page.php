@@ -448,20 +448,7 @@ if (!$isReferenceOutreach) {
     $referenceMarkup = str_replace('Дополнены медицинский дисклеймер и раздел противопоказаний', 'Актуализирована медицинская информация и проверены источники', $referenceMarkup);
 }
 
-if (!$isOutreach) {
-    $casesMarkup = is_string($serviceContent['cases_markup'] ?? null) ? trim($serviceContent['cases_markup']) : '';
-    if ($casesMarkup !== '') {
-        $casesMarkup = str_replace('../../assets/', '/assets/', $casesMarkup);
-        $casesMarkup = str_replace('в Иваново', 'в ' . $location['in'], $casesMarkup);
-        $casesMarkup = str_replace('Иванове', $location['prepositional'], $casesMarkup);
-        $casesMarkup = str_replace('Иваново', $location['nominative'], $casesMarkup);
-        $casesMarkup = preg_replace_callback('~(<h2\b(?=[^>]*\bclass="[^\"]*\bcases__title\b[^\"]*")[^>]*>).*?(</h2>)~si', static fn($match) => $match[1] . 'Ситуации клиентов, которым помогли с услугой «' . $referenceEscape($serviceName) . '» в ' . $referenceEscape($locationPrepositional) . $match[2], $casesMarkup, 1) ?? $casesMarkup;
-        [$referenceMarkup, $oldCasesMarkup] = $extractSectionByClass($referenceMarkup, 'cases', '___NON_OUTREACH_REFERENCE_CASES___');
-        $referenceMarkup = str_replace('___NON_OUTREACH_REFERENCE_CASES___', $casesMarkup, $referenceMarkup);
-    } else {
-        [$referenceMarkup, $unusedOutreachCasesMarkup] = $extractSectionByClass($referenceMarkup, 'cases', '');
-    }
-}
+[$referenceMarkup, $unusedCasesMarkup] = $extractSectionByClass($referenceMarkup, 'cases', '');
 
 if (!$isReferenceOutreach) {
     $statsLead = 'Сводные данные относятся к выездной службе клиники в целом за последние 12 месяцев; это не отдельная статистика по услуге «' . $serviceName . '».';
