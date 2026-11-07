@@ -86,7 +86,7 @@
       </div>
     </div>
 
-    <?php require dirname(__DIR__) . '/consult-modal.php'; echo "\r\n"; ?>
+    
 
     <script type="module" src="../assets/js/main.js"></script>
       <script>

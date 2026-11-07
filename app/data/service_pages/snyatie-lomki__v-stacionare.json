@@ -294,6 +294,20 @@
         "category": "rehabilitation",
         "description": "Согласуйте медицинские задачи, программу реабилитации и план поддержки после лечения."
       }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
+      }
     ]
   },
   "shuya": {
@@ -590,6 +604,20 @@
         "slug": "reabilitaciya/narkomaniya",
         "category": "rehabilitation",
         "description": "Согласуйте медицинские задачи, программу реабилитации и план поддержки после лечения."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   },
@@ -888,6 +916,20 @@
         "category": "rehabilitation",
         "description": "Согласуйте медицинские задачи, программу реабилитации и план поддержки после лечения."
       }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
+      }
     ]
   },
   "kokhma": {
@@ -1184,6 +1226,20 @@
         "slug": "reabilitaciya/narkomaniya",
         "category": "rehabilitation",
         "description": "Согласуйте медицинские задачи, программу реабилитации и план поддержки после лечения."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   },
@@ -1482,6 +1538,20 @@
         "category": "rehabilitation",
         "description": "Согласуйте медицинские задачи, программу реабилитации и план поддержки после лечения."
       }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
+      }
     ]
   },
   "privolzhsk": {
@@ -1779,6 +1849,20 @@
         "category": "rehabilitation",
         "description": "Согласуйте медицинские задачи, программу реабилитации и план поддержки после лечения."
       }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
+      }
     ]
   },
   "oblast": {
@@ -2075,6 +2159,20 @@
         "slug": "reabilitaciya/narkomaniya",
         "category": "rehabilitation",
         "description": "Согласуйте медицинские задачи, программу реабилитации и план поддержки после лечения."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   }

@@ -1,24 +1,53 @@
-<?php if (!defined('SITE_RENDERING') || empty($prices)) { return; } ?>
-<section class="prices" aria-labelledby="service-prices-title" data-prices>
-  <h2 class="prices__title" id="service-prices-title"><?= $serviceHeadingMarkup($serviceContent['prices_title'] ?? 'Стоимость лечения') ?></h2>
-  <div class="prices__tabs" role="tablist" aria-label="Категории цен">
-    <button class="prices__tab prices__tab--active" type="button" role="tab" id="service-prices-tab" aria-selected="true" aria-controls="service-prices-panel" data-prices-tab><span class="icon <?= $isOutreach ? 'icon--house' : 'icon--stethoscope' ?> prices__tab-icon" aria-hidden="true"></span><span><?= $serviceEscape($serviceContent['service_name'] ?? 'Услуги клиники') ?></span></button>
+<?php
+if (!defined('SITE_RENDERING') || empty($prices)) { return; }
+$servicePriceConsultation = null;
+$servicePriceCards = [];
+foreach ($prices as $servicePriceItem) {
+    if (!is_array($servicePriceItem)) { continue; }
+    $servicePriceName = is_scalar($servicePriceItem['name'] ?? null) ? trim((string) $servicePriceItem['name']) : '';
+    if ($servicePriceConsultation === null && preg_match('/консультац|при[её]м/iu', $servicePriceName) === 1) {
+        $servicePriceConsultation = $servicePriceItem;
+        continue;
+    }
+    $servicePriceCards[] = $servicePriceItem;
+}
+?>
+<section class="home-help-pricing service-price-cards" aria-labelledby="service-prices-title" data-prices>
+  <h2 class="home-help-pricing__title" id="service-prices-title"><?= $serviceHeadingMarkup($serviceContent['prices_title'] ?? 'Стоимость услуг') ?></h2>
+  <?php if (!empty($serviceContent['prices_verified'])): ?><p class="home-help-pricing__verified"><i aria-hidden="true" class="icon ph ph-calendar-check"></i><span><strong>Цены актуальны и проверены на:</strong> <time datetime="<?= $serviceEscape($serviceContent['prices_verified_datetime'] ?? '') ?>"><?= $serviceEscape($serviceContent['prices_verified']) ?></time></span></p><?php endif; ?>
+  <div class="home-help-pricing__layout">
+    <div class="home-help-pricing__cards">
+      <?php foreach ($servicePriceCards as $servicePriceItem): if (!is_array($servicePriceItem)) { continue; } ?>
+      <article class="home-help-card">
+        <div class="home-help-card__heading">
+          <h3 class="home-help-card__title"><?= $serviceEscape($servicePriceItem['name'] ?? '') ?></h3>
+          <p class="home-help-card__price"><?= $serviceEscape($servicePriceItem['price'] ?? '') ?></p>
+        </div>
+        <?php if (!empty($servicePriceItem['description'])): ?>
+        <dl class="home-help-card__details">
+          <div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Описание</dt><dd><?= $serviceText($servicePriceItem['description']) ?></dd></div>
+        </dl>
+        <?php endif; ?>
+        <a class="home-help-card__order" href="tel:+79936021432">Заказать <i aria-hidden="true" class="icon ph ph-arrow-right"></i></a>
+      </article>
+      <?php endforeach; ?>
+    </div>
+    <?php if (is_array($servicePriceConsultation)): ?>
+    <aside class="home-help-consult" aria-labelledby="service-consult-price-title">
+      <span class="home-help-consult__eyebrow"><i aria-hidden="true" class="icon ph ph-stethoscope"></i>Консультация</span>
+      <h3 class="home-help-consult__title" id="service-consult-price-title"><?= $serviceEscape($servicePriceConsultation['name'] ?? 'Консультация врача-нарколога') ?></h3>
+      <p class="home-help-consult__price"><?= $serviceEscape($servicePriceConsultation['price'] ?? '') ?></p>
+      <?php if (!empty($servicePriceConsultation['description'])): ?>
+      <div class="home-help-consult__copy"><p><?= $serviceText($servicePriceConsultation['description']) ?></p></div>
+      <?php endif; ?>
+      <img class="home-help-consult__doctor" src="/assets/images/home-help-doctor-cutout-v2.png" alt="Врач клиники" width="1024" height="1536" loading="lazy" decoding="async">
+    </aside>
+    <?php endif; ?>
   </div>
-  <div class="prices__panel" role="tabpanel" id="service-prices-panel" aria-labelledby="service-prices-tab" data-prices-panel>
-    <div class="prices-table-wrap">
-      <table class="prices-table">
-        <thead><tr><th scope="col">Услуга</th><th scope="col">Описание</th><th scope="col">Цена</th><th scope="col"><span class="visually-hidden">Запись</span></th></tr></thead>
-        <tbody>
-          <?php foreach ($prices as $price): if (!is_array($price)) { continue; } ?>
-          <tr>
-            <td><div class="prices-table__service"><img class="prices-table__icon" src="/assets/images/prices/<?= $isOutreach ? 'price-home.webp' : 'price-consult.webp' ?>" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="prices-table__name"><?= $serviceEscape($price['name'] ?? '') ?></span></div></td>
-            <td class="prices-table__desc"><?= $serviceEscape($price['description'] ?? '') ?></td>
-            <td class="prices-table__price"><?= $serviceEscape($price['price'] ?? '') ?></td>
-            <td class="prices-table__action"><a class="button button--price" href="tel:+79936021432">Записаться</a></td>
-          </tr>
-          <?php endforeach; ?>
-        </tbody>
-      </table>
+  <div class="home-help-pricing__footer">
+    <div class="home-help-pricing__footer-bottom">
+      <p class="home-help-pricing__assurance"><i aria-hidden="true" class="icon ph ph-warning-circle"></i><span><strong>Мы не навязываем лишние услуги.</strong> Врач составит индивидуальный план лечения с точным расчётом стоимости.</span></p>
+      <a class="home-help-pricing__estimate" href="tel:+79936021432"><span>Рассчитать стоимость лечения</span><span class="home-help-pricing__action-icon"><i aria-hidden="true" class="icon ph ph-arrow-right"></i></span></a>
     </div>
   </div>
 </section>

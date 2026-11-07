@@ -6,4 +6,8 @@ if (empty($legacyLandingContextReady)) { return; }
 $advantagesData = ['is_outreach' => $isOutreach, 'service_name' => $serviceContent['service_name']];
 require __DIR__ . '/service-advantages.php';
 require __DIR__ . '/service-related-hub.php';
-require __DIR__ . '/service-payment.php';
+if ($isOutreach) {
+    require __DIR__ . '/legacy-service-payment.php';
+} else {
+    require __DIR__ . '/service-payment.php';
+}

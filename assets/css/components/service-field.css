@@ -1,4 +1,4 @@
-@import url("./service-outreach-rich.css");
+@import url("./service-outreach-rich.css?v=outreach-tabs-20261102-1");
 
 .field-service,
 .service-advantages {
@@ -6,6 +6,8 @@
   margin: var(--section-space) auto;
   color: var(--color-text);
 }
+
+.service-advantages > .service-page__title { text-align: center; }
 
 .field-service__heading {
   display: grid;

@@ -7,7 +7,7 @@ $landingSectionFiles = [
     'licenses' => 'landing-shared-licenses.php',
     'gallery' => 'landing-shared-gallery.php',
     'consult' => 'landing-shared-consult.php',
-    'contact' => 'landing-shared-contact.php',
+    'locations' => 'landing-shared-locations.php',
     'reviewer' => 'landing-shared-reviewer.php',
 ];
 $landingSectionKey = is_string($landingSection ?? null) ? $landingSection : '';

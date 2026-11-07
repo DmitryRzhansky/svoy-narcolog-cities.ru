@@ -1,4 +1,4 @@
-<?php if (!defined('SITE_RENDERING')) { http_response_code(404); exit; } ?><header class="header header--scrolled" data-header data-header-scrolled>
+<?php if (!defined('SITE_RENDERING')) { http_response_code(404); exit; } ?><header class="header" data-header>
       <div class="header__bar">
         <a class="header__logo" href="/" aria-label="Свой нарколог">
           <img

@@ -86,16 +86,14 @@
                   <span class="icon icon--arrow" aria-hidden="true"></span>
                 </span>
               </a>
-              <button
-                class="button button--consult"
-                type="button"
-                data-modal-open="consult"
+              <a
+                class="button button--consult" href="tel:+79936021432"
               >
-                <span>Оставить заявку</span>
+                <span>Позвонить врачу</span>
                 <span class="button__arrow">
                   <span class="icon icon--arrow" aria-hidden="true"></span>
                 </span>
-              </button>
+              </a>
             </div>
           </div>
 
@@ -121,19 +119,17 @@
               Круглосуточно на связи
             </p>
             <span class="consult-banner__title" id="consult-banner-title">
-              <span class="consult-banner__title-line">Оставьте заявку на</span>
+              <span class="consult-banner__title-line">Получите</span>
               <span class="consult-banner__title-line title-accent">бесплатную консультацию</span>
             </span>
-            <button
-              class="button button--consult"
-              type="button"
-              data-modal-open="consult"
+            <a
+              class="button button--consult" href="tel:+79936021432"
             >
-              <span>Получить консультацию</span>
+              <span>Позвонить врачу</span>
               <span class="button__arrow">
                 <span class="icon icon--arrow" aria-hidden="true"></span>
               </span>
-            </button>
+            </a>
           </div>
 
           <div class="consult-banner__media">

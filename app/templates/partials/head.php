@@ -6,6 +6,12 @@ if (!defined('SITE_RENDERING')) {
 $headEscape = static function ($value): string {
     return htmlspecialchars(is_scalar($value) ? (string) $value : '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 };
+$headPath = parse_url((string) ($page['canonical'] ?? ''), PHP_URL_PATH);
+$headIsServiceRoute = is_string($headPath) && str_starts_with($headPath, '/uslugi/');
+$headStylesheet = is_scalar($page['stylesheet_href'] ?? null) ? (string) $page['stylesheet_href'] : '';
+if ($headIsServiceRoute && $headStylesheet !== '') {
+    $headStylesheet .= (str_contains($headStylesheet, '?') ? '&' : '?') . 'v=all-service-pages-20261106-4';
+}
 ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,7 +39,10 @@ $headEscape = static function ($value): string {
     <meta name="twitter:image" content="https://svoy-narcolog.ru/assets/images/logo-mark.png">
     <meta name="twitter:image:alt" content="Свой нарколог">
     <link rel="icon" href="<?= $headEscape($page['icon_href'] ?? '') ?>" type="image/png">
-    <link rel="stylesheet" href="<?= $headEscape($page['stylesheet_href'] ?? '') ?>">
+    <link rel="stylesheet" href="<?= $headEscape($headStylesheet) ?>">
+<?php if ($headIsServiceRoute): ?>
+    <link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css?v=service-icons-20261106-1">
+<?php endif; ?>
     <script type="application/ld+json">
 <?php readfile($jsonLdFile); echo "\r\n"; ?>
     </script>

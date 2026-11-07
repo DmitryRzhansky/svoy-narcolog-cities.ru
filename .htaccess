@@ -1,6 +1,6 @@
 ErrorDocument 404 /404.html
 
-DirectoryIndex index.html index.php
+DirectoryIndex index.php index.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -28,4 +28,13 @@ DirectoryIndex index.html index.php
   # Add trailing slash for existing directories
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^(.+[^/])$ https://svoy-narcolog.ru/$1/ [R=301,L]
+
+  # Keep direct index.html requests on the PHP renderer; HTML files remain as rollback copies.
+  RewriteRule (^|/)index\.html$ index.php [L]
+
+  # Render canonical page routes through PHP while physical files remain available as fallback.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^$ index.php [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule .+/$ index.php [L]
 </IfModule>

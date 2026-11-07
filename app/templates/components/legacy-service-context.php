@@ -54,7 +54,231 @@ $serviceContent = [
     'location_prepositional' => $legacyCity['prep'],
     'related_title' => $legacyRelatedTitle,
     'related_intro' => $legacyServiceRelations[$legacyMatch[1]],
+    'category' => $legacyService['category'],
+    'source_slug' => $legacyMatch[1],
+    'service_mode' => $legacyService['outreach'] ? 'outreach' : 'mixed',
 ];
+if ($legacyMatch[1] === 'kodirovanie-ot-alkogolya') {
+    $cityPrep = $legacyCity['prep'];
+    $serviceContent = array_merge($serviceContent, [
+        'page_variant' => 'coding',
+        'h1' => 'Кодирование от алкоголя в ' . $cityPrep,
+        'hero_badge' => '',
+        'hero_price' => 'от 6 000 ₽',
+        'prices_verified' => 'ноябрь 2026',
+        'prices_verified_datetime' => '2026-11',
+        'doctor_experience' => '15+ лет',
+        'doctor_statement' => '«Лично контролирую качество выезда наших врачей»',
+        'hero_cta' => 'Записаться на приём',
+        'hero_features' => [
+            ['icon' => 'ph-certificate', 'text' => 'Лицензия МЗ РФ'],
+            ['icon' => 'ph-stethoscope', 'text' => 'Врачи с опытом от 10 лет'],
+            ['icon' => 'ph-shield-check', 'text' => 'Полная анонимность'],
+        ],
+        'lead' => 'Кодирование при алкогольной зависимости проводится с участием врача-нарколога на дому или в клинике.',
+        'prices_title' => 'Стоимость кодирования от алкоголя в ' . $cityPrep,
+        'prices' => [
+            ['name' => 'В/м кодирование 1 мес. «Эспераль»', 'price' => '6 000 ₽', 'description' => 'Внутримышечное кодирование препаратом «Эспераль» сроком на 1 месяц.'],
+            ['name' => 'Кодирование «Эспераль»', 'price' => '6 000 ₽', 'description' => 'Медикаментозное кодирование препаратом «Эспераль» в стационаре.'],
+            ['name' => 'Кодирование «Дисульфирам»', 'price' => '13 000 ₽', 'description' => 'Кодирование препаратом «Дисульфирам» после осмотра врача.'],
+            ['name' => 'Вывод из запоя + кодирование на 6 месяцев', 'price' => '12 000 ₽', 'description' => 'Детоксикация и кодирование в/м или в/в с поддержкой на полгода.'],
+            ['name' => 'Консультация нарколога', 'price' => '4 000 ₽', 'description' => 'Очный приём психиатра-нарколога с рекомендациями по лечению.'],
+        ],
+        'steps_title' => 'Как проходит кодирование от алкоголя в ' . $cityPrep,
+        'steps' => [
+            ['title' => 'Обращение и цель', 'text' => 'Сообщите, что именно хотите обсудить: кодирование, прежний срыв или выбор формата консультации.'],
+            ['title' => 'Сбор сведений', 'text' => 'Врач уточнит употребление алкоголя, принимаемые лекарства, заболевания и прежние методы кодирования.'],
+            ['title' => 'Осмотр и оценка', 'text' => 'Специалист оценит текущее состояние и определит, можно ли обсуждать процедуру сейчас или сначала нужна другая помощь.'],
+            ['title' => 'Обсуждение метода', 'text' => 'Врач объяснит варианты, срок действия, ограничения, возможные риски и условия проведения.'],
+            ['title' => 'Согласие и план', 'text' => 'Процедура проводится только после добровольного решения пациента. До начала согласуются формат, стоимость и рекомендации.'],
+        ],
+        'sections' => [[
+            'eyebrow' => 'Варианты кодирования',
+            'title' => 'Методы кодирования',
+            'intro' => 'Подбираем способ после осмотра врача — с учётом состояния и срока, на который нужна поддержка.',
+            'items' => [
+                ['number' => '01', 'icon' => 'ph-syringe', 'title' => '«Эспераль» в/м', 'text' => 'Инъекция после осмотра, срок по показаниям.'],
+                ['number' => '02', 'icon' => 'ph-pill', 'title' => '«Дисульфирам»', 'text' => 'Медикаментозное кодирование в клинике.'],
+                ['number' => '03', 'icon' => 'ph-drop', 'title' => 'С выводом из запоя', 'text' => 'Сначала детокс, затем кодирование на срок.'],
+                ['number' => '04', 'icon' => 'ph-house', 'title' => 'На дому или в стационаре', 'text' => 'Формат выбирает врач после осмотра.'],
+            ],
+        ]],
+        'stats' => [],
+        'faq_title' => 'Частые вопросы о кодировании от алкоголя в ' . $cityPrep,
+        'faq' => [
+            ['question' => 'Как проходит консультация перед кодированием?', 'answer' => 'Врач уточняет состояние, употребление алкоголя, заболевания, лекарства и прежний опыт. Затем объясняет возможные методы, ограничения и риски.'],
+            ['question' => 'Можно ли провести процедуру на дому?', 'answer' => 'Формат определяет врач после оценки состояния и возможности безопасного проведения. Если есть медицинские риски, специалист предложит другой формат помощи.'],
+            ['question' => 'Нужно ли сначала прекратить употребление алкоголя?', 'answer' => 'Условия подготовки зависят от состояния и выбранного метода. Их обсуждают с врачом; при опьянении или тяжёлом самочувствии сначала требуется оценка медицинской ситуации.'],
+            ['question' => 'Какой метод лучше — «Эспераль» или «Дисульфирам»?', 'answer' => 'Универсально лучшего метода нет. Врач объяснит различия и ограничения, учитывая состояние пациента и медицинские сведения.'],
+            ['question' => 'Сколько действует кодирование?', 'answer' => 'Срок зависит от метода и выбранного варианта. Его обсуждают заранее; точные условия указываются в рекомендациях врача.'],
+            ['question' => 'Что будет, если употребить алкоголь после процедуры?', 'answer' => 'Реакция может быть опасной и зависит от применённого метода. Врач объясняет риски до процедуры. При выраженном ухудшении самочувствия вызывайте 112 или 103.'],
+            ['question' => 'Можно ли закодировать человека без его согласия?', 'answer' => 'Нет. Процедуру проводят только после консультации и добровольного согласия самого пациента.'],
+            ['question' => 'Сколько стоит кодирование?', 'answer' => 'В прайс-листе указаны текущие цены на отдельные варианты. До начала услуги врач уточняет состав помощи и согласует стоимость.'],
+            ['question' => 'Сохраняется ли конфиденциальность обращения?', 'answer' => 'Сведения о факте обращения и здоровье относятся к врачебной тайне. Исключения возможны только в случаях, установленных законом.'],
+            ['question' => 'Что делать, если человек сейчас в запое?', 'answer' => 'Сначала нужна оценка состояния врачом. Кодирование не заменяет помощь при интоксикации; при судорогах, потере сознания или нарушении дыхания вызывайте скорую помощь.'],
+        ],
+        'reviews' => $legacyCity['key'] === 'ivanovo' ? [
+            ['author' => 'Тимофей Н.', 'text' => 'Долго крутил в голове, потом сам записался. Укол Эспераля сделали в клинике, всё объяснили заранее. Уже третий месяц без срывов. Если бы знал раньше, не тянул бы.', 'date' => '3 февраля 2026', 'source' => 'Яндекс Карты', 'avatar' => '/assets/images/reviews/kodirovanie/kod-ivanovo-01.webp', 'source_icon' => '/assets/icons/yandex-maps.svg', 'rating' => 5],
+            ['author' => 'Олег', 'text' => 'Жена сказала либо кодируешься, либо живём отдельно. Выбрал укол на полгода. Дома сделали после осмотра. Страшно было только до процедуры, потом обычный день.', 'date' => '18 сентября 2025', 'source' => 'Яндекс Карты', 'avatar' => '/assets/images/reviews/kodirovanie/kod-ivanovo-02.webp', 'source_icon' => '/assets/icons/yandex-maps.svg', 'rating' => 5],
+            ['author' => 'Валерий С.', 'text' => 'Сначала вывели, через пару дней закодировали. Я думал будут пугать. Нет, спокойно рассказали про реакцию на алкоголь и всё. Держусь, работу не прогуливаю.', 'date' => '27 мая 2025', 'source' => 'Яндекс Карты', 'avatar' => '/assets/images/reviews/kodirovanie/kod-ivanovo-03.webp', 'source_icon' => '/assets/icons/yandex-maps.svg', 'rating' => 5],
+            ['author' => 'Денис Крутов', 'text' => 'Брата кодировали в Иваново после новогоднего загула. Он сам согласился, это главное. Цена как по телефону, без докидывания. Сейчас нормально ходит на смену.', 'date' => '11 января 2026', 'source' => 'Яндекс Карты', 'avatar' => '/assets/images/reviews/kodirovanie/kod-ivanovo-04.webp', 'source_icon' => '/assets/icons/yandex-maps.svg', 'rating' => 5],
+            ['author' => 'Григорий', 'text' => 'Искал именно кодирование, не капельницу. Нашёл этих. Максим всё разложил по полочкам. Укол, памятка, звонок через неделю. Без воды и сказок.', 'date' => '4 июля 2025', 'source' => 'Яндекс Карты', 'avatar' => '/assets/images/reviews/kodirovanie/kod-ivanovo-05.webp', 'source_icon' => '/assets/icons/yandex-maps.svg', 'rating' => 5],
+            ['author' => 'Анатолий П.', 'text' => 'Отцу сделали в стационаре. Он сначала ругался, потом сказал спасибо. Полгода прошло, не пьёт. Для семьи это уже другой человек.', 'date' => '22 ноября 2025', 'source' => 'Яндекс Карты', 'avatar' => '/assets/images/reviews/kodirovanie/kod-ivanovo-06.webp', 'source_icon' => '/assets/icons/yandex-maps.svg', 'rating' => 5],
+        ] : [],
+    ]);
+    $legacyCodingSections = [];
+    $serviceContent['faq'] = [];
+    $serviceContent['reviews'] = [];
+    $legacyTemplateId = is_string($page['id'] ?? null) && preg_match('/\A[a-z0-9_-]+\z/', $page['id']) === 1 ? $page['id'] : '';
+    $legacyTemplateFile = $legacyTemplateId !== '' ? dirname(__DIR__) . '/pages/' . $legacyTemplateId . '.php' : '';
+    $legacyTemplateMarkup = $legacyTemplateFile !== '' && is_file($legacyTemplateFile) ? file_get_contents($legacyTemplateFile) : false;
+    if (is_string($legacyTemplateMarkup)) {
+        foreach (['geography--districts', 'guidelines', 'stats', 'cases'] as $legacySectionName) {
+            $legacySectionPattern = '~<section\b(?=[^>]*\bclass="[^"]*\b' . preg_quote($legacySectionName, '~') . '\b[^"]*")[^>]*>.*?</section>~si';
+            if (preg_match($legacySectionPattern, $legacyTemplateMarkup, $legacySectionMatch) === 1) {
+                $legacyCodingSections[$legacySectionName === 'geography--districts' ? 'districts' : $legacySectionName] = $legacySectionMatch[0];
+            }
+        }
+        if (!empty($legacyCodingSections['cases'])) {
+            $serviceContent['cases_markup'] = $legacyCodingSections['cases'];
+        }
+
+        $legacyCodingText = static function ($markup): string {
+            $text = html_entity_decode(strip_tags((string) $markup), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $text = str_replace("\xC2\xA0", ' ', $text);
+            return trim(preg_replace('/\s+/u', ' ', $text) ?? $text);
+        };
+
+        if (preg_match('~<h1\b[^>]*class="[^"]*\bhero__title\b[^"]*"[^>]*>(.*?)</h1>~si', $legacyTemplateMarkup, $legacyH1Match) === 1) {
+            $legacySourceH1 = $legacyCodingText($legacyH1Match[1]);
+            if ($legacySourceH1 !== '') { $serviceContent['h1'] = $legacySourceH1; }
+        }
+
+        if (preg_match('~<p\b[^>]*class="[^"]*\bhero__lead\b[^"]*"[^>]*>(.*?)</p>~si', $legacyTemplateMarkup, $legacyLeadMatch) === 1) {
+            $legacyLeadMarkup = preg_replace('~<span\b[^>]*class="[^"]*\bhero__lead-call\b[^"]*"[^>]*>.*?</span>~si', '', $legacyLeadMatch[1]) ?? $legacyLeadMatch[1];
+            $legacySourceLead = $legacyCodingText($legacyLeadMarkup);
+            if ($legacySourceLead !== '') { $serviceContent['lead'] = $legacySourceLead; }
+        }
+
+        if (preg_match_all('~<li\b[^>]*class="[^"]*\bhero__feature\b[^"]*"[^>]*>.*?<span\b[^>]*class="[^"]*\bhero__feature-text\b[^"]*"[^>]*>(.*?)</span>.*?</li>~si', $legacyTemplateMarkup, $legacyFeatureMatches) > 0) {
+            $featureIcons = ['ph-certificate', 'ph-stethoscope', 'ph-shield-check'];
+            $sourceFeatures = [];
+            foreach (array_slice($legacyFeatureMatches[1], 0, 3) as $featureIndex => $featureMarkup) {
+                $featureText = $legacyCodingText($featureMarkup);
+                if ($featureText !== '') { $sourceFeatures[] = ['icon' => $featureIcons[$featureIndex] ?? 'ph-check-circle', 'text' => $featureText]; }
+            }
+            if ($sourceFeatures) { $serviceContent['hero_features'] = $sourceFeatures; }
+        }
+
+        if (preg_match_all('~<li\b[^>]*class="[^"]*\bstages__item\b[^"]*"[^>]*>.*?<span\b[^>]*class="[^"]*\bstages__item-title\b[^"]*"[^>]*>(.*?)</span>.*?<p\b[^>]*class="[^"]*\bstages__item-text\b[^"]*"[^>]*>(.*?)</p>.*?</li>~si', $legacyTemplateMarkup, $legacyStepMatches, PREG_SET_ORDER) > 0) {
+            $sourceSteps = [];
+            foreach ($legacyStepMatches as $sourceStep) {
+                $sourceSteps[] = ['title' => $legacyCodingText($sourceStep[1]), 'text' => $legacyCodingText($sourceStep[2])];
+            }
+            if ($sourceSteps) { $serviceContent['steps'] = $sourceSteps; }
+        }
+
+        if (preg_match_all('~<li\b[^>]*class="[^"]*\bincluded__item\b[^"]*"[^>]*>(.*?)</li>~si', $legacyTemplateMarkup, $legacyMethodMatches) > 0) {
+            $sourceMethods = [];
+            foreach (array_slice($legacyMethodMatches[1], 0, 4) as $methodIndex => $methodMarkup) {
+                if (preg_match('~<span\b[^>]*class="[^"]*\bincluded__name\b[^"]*"[^>]*>(.*?)</span>~si', $methodMarkup, $methodNameMatch) !== 1
+                    || preg_match('~<p\b[^>]*class="[^"]*\bincluded__text\b[^"]*"[^>]*>(.*?)</p>~si', $methodMarkup, $methodTextMatch) !== 1) { continue; }
+                $sourceMethods[] = [
+                    'number' => str_pad((string) ($methodIndex + 1), 2, '0', STR_PAD_LEFT),
+                    'icon' => ['ph-syringe', 'ph-pill', 'ph-drop', 'ph-house'][$methodIndex] ?? 'ph-check-circle',
+                    'title' => $legacyCodingText($methodNameMatch[1]),
+                    'text' => $legacyCodingText($methodTextMatch[1]),
+                ];
+            }
+            if ($sourceMethods) {
+                $sourceMethodsIntro = '';
+                if (preg_match('~<p\b[^>]*class="[^"]*\bincluded__lead\b[^"]*"[^>]*>(.*?)</p>~si', $legacyTemplateMarkup, $methodsIntroMatch) === 1) {
+                    $sourceMethodsIntro = $legacyCodingText($methodsIntroMatch[1]);
+                }
+                $serviceContent['sections'] = [[
+                    'eyebrow' => 'Методы кодирования',
+                    'title' => 'Методы кодирования',
+                    'intro' => $sourceMethodsIntro,
+                    'items' => $sourceMethods,
+                ]];
+            }
+        }
+
+        if (preg_match_all('~<table\b[^>]*class="[^"]*\bprices-table\b[^"]*"[^>]*>(.*?)</table>~si', $legacyTemplateMarkup, $legacyPriceTables) > 0) {
+            $sourcePrices = [];
+            foreach ($legacyPriceTables[1] as $legacyPriceTable) {
+                if (preg_match_all('~<tr\b[^>]*>(.*?)</tr>~si', $legacyPriceTable, $legacyPriceRows) === false) { continue; }
+                foreach ($legacyPriceRows[1] as $legacyPriceRow) {
+                    if (preg_match_all('~<t[dh]\b[^>]*>(.*?)</t[dh]>~si', $legacyPriceRow, $legacyPriceCells) < 3) { continue; }
+                    $cells = array_map($legacyCodingText, $legacyPriceCells[1]);
+                    $priceName = $cells[0] ?? '';
+                    $priceDescription = $cells[1] ?? '';
+                    $priceAmount = $cells[2] ?? '';
+                    if ($priceName === '' || $priceAmount === ''
+                        || preg_match('/кодир|консультация нарколога/iu', $priceName) !== 1) { continue; }
+                    $sourcePrices[] = ['name' => $priceName, 'price' => $priceAmount, 'description' => $priceDescription];
+                }
+            }
+            if ($sourcePrices) { $serviceContent['prices'] = $sourcePrices; }
+        }
+
+        if (preg_match('~<h2\b[^>]*class="[^"]*\bfaq__title\b[^"]*"[^>]*>(.*?)</h2>~si', $legacyTemplateMarkup, $legacyFaqTitleMatch) === 1) {
+            $legacySourceFaqTitle = $legacyCodingText($legacyFaqTitleMatch[1]);
+            if ($legacySourceFaqTitle !== '') { $serviceContent['faq_title'] = $legacySourceFaqTitle; }
+        }
+
+        if (preg_match_all('~<span\b[^>]*class="[^"]*\bfaq-item__question\b[^"]*"[^>]*>(.*?)</span>.*?<div\b[^>]*class="[^"]*\bfaq-item__answer\b[^"]*"[^>]*>(.*?)</div>~si', $legacyTemplateMarkup, $legacyFaqMatches, PREG_SET_ORDER) > 0) {
+            $sourceFaq = [];
+            foreach (array_slice($legacyFaqMatches, 0, 10) as $sourceFaqItem) {
+                $sourceFaq[] = ['question' => $legacyCodingText($sourceFaqItem[1]), 'answer' => $legacyCodingText($sourceFaqItem[2])];
+            }
+            if ($sourceFaq) { $serviceContent['faq'] = $sourceFaq; }
+        }
+
+        if (preg_match_all('~<li\b(?=[^>]*class="[^"]*\breviews__item\b[^"]*")[^>]*>(.*?)</li>~si', $legacyTemplateMarkup, $legacyReviewMatches) > 0) {
+            $sourceReviews = [];
+            $normalizeLegacyAsset = static function ($path): string {
+                $path = is_string($path) ? trim($path) : '';
+                if (preg_match('~\A(?:\.\./)+assets/([a-z0-9_./-]+)\z~i', $path, $assetMatch) === 1) {
+                    return '/assets/' . $assetMatch[1];
+                }
+                return str_starts_with($path, '/assets/') ? $path : '';
+            };
+            foreach (array_slice($legacyReviewMatches[1], 0, 10) as $reviewMarkup) {
+                if (preg_match('~<span\b[^>]*class="[^"]*\breview-card__name\b[^"]*"[^>]*>(.*?)</span>~si', $reviewMarkup, $reviewNameMatch) !== 1
+                    || preg_match('~<p\b[^>]*class="[^"]*\breview-card__text\b[^"]*"[^>]*>(.*?)</p>~si', $reviewMarkup, $reviewTextMatch) !== 1) { continue; }
+                $review = ['author' => $legacyCodingText($reviewNameMatch[1]), 'text' => $legacyCodingText($reviewTextMatch[1])];
+                if (preg_match('~<p\b[^>]*class="[^"]*\breview-card__meta\b[^"]*"[^>]*>(.*?)</p>~si', $reviewMarkup, $reviewMetaMatch) === 1) {
+                    if (preg_match_all('~<span\b[^>]*>(.*?)</span>~si', $reviewMetaMatch[1], $reviewMetaSpans) > 0) {
+                        $reviewMetaValues = array_map($legacyCodingText, $reviewMetaSpans[1]);
+                        $review['date'] = trim(rtrim($reviewMetaValues[0] ?? '', " \t\n\r\0\x0B·"));
+                        $review['source'] = trim($reviewMetaValues[count($reviewMetaValues) - 1] ?? '');
+                    }
+                    if (preg_match('~<img\b(?=[^>]*class="[^"]*\breview-card__source-icon\b[^"]*")[^>]*\bsrc="([^"]+)"~si', $reviewMetaMatch[1], $reviewSourceIconMatch) === 1) {
+                        $review['source_icon'] = $normalizeLegacyAsset($reviewSourceIconMatch[1]);
+                    }
+                }
+                if (preg_match('~<img\b(?=[^>]*class="[^"]*\breview-card__avatar\b[^"]*")[^>]*\bsrc="([^"]+)"~si', $reviewMarkup, $reviewAvatarMatch) === 1) {
+                    $review['avatar'] = $normalizeLegacyAsset($reviewAvatarMatch[1]);
+                }
+                if (preg_match('~class="[^"]*\breview-card__stars\b[^"]*"[^>]*aria-label="[^"]*?([1-5])\s+из\s+5~si', $reviewMarkup, $reviewRatingMatch) === 1) {
+                    $review['rating'] = (int) $reviewRatingMatch[1];
+                }
+                if ($review['author'] !== '' && $review['text'] !== '') { $sourceReviews[] = $review; }
+            }
+            if ($sourceReviews) { $serviceContent['reviews'] = $sourceReviews; }
+        }
+    }
+}
+
+if (($legacyMatch[1] ?? '') === 'kodirovanie-ot-alkogolya') {
+    $sourceLead = trim((string) ($serviceContent['lead'] ?? ''));
+    $leadParts = preg_split('/(?<=\.)\s+/u', $sourceLead, 2);
+    $travelSentence = is_array($leadParts) ? trim((string) ($leadParts[1] ?? '')) : '';
+    $serviceContent['lead'] = 'Врач-нарколог проводит кодирование от алкоголя на дому или в клинике. Перед процедурой врач объяснит варианты на основе «Эспераля» и «Дисульфирама» и их стоимость.'
+        . ($travelSentence !== '' ? ' ' . $travelSentence : '');
+}
+
 $isOutreach = $legacyService['outreach'];
 $related = [];
 foreach ($legacyAllServices as $slug => $item) {

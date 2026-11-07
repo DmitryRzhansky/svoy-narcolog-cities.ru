@@ -200,7 +200,6 @@
     "related_title": "Какую медицинскую помощь оказывают при токсикомании в Иванове",
     "related_intro": "Лечение токсикомании в Иванове: врач уточняет вещества, обстоятельства употребления и текущее состояние пациента. В зависимости от результатов оценки обсуждаются обследование, лечение зависимости и дальнейшая реабилитация.",
     "related": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/",
@@ -227,7 +226,6 @@
     "service_url": "/uslugi/drugie-zavisimosti/toksikomaniya/",
     "location_url": "/uslugi/drugie-zavisimosti/toksikomaniya/",
     "menu_links": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/",
@@ -248,6 +246,20 @@
         "slug": "vyzov-narkologa",
         "category": "outreach",
         "description": "Врач приезжает по согласованному адресу, уточняет состояние пациента, заболевания и принимаемые препараты. По результатам осмотра обсуждает возможную помощь и её стоимость."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   },
@@ -452,7 +464,6 @@
     "related_title": "Какую медицинскую помощь оказывают при токсикомании в Шуе",
     "related_intro": "Лечение токсикомании в Шуе: врач уточняет вещества, обстоятельства употребления и текущее состояние пациента. В зависимости от результатов оценки обсуждаются обследование, лечение зависимости и дальнейшая реабилитация.",
     "related": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/shuya/",
@@ -479,7 +490,6 @@
     "service_url": "/uslugi/drugie-zavisimosti/toksikomaniya/oblast/shuya/",
     "location_url": "/uslugi/drugie-zavisimosti/toksikomaniya/oblast/shuya/",
     "menu_links": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/shuya/",
@@ -500,6 +510,20 @@
         "slug": "vyzov-narkologa",
         "category": "outreach",
         "description": "Врач приезжает по согласованному адресу, уточняет состояние пациента, заболевания и принимаемые препараты. По результатам осмотра обсуждает возможную помощь и её стоимость."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   },
@@ -704,7 +728,6 @@
     "related_title": "Какую медицинскую помощь оказывают при токсикомании в Кинешме",
     "related_intro": "Лечение токсикомании в Кинешме: врач уточняет вещества, обстоятельства употребления и текущее состояние пациента. В зависимости от результатов оценки обсуждаются обследование, лечение зависимости и дальнейшая реабилитация.",
     "related": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/kineshma/",
@@ -731,7 +754,6 @@
     "service_url": "/uslugi/drugie-zavisimosti/toksikomaniya/oblast/kineshma/",
     "location_url": "/uslugi/drugie-zavisimosti/toksikomaniya/oblast/kineshma/",
     "menu_links": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/kineshma/",
@@ -752,6 +774,20 @@
         "slug": "vyzov-narkologa",
         "category": "outreach",
         "description": "Врач приезжает по согласованному адресу, уточняет состояние пациента, заболевания и принимаемые препараты. По результатам осмотра обсуждает возможную помощь и её стоимость."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   },
@@ -956,7 +992,6 @@
     "related_title": "Какую медицинскую помощь оказывают при токсикомании в Кохме",
     "related_intro": "Лечение токсикомании в Кохме: врач уточняет вещества, обстоятельства употребления и текущее состояние пациента. В зависимости от результатов оценки обсуждаются обследование, лечение зависимости и дальнейшая реабилитация.",
     "related": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/kokhma/",
@@ -983,7 +1018,6 @@
     "service_url": "/uslugi/drugie-zavisimosti/toksikomaniya/oblast/kokhma/",
     "location_url": "/uslugi/drugie-zavisimosti/toksikomaniya/oblast/kokhma/",
     "menu_links": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/kokhma/",
@@ -1004,6 +1038,20 @@
         "slug": "vyzov-narkologa",
         "category": "outreach",
         "description": "Врач приезжает по согласованному адресу, уточняет состояние пациента, заболевания и принимаемые препараты. По результатам осмотра обсуждает возможную помощь и её стоимость."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   },
@@ -1208,7 +1256,6 @@
     "related_title": "Какую медицинскую помощь оказывают при токсикомании в Фурманове",
     "related_intro": "Лечение токсикомании в Фурманове: врач уточняет вещества, обстоятельства употребления и текущее состояние пациента. В зависимости от результатов оценки обсуждаются обследование, лечение зависимости и дальнейшая реабилитация.",
     "related": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/furmanov/",
@@ -1235,7 +1282,6 @@
     "service_url": "/uslugi/drugie-zavisimosti/toksikomaniya/oblast/furmanov/",
     "location_url": "/uslugi/drugie-zavisimosti/toksikomaniya/oblast/furmanov/",
     "menu_links": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/furmanov/",
@@ -1256,6 +1302,20 @@
         "slug": "vyzov-narkologa",
         "category": "outreach",
         "description": "Врач приезжает по согласованному адресу, уточняет состояние пациента, заболевания и принимаемые препараты. По результатам осмотра обсуждает возможную помощь и её стоимость."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   },
@@ -1460,7 +1520,6 @@
     "related_title": "Какую медицинскую помощь оказывают при токсикомании в Приволжске",
     "related_intro": "Лечение токсикомании в Приволжске: врач уточняет вещества, обстоятельства употребления и текущее состояние пациента. В зависимости от результатов оценки обсуждаются обследование, лечение зависимости и дальнейшая реабилитация.",
     "related": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/privolzhsk/",
@@ -1487,7 +1546,6 @@
     "service_url": "/uslugi/drugie-zavisimosti/toksikomaniya/oblast/privolzhsk/",
     "location_url": "/uslugi/drugie-zavisimosti/toksikomaniya/oblast/privolzhsk/",
     "menu_links": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/privolzhsk/",
@@ -1508,6 +1566,20 @@
         "slug": "vyzov-narkologa",
         "category": "outreach",
         "description": "Врач приезжает по согласованному адресу, уточняет состояние пациента, заболевания и принимаемые препараты. По результатам осмотра обсуждает возможную помощь и её стоимость."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   },
@@ -1712,7 +1784,6 @@
     "related_title": "Какую медицинскую помощь оказывают при токсикомании в Ивановской области",
     "related_intro": "Лечение токсикомании в Ивановской области: врач уточняет вещества, обстоятельства употребления и текущее состояние пациента. В зависимости от результатов оценки обсуждаются обследование, лечение зависимости и дальнейшая реабилитация.",
     "related": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/",
@@ -1739,7 +1810,6 @@
     "service_url": "/uslugi/drugie-zavisimosti/toksikomaniya/oblast/",
     "location_url": "/uslugi/drugie-zavisimosti/toksikomaniya/oblast/",
     "menu_links": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/",
@@ -1760,6 +1830,20 @@
         "slug": "vyzov-narkologa",
         "category": "outreach",
         "description": "Врач приезжает по согласованному адресу, уточняет состояние пациента, заболевания и принимаемые препараты. По результатам осмотра обсуждает возможную помощь и её стоимость."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   }

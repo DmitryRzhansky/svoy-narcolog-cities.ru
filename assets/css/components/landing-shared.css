@@ -47,36 +47,11 @@
 .landing-reviewer__name, .landing-reviewer__value { font-size: .95rem; font-weight: 700; line-height: 1.35; }
 .landing-reviewer__link { color: var(--color-hero); font-size: .85rem; }
 
-.landing-contact {
-  display: grid;
-  gap: 1.5rem;
-  width: min(calc(100% - 0.75rem), 90rem);
-  margin: var(--section-space) auto;
-  padding: 1.5rem;
-  border-radius: 1.5rem;
-  background: var(--color-hero);
-  color: #fff;
-}
-.landing-contact__copy { display: grid; align-content: start; gap: 1rem; }
-.landing-contact__title { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.1; text-transform: uppercase; }
-.landing-contact__copy p { line-height: 1.5; }
-.landing-contact__phone a { color: inherit; font-weight: 700; }
-.landing-contact__form { display: grid; gap: 1rem; padding: 1.25rem; border-radius: 1.25rem; background: #fff; color: var(--color-text); }
-.landing-contact__field { display: grid; gap: .35rem; font-size: .9rem; font-weight: 600; }
-.landing-contact__field input, .landing-contact__field textarea { width: 100%; padding: .8rem 1rem; border: 1px solid #b9d1df; border-radius: .75rem; background: #f8fcfe; color: inherit; font: inherit; }
-.landing-contact__field textarea { resize: vertical; }
-.landing-contact__field input:focus-visible, .landing-contact__field textarea:focus-visible { outline: 3px solid #4ca8d0; outline-offset: 2px; }
-.landing-contact__consent { display: flex; align-items: flex-start; gap: .55rem; font-size: .8rem; line-height: 1.45; }
-.landing-contact__consent input { margin-top: .2rem; }
-.landing-contact__consent a { color: inherit; text-decoration: underline; }
-.landing-contact__status { line-height: 1.45; }
-
 @media (min-width: 48rem) {
   .landing-legal { width: min(calc(100% - 1.25rem), 90rem); }
   .landing-legal__layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .landing-legal__disclaimer, .landing-legal__sources { padding: 2rem; }
   .landing-reviewer__credits { grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr) minmax(0, 1fr); align-items: center; }
-  .landing-contact { width: min(calc(100% - 1.25rem), 90rem); grid-template-columns: 1fr 1fr; align-items: start; padding: 2rem; gap: 2rem; }
   .landing-reviewer { width: min(calc(100% - 1.25rem), 90rem); padding: 2rem; }
   .landing-reviewer__content { gap: 1.5rem; }
 }

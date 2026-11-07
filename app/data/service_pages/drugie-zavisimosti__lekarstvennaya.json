@@ -200,7 +200,6 @@
     "related_title": "Какая помощь доступна при лекарственной зависимости в Иванове",
     "related_intro": "Лечение лекарственной зависимости в Иванове: врач оценивает назначение препарата, фактический приём и состояние пациента. По ситуации могут потребоваться обследование, помощь при симптомах отмены и согласование последующего наблюдения.",
     "related": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/",
@@ -248,7 +247,6 @@
     "service_url": "/uslugi/drugie-zavisimosti/lekarstvennaya/",
     "location_url": "/uslugi/drugie-zavisimosti/lekarstvennaya/",
     "menu_links": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/",
@@ -276,6 +274,20 @@
         "slug": "vyzov-narkologa",
         "category": "outreach",
         "description": "Врач приезжает по согласованному адресу, уточняет состояние пациента, заболевания и принимаемые препараты. По результатам осмотра обсуждает возможную помощь и её стоимость."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   },
@@ -480,7 +492,6 @@
     "related_title": "Какая помощь доступна при лекарственной зависимости в Шуе",
     "related_intro": "Лечение лекарственной зависимости в Шуе: врач оценивает назначение препарата, фактический приём и состояние пациента. По ситуации могут потребоваться обследование, помощь при симптомах отмены и согласование последующего наблюдения.",
     "related": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/shuya/",
@@ -528,7 +539,6 @@
     "service_url": "/uslugi/drugie-zavisimosti/lekarstvennaya/oblast/shuya/",
     "location_url": "/uslugi/drugie-zavisimosti/lekarstvennaya/oblast/shuya/",
     "menu_links": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/shuya/",
@@ -556,6 +566,20 @@
         "slug": "vyzov-narkologa",
         "category": "outreach",
         "description": "Врач приезжает по согласованному адресу, уточняет состояние пациента, заболевания и принимаемые препараты. По результатам осмотра обсуждает возможную помощь и её стоимость."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   },
@@ -760,7 +784,6 @@
     "related_title": "Какая помощь доступна при лекарственной зависимости в Кинешме",
     "related_intro": "Лечение лекарственной зависимости в Кинешме: врач оценивает назначение препарата, фактический приём и состояние пациента. По ситуации могут потребоваться обследование, помощь при симптомах отмены и согласование последующего наблюдения.",
     "related": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/kineshma/",
@@ -808,7 +831,6 @@
     "service_url": "/uslugi/drugie-zavisimosti/lekarstvennaya/oblast/kineshma/",
     "location_url": "/uslugi/drugie-zavisimosti/lekarstvennaya/oblast/kineshma/",
     "menu_links": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/kineshma/",
@@ -836,6 +858,20 @@
         "slug": "vyzov-narkologa",
         "category": "outreach",
         "description": "Врач приезжает по согласованному адресу, уточняет состояние пациента, заболевания и принимаемые препараты. По результатам осмотра обсуждает возможную помощь и её стоимость."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   },
@@ -1040,7 +1076,6 @@
     "related_title": "Какая помощь доступна при лекарственной зависимости в Кохме",
     "related_intro": "Лечение лекарственной зависимости в Кохме: врач оценивает назначение препарата, фактический приём и состояние пациента. По ситуации могут потребоваться обследование, помощь при симптомах отмены и согласование последующего наблюдения.",
     "related": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/kokhma/",
@@ -1088,7 +1123,6 @@
     "service_url": "/uslugi/drugie-zavisimosti/lekarstvennaya/oblast/kokhma/",
     "location_url": "/uslugi/drugie-zavisimosti/lekarstvennaya/oblast/kokhma/",
     "menu_links": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/kokhma/",
@@ -1116,6 +1150,20 @@
         "slug": "vyzov-narkologa",
         "category": "outreach",
         "description": "Врач приезжает по согласованному адресу, уточняет состояние пациента, заболевания и принимаемые препараты. По результатам осмотра обсуждает возможную помощь и её стоимость."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   },
@@ -1320,7 +1368,6 @@
     "related_title": "Какая помощь доступна при лекарственной зависимости в Фурманове",
     "related_intro": "Лечение лекарственной зависимости в Фурманове: врач оценивает назначение препарата, фактический приём и состояние пациента. По ситуации могут потребоваться обследование, помощь при симптомах отмены и согласование последующего наблюдения.",
     "related": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/furmanov/",
@@ -1368,7 +1415,6 @@
     "service_url": "/uslugi/drugie-zavisimosti/lekarstvennaya/oblast/furmanov/",
     "location_url": "/uslugi/drugie-zavisimosti/lekarstvennaya/oblast/furmanov/",
     "menu_links": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/furmanov/",
@@ -1396,6 +1442,20 @@
         "slug": "vyzov-narkologa",
         "category": "outreach",
         "description": "Врач приезжает по согласованному адресу, уточняет состояние пациента, заболевания и принимаемые препараты. По результатам осмотра обсуждает возможную помощь и её стоимость."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   },
@@ -1600,7 +1660,6 @@
     "related_title": "Какая помощь доступна при лекарственной зависимости в Приволжске",
     "related_intro": "Лечение лекарственной зависимости в Приволжске: врач оценивает назначение препарата, фактический приём и состояние пациента. По ситуации могут потребоваться обследование, помощь при симптомах отмены и согласование последующего наблюдения.",
     "related": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/privolzhsk/",
@@ -1648,7 +1707,6 @@
     "service_url": "/uslugi/drugie-zavisimosti/lekarstvennaya/oblast/privolzhsk/",
     "location_url": "/uslugi/drugie-zavisimosti/lekarstvennaya/oblast/privolzhsk/",
     "menu_links": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/privolzhsk/",
@@ -1676,6 +1734,20 @@
         "slug": "vyzov-narkologa",
         "category": "outreach",
         "description": "Врач приезжает по согласованному адресу, уточняет состояние пациента, заболевания и принимаемые препараты. По результатам осмотра обсуждает возможную помощь и её стоимость."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   },
@@ -1880,7 +1952,6 @@
     "related_title": "Какая помощь доступна при лекарственной зависимости в Ивановской области",
     "related_intro": "Лечение лекарственной зависимости в Ивановской области: врач оценивает назначение препарата, фактический приём и состояние пациента. По ситуации могут потребоваться обследование, помощь при симптомах отмены и согласование последующего наблюдения.",
     "related": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/",
@@ -1928,7 +1999,6 @@
     "service_url": "/uslugi/drugie-zavisimosti/lekarstvennaya/oblast/",
     "location_url": "/uslugi/drugie-zavisimosti/lekarstvennaya/oblast/",
     "menu_links": [
-
       {
         "title": "Лечение наркомании",
         "url": "/uslugi/lechenie-narkomanii/oblast/",
@@ -1956,6 +2026,20 @@
         "slug": "vyzov-narkologa",
         "category": "outreach",
         "description": "Врач приезжает по согласованному адресу, уточняет состояние пациента, заболевания и принимаемые препараты. По результатам осмотра обсуждает возможную помощь и её стоимость."
+      }
+    ],
+    "hero_features": [
+      {
+        "icon": "ph-certificate",
+        "text": "Лицензия МЗ РФ"
+      },
+      {
+        "icon": "ph-stethoscope",
+        "text": "Врачи с опытом от 10 лет"
+      },
+      {
+        "icon": "ph-shield-check",
+        "text": "Полная анонимность"
       }
     ]
   }

@@ -1,4 +1,12 @@
-<?php if (!defined('SITE_RENDERING')) { http_response_code(404); exit; } ?><main id="content">
+<?php if (!defined('SITE_RENDERING')) { http_response_code(404); exit; } ?>
+<?php
+require __DIR__ . '/../components/legacy-service-context.php';
+if (!empty($isOutreach)) {
+    require __DIR__ . '/../components/outreach-reference-page.php';
+    return;
+}
+?>
+<main id="content" class="service-page--outreach">
       <section class="hero hero--service" aria-labelledby="hero-title">
         <div class="hero__layout">
           <div class="hero__content">
@@ -1768,19 +1776,17 @@
               Круглосуточно на связи
             </p>
             <span class="consult-banner__title" id="consult-banner-title">
-              <span class="consult-banner__title-line">Оставьте заявку на</span>
+              <span class="consult-banner__title-line">Получите</span>
               <span class="consult-banner__title-line title-accent">бесплатную консультацию</span>
             </span>
-            <button
-              class="button button--consult"
-              type="button"
-              data-modal-open="consult"
+            <a
+              class="button button--consult" href="tel:+79936021432"
             >
-              <span>Получить консультацию</span>
+              <span>Позвонить врачу</span>
               <span class="button__arrow">
                 <span class="icon icon--arrow" aria-hidden="true"></span>
               </span>
-            </button>
+            </a>
           </div>
 
           <div class="consult-banner__media">
@@ -1808,7 +1814,8 @@
           </div>
         </div>
       </section>
-          <section class="faq" aria-labelledby="faq-title" data-faq>
+          <?php require __DIR__ . '/../components/privacy-section.php'; ?>
+<section class="faq" aria-labelledby="faq-title" data-faq>
         <h2 class="faq__title" id="faq-title">Частые вопросы о выводе из запоя в <span class="title-accent">Фурманове</span></h2>
 
         <div class="faq__grid">

@@ -11,8 +11,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$telegramToken = '8786116533:AAGCox4vaVBUkau6HcRBM6m6xSIikPTZfeU';
-$chatId = '-5529601864';
 
 $name = trim((string) ($_POST['name'] ?? ''));
 $phone = trim((string) ($_POST['phone'] ?? ''));
@@ -65,12 +63,51 @@ if ($page !== '') {
     $text .= 'Страница: ' . $page . "\n";
 }
 
+$telegramConfigPath = getenv('TELEGRAM_CONFIG_PATH');
+if (!is_string($telegramConfigPath) || trim($telegramConfigPath) === '') {
+    $telegramConfigPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'private' . DIRECTORY_SEPARATOR . 'telegram.php';
+}
+
+$telegramConfig = null;
+if (is_file($telegramConfigPath)) {
+    try {
+        $loadedConfig = require $telegramConfigPath;
+        if (is_array($loadedConfig)) {
+            $telegramConfig = $loadedConfig;
+        }
+    } catch (Throwable $error) {
+        error_log('Telegram configuration could not be loaded.');
+    }
+}
+
+$telegramToken = is_array($telegramConfig) ? (string) ($telegramConfig['token'] ?? '') : '';
+$chatId = is_array($telegramConfig) ? (string) ($telegramConfig['chat_id'] ?? '') : '';
+if ($telegramToken === '' || $chatId === '') {
+    $telegramToken = (string) (getenv('TELEGRAM_BOT_TOKEN') ?: '');
+    $chatId = (string) (getenv('TELEGRAM_CHAT_ID') ?: '');
+}
+
+if ($telegramToken === '' || $chatId === '') {
+    error_log('Telegram credentials are not configured.');
+    http_response_code(502);
+    echo json_encode([
+        'ok' => false,
+        'error' => 'Не удалось отправить заявку. Позвоните нам или напишите в мессенджер.',
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 $payload = http_build_query([
     'chat_id' => $chatId,
     'text' => $text,
 ]);
 
-$url = 'https://api.telegram.org/bot' . $telegramToken . '/sendMessage';
+$telegramApiBaseUrl = getenv('TELEGRAM_API_BASE_URL');
+if (!is_string($telegramApiBaseUrl) || trim($telegramApiBaseUrl) === '') {
+    $telegramApiBaseUrl = 'https://api.telegram.org';
+}
+
+$url = rtrim($telegramApiBaseUrl, '/') . '/bot' . $telegramToken . '/sendMessage';
 
 $context = stream_context_create([
     'http' => [

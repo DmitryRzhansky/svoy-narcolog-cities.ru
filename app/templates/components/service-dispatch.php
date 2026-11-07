@@ -4,6 +4,9 @@ $dispatchEscape = static fn($value): string => htmlspecialchars(is_scalar($value
 $dispatchHeading = is_callable($serviceHeadingMarkup ?? null) ? $serviceHeadingMarkup : $dispatchEscape;
 $dispatchTitle = (string) ($dispatchData['title'] ?? 'Как вызвать врача на дом');
 $dispatchName = (string) ($dispatchData['service_name'] ?? '');
+$dispatchIsOutreach = !empty($dispatchData['is_outreach']);
+$dispatchCustomSteps = is_array($dispatchData['steps'] ?? null) ? array_values($dispatchData['steps']) : [];
+if (!$dispatchIsOutreach && !$dispatchCustomSteps) { return; }
 $dispatchLocation = (string) ($dispatchData['location_name'] ?? 'Иваново');
 $dispatchCities = ['Иваново' => 'ivanovo', 'Шуя' => 'shuya', 'Кинешма' => 'kineshma', 'Кохма' => 'kokhma', 'Фурманов' => 'furmanov', 'Приволжск' => 'privolzhsk', 'Ивановская область' => 'oblast'];
 $dispatchLocationKey = $dispatchCities[$dispatchLocation] ?? 'ivanovo';
@@ -54,18 +57,30 @@ $dispatchSlides = [
         'Не пытайтесь самостоятельно проводить детоксикацию или вызывать рвоту.',
     ]],
 ];
+if ($dispatchCustomSteps) {
+    $dispatchImages = ['address', 'patient', 'dispatch', 'prepare'];
+    $dispatchSlides = [];
+    foreach ($dispatchCustomSteps as $stepIndex => $step) {
+        if (!is_array($step)) { continue; }
+        $stepTitle = is_scalar($step['title'] ?? null) ? trim((string) $step['title']) : '';
+        $stepCopy = is_scalar($step['text'] ?? null) ? trim((string) $step['text']) : '';
+        if ($stepTitle === '' && $stepCopy === '') { continue; }
+        $dispatchSlides[] = [
+            'image' => $dispatchImages[$stepIndex % count($dispatchImages)],
+            'title' => $stepTitle,
+            'intro' => $stepCopy,
+            'items' => [],
+        ];
+    }
+}
+$dispatchIntro = is_scalar($dispatchData['intro'] ?? null) ? trim((string) $dispatchData['intro']) : '';
 ?>
 <section class="service-page__section service-dispatch" aria-labelledby="service-dispatch-title" data-service-dispatch>
   <div class="service-dispatch__heading">
     <div><h2 class="service-page__title" id="service-dispatch-title"><?= $dispatchHeading($dispatchTitle) ?></h2></div>
-    <p>Связаться с клиникой может сам пациент или близкий человек. До выезда диспетчер уточнит адрес и состояние, чтобы определить доступный формат первичной помощи.</p>
+    <?php if ($dispatchIsOutreach): ?><p>Связаться с клиникой может сам пациент или близкий человек. До выезда диспетчер уточнит адрес и состояние, чтобы определить доступный формат первичной помощи.</p><?php elseif ($dispatchIntro !== ''): ?><p><?= $dispatchEscape($dispatchIntro) ?></p><?php endif; ?>
   </div>
-  <div class="service-dispatch__contact">
-    <span class="icon icon--phone service-dispatch__contact-icon" aria-hidden="true"></span>
-    <div><p>Свяжитесь с диспетчером</p><a href="tel:+79936021432">+7 (993) 602-14-32</a><p>Расскажите, что произошло, и получите информацию об условиях вызова.</p></div>
-    <a class="service-dispatch__call" href="tel:+79936021432">Позвонить в клинику</a>
-  </div>
-  <div class="service-dispatch__carousel" role="region" aria-roledescription="карусель" aria-label="Как организовать вызов врача" data-dispatch-carousel>
+  <div class="service-dispatch__carousel" role="region" aria-roledescription="карусель" aria-label="<?= $dispatchEscape($dispatchIsOutreach ? 'Как организовать вызов врача' : $dispatchTitle) ?>" data-dispatch-carousel>
     <div class="service-dispatch__slides" aria-live="polite">
       <?php foreach ($dispatchSlides as $index => $slide): ?>
       <article class="service-dispatch__slide service-dispatch__slide--<?= $dispatchEscape($slide['image']) ?>" data-dispatch-slide aria-label="Шаг <?= $index + 1 ?> из <?= count($dispatchSlides) ?>">
@@ -74,18 +89,17 @@ $dispatchSlides = [
           <p class="service-dispatch__number">Шаг <?= str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) ?> <span>из <?= count($dispatchSlides) ?></span></p>
           <p class="service-dispatch__slide-title"><?= $dispatchEscape($slide['title']) ?></p>
           <p><?= $dispatchEscape($slide['intro']) ?></p>
-          <ul class="service-dispatch__details"><?php foreach ($slide['items'] as $item): ?><li><?= $dispatchEscape($item) ?></li><?php endforeach; ?></ul>
-          <?php if ($index === count($dispatchSlides) - 1): ?><aside class="service-dispatch__urgent"><strong>Когда нужна скорая помощь</strong><p>При потере сознания, судорогах, нарушении дыхания, сильной боли в груди или резкой спутанности сознания сразу вызывайте скорую: <a href="tel:103">103</a> или <a href="tel:112">112</a>.</p></aside><?php endif; ?>
+          <?php if (!empty($slide['items'])): ?><ul class="service-dispatch__details"><?php foreach ($slide['items'] as $item): ?><li><?= $dispatchEscape($item) ?></li><?php endforeach; ?></ul><?php endif; ?>
+          <?php if ($dispatchIsOutreach && $index === count($dispatchSlides) - 1): ?><aside class="service-dispatch__urgent"><strong><span class="icon icon--aid service-dispatch__urgent-icon" aria-hidden="true"></span>Когда нужна скорая помощь</strong><p>При потере сознания, судорогах, нарушении дыхания, сильной боли в груди или резкой спутанности сознания сразу вызывайте скорую: <a href="tel:103">103</a> или <a href="tel:112">112</a>.</p></aside><?php endif; ?>
         </div>
       </article>
       <?php endforeach; ?>
     </div>
     <div class="service-dispatch__controls" data-dispatch-controls hidden>
-      <button class="service-dispatch__arrow" type="button" data-dispatch-prev aria-label="Предыдущий шаг">Назад</button>
-      <span data-dispatch-status aria-live="polite">1 / <?= count($dispatchSlides) ?></span>
-      <button class="service-dispatch__arrow" type="button" data-dispatch-next aria-label="Следующий шаг">Далее</button>
+      <button class="service-dispatch__arrow service-dispatch__arrow--prev" type="button" data-dispatch-prev aria-label="Предыдущий шаг"><span class="icon icon--arrow" aria-hidden="true"></span></button>
+      <span class="visually-hidden" data-dispatch-status aria-live="polite">1 / <?= count($dispatchSlides) ?></span>
+      <button class="service-dispatch__arrow" type="button" data-dispatch-next aria-label="Следующий шаг"><span class="icon icon--arrow" aria-hidden="true"></span></button>
     </div>
   </div>
-  <div class="service-dispatch__travel"><span class="icon icon--clock" aria-hidden="true"></span><div><strong>Ориентир по маршруту</strong><p><?= $dispatchEscape($dispatchTravel) ?></p></div></div>
 </section>
 <script type="module" src="/assets/js/modules/service-outreach-rich.js"></script>

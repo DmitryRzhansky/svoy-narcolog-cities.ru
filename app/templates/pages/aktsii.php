@@ -21,16 +21,14 @@
               <p class="promo-card__label">Скидка</p>
               <p class="promo-card__discount">5%</p>
               <span class="promo-card__title">При повторном обращении</span>
-              <button
-                class="button button--consult promo-card__action"
-                type="button"
-                data-modal-open="consult"
+              <a
+                class="button button--consult promo-card__action" href="tel:+79936021432"
               >
-                <span>Получить скидку</span>
+                <span>Уточнить скидку</span>
                 <span class="button__arrow">
                   <span class="icon icon--arrow" aria-hidden="true"></span>
                 </span>
-              </button>
+              </a>
             </article>
           </li>
           <li>
@@ -38,16 +36,14 @@
               <p class="promo-card__label">Скидка</p>
               <p class="promo-card__discount">10%</p>
               <span class="promo-card__title">Капельница + кодирование</span>
-              <button
-                class="button button--consult promo-card__action"
-                type="button"
-                data-modal-open="consult"
+              <a
+                class="button button--consult promo-card__action" href="tel:+79936021432"
               >
-                <span>Получить скидку</span>
+                <span>Уточнить скидку</span>
                 <span class="button__arrow">
                   <span class="icon icon--arrow" aria-hidden="true"></span>
                 </span>
-              </button>
+              </a>
             </article>
           </li>
           <li>
@@ -55,16 +51,14 @@
               <p class="promo-card__label">Скидка</p>
               <p class="promo-card__discount">10%</p>
               <span class="promo-card__title">Участникам СВО</span>
-              <button
-                class="button button--consult promo-card__action"
-                type="button"
-                data-modal-open="consult"
+              <a
+                class="button button--consult promo-card__action" href="tel:+79936021432"
               >
-                <span>Получить скидку</span>
+                <span>Уточнить скидку</span>
                 <span class="button__arrow">
                   <span class="icon icon--arrow" aria-hidden="true"></span>
                 </span>
-              </button>
+              </a>
             </article>
           </li>
         </ul>
@@ -78,19 +72,17 @@
               Круглосуточно на связи
             </p>
             <span class="consult-banner__title" id="consult-banner-title">
-              <span class="consult-banner__title-line">Оставьте заявку на</span>
+              <span class="consult-banner__title-line">Получите</span>
               <span class="consult-banner__title-line title-accent">бесплатную консультацию</span>
             </span>
-            <button
-              class="button button--consult"
-              type="button"
-              data-modal-open="consult"
+            <a
+              class="button button--consult" href="tel:+79936021432"
             >
-              <span>Получить консультацию</span>
+              <span>Позвонить врачу</span>
               <span class="button__arrow">
                 <span class="icon icon--arrow" aria-hidden="true"></span>
               </span>
-            </button>
+            </a>
           </div>
 
           <div class="consult-banner__media">

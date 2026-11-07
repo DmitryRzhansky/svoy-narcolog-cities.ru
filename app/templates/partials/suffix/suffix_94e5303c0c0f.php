@@ -86,11 +86,11 @@
       </div>
     </div>
 
-<?php require dirname(__DIR__) . '/consult-modal.php'; echo "\r\n"; ?>
 
-    <script type="module" src="../../../assets/js/main.js"></script>
 
-    <script type="module" src="../../../assets/js/main.js"></script>
+    <script type="module" src="../../../assets/js/main.js?v=outreach-pricing-20261102-1"></script>
+
+    <script type="module" src="../../../assets/js/main.js?v=outreach-pricing-20261102-1"></script>
       <script>
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href^="tel:"]');

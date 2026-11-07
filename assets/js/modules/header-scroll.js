@@ -7,7 +7,13 @@ export function initHeaderScroll() {
     return;
   }
 
-  if (header.hasAttribute("data-header-scrolled")) {
+  const isServicePage = document.querySelector("main.service-page--adapted, main.service-page--outreach");
+
+  // Service route partials used to pin the header in its scrolled state.
+  // Let those pages start at the hero state and follow the same scroll behavior as the reference.
+  if (isServicePage) {
+    header.removeAttribute("data-header-scrolled");
+  } else if (header.hasAttribute("data-header-scrolled")) {
     header.classList.add("header--scrolled");
     return;
   }

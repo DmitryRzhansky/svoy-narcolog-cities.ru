@@ -1,0 +1,411 @@
+/* Outreach page additions adapted to the shared page data. */
+.service-field-rich__districts .geography--districts {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.service-field-rich__districts .geography__title { margin: 0 0 1rem; font-size: clamp(1.2rem, 1.8vw, 1.55rem); }
+.service-field-rich__districts .geography__layout { display: block; }
+.service-field-rich__districts .geography__cities { margin: 0; }
+.service-field-rich__stats .stats { width: 100%; margin: 0; }
+.service-field-rich__stats-panel > .service-field-rich__panel-title { margin-top: 0; }
+.service-field-rich__geo > .service-field-rich__districts { grid-column: 1 / -1; }
+.service-dispatch__arrow--prev .icon { transform: rotate(180deg); }
+.service-field-rich__dispatch-arrow { pointer-events: none; }
+
+/* Turn each existing service price row into the card layout from the reference. */
+.home-help-pricing--dynamic .home-help-pricing__catalog { grid-column: 1; grid-row: 2; min-width: 0; }
+.home-help-pricing--dynamic .prices__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: 0 0 1rem;
+  padding: .4rem;
+  border: 1px solid rgba(23,58,81,.08);
+  border-radius: 1rem;
+  background: #e8f1f4;
+}
+.home-help-pricing--dynamic .prices__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.75rem;
+  padding: .65rem .9rem;
+  border: 0;
+  border-radius: .75rem;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.home-help-pricing--dynamic .prices__tab--active { background: #fff; color: var(--color-text); box-shadow: 0 .35rem 1rem rgba(23,58,81,.09); }
+.home-help-pricing--dynamic .prices__tab:focus-visible { outline: .18rem solid var(--color-accent); outline-offset: .1rem; }
+.home-help-pricing--dynamic .prices__panel {
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.home-help-pricing--dynamic .home-help-pricing__verified { margin-top: 0; }
+.home-help-pricing--dynamic .home-help-pricing__layout { align-items: start; }
+.home-help-pricing--dynamic .home-help-pricing__cards { margin: 0; }
+.home-help-pricing--dynamic .home-help-consult { min-height: 25rem; }
+.home-help-pricing--dynamic .home-help-card__details--dynamic { grid-template-rows: minmax(0, 1fr); }
+.home-help-pricing--dynamic .home-help-card__details--dynamic > div { min-height: 5.25rem; align-content: start; }
+.home-help-pricing--dynamic .home-help-card__details--dynamic dd { font-size: .88rem; }
+.home-help-pricing--dynamic .home-help-card__order { margin-top: auto; }
+.home-help-consult__action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: auto;
+  padding: .75rem 1rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #173a51;
+  font-weight: 700;
+  text-decoration: none;
+}
+.home-help-consult__action .icon { color: #e10613; }
+.home-help-pricing__footer--dynamic { margin-top: 1rem; }
+
+/* Reference-style payment panel, enabled only on the legacy outreach pages. */
+.service-payment--outreach {
+  box-sizing: border-box;
+  width: min(calc(100% - .75rem), 90rem);
+  margin: var(--section-space) auto;
+  color: var(--color-text);
+}
+.service-payment--outreach .service-payment__inner {
+  padding: clamp(1rem, 3.5vw, 3.25rem);
+  border-radius: 1.75rem;
+  background: #f3f7f9;
+  box-shadow: inset 0 0 0 1px rgba(23, 58, 81, .08);
+}
+.service-payment--outreach .service-payment__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr);
+  align-items: stretch;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+.service-payment--outreach .service-payment__content { display: grid; align-content: start; gap: 1.25rem; min-width: 0; }
+.service-payment--outreach .service-payment__title { margin: 0 0 .65rem; font-size: clamp(1.8rem, 4.2vw, 3rem); line-height: 1.12; letter-spacing: -.035em; text-transform: uppercase; }
+.service-payment--outreach .service-payment__lead { max-width: 44rem; margin: 0; line-height: 1.6; }
+.service-payment--outreach .service-payment__methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; margin: 0; padding: 0; list-style: none; }
+.service-payment--outreach .service-payment__method { display: flex; min-width: 0; min-height: 4rem; align-items: center; gap: .65rem; padding: .75rem; border: 1px solid rgba(23,58,81,.08); border-radius: .9rem; background: #fff; font-weight: 600; }
+.service-payment--outreach .service-payment__method-icon { display: grid; flex: 0 0 2rem; width: 2rem; height: 2rem; place-items: center; border-radius: 50%; background: #e8f3f8; color: #287fa5; }
+.service-payment--outreach .service-payment__method-icon .icon { width: 1.1rem; height: 1.1rem; }
+.service-payment--outreach .service-payment__notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: .25rem 0 0; padding: 0; list-style: none; }
+.service-payment--outreach .service-payment__note { padding: 1rem; border: 1px solid rgba(23,58,81,.09); border-radius: .95rem; background: #fff; line-height: 1.55; }
+.service-payment--outreach .service-payment__note-title { margin: 0 0 .5rem; font-size: 1rem; line-height: 1.35; }
+.service-payment--outreach .service-payment__note p { margin: 0; color: rgba(23,58,81,.82); font-size: .9rem; }
+.service-payment--outreach .service-payment__qr { display: grid; align-content: center; justify-items: center; gap: .65rem; min-width: 0; margin: 0; padding: 1.4rem; border: 1px solid rgba(23,58,81,.08); border-radius: 1.25rem; background: #fff; text-align: center; }
+.service-payment--outreach .service-payment__qr h3 { margin: 0; font-size: 1.15rem; }
+.service-payment--outreach .service-payment__qr p { max-width: 25rem; margin: 0; color: rgba(23,58,81,.74); font-size: .9rem; line-height: 1.5; }
+.service-payment--outreach .service-payment__qr-code { display: block; width: min(100%, 13rem); height: auto; aspect-ratio: 1; object-fit: contain; }
+.service-payment--outreach .service-payment__qr-frame { position: relative; display: grid; width: min(100%, 13rem); place-items: center; }
+.service-payment--outreach .service-payment__qr-frame .service-payment__qr-code { width: 100%; height: auto; }
+.service-payment--outreach .service-payment__qr-logo { position: absolute; display: grid; place-items: center; width: 4.5rem; height: 2.4rem; padding: .3rem; border-radius: .35rem; background: #fff; }
+.service-payment--outreach .service-payment__qr-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.service-payment--outreach .service-payment__qr figcaption { color: rgba(23,58,81,.74); font-size: .9rem; line-height: 1.45; }
+.service-payment--outreach .service-payment__note-icon { display: grid; width: 2.2rem; height: 2.2rem; place-items: center; margin-bottom: .7rem; border-radius: 50%; background: #e8f3f8; color: #287fa5; }
+.service-payment--outreach .service-payment__note-icon .icon { width: 1.1rem; height: 1.1rem; }
+
+/* Add an illustration to the existing related-service links without replacing their content. */
+.service-related--outreach {
+  width: min(calc(100% - .75rem), 90rem);
+  margin: var(--section-space) auto;
+  padding: clamp(1.1rem, 2.4vw, 2.4rem);
+  border-radius: 1.5rem;
+  background: #f2f5f6;
+  color: var(--color-text);
+}
+.service-related--outreach .service-related__header { display: grid; gap: 1rem; margin: 0 0 1.1rem; }
+.service-related--outreach .service-related__intro { max-width: 52rem; margin: .65rem 0 0; color: rgba(23,58,81,.78); line-height: 1.6; }
+.service-related--outreach .service-related__layout { display: grid; align-items: stretch; gap: 1rem; }
+.service-related--outreach .service-related__visual { display: grid; place-items: center; min-width: 0; min-height: 15rem; margin: 0; padding: .75rem; border-radius: 1.25rem; background: linear-gradient(145deg,#e6f2f6,#f8fbfc); }
+.service-related--outreach .service-related__portrait { display: block; width: min(100%, 25rem); max-height: 30rem; object-fit: contain; }
+.service-related--outreach .service-related__panel { min-width: 0; padding: clamp(1rem, 2vw, 1.6rem); border-radius: 1.25rem; background: #fff; box-shadow: 0 1rem 2.5rem rgba(23,58,81,.075); }
+.service-related--outreach .service-related__list { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.service-related--outreach .service-related__item { min-width: 0; }
+.service-related--outreach .service-related__card { display: grid; grid-template-columns: 3rem minmax(0,1fr) 2.2rem; align-items: center; gap: .8rem; height: 100%; padding: .2rem; color: inherit; text-decoration: none; }
+.service-related--outreach .service-related__icon-box { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: .8rem; background: rgba(225,6,19,.08); color: var(--color-accent); }
+.service-related--outreach .service-related__icon-box .icon { width: 1.55rem; height: 1.55rem; }
+.service-related--outreach .service-related__copy { display: grid; align-content: start; justify-items: start; gap: .45rem; min-width: 0; }
+.service-related--outreach .service-related__name { margin: .1rem 0 0; color: #152f42; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+.service-related--outreach .service-related__title-link { display: inline-flex; align-items: baseline; gap: .4rem; color: inherit; text-decoration: none; }
+.service-related--outreach .service-related__title-link .icon { color: var(--color-accent); }
+.service-related--outreach .service-related__title-link:hover { color: var(--color-accent); }
+.service-related--outreach .service-related__description { margin: 0; color: rgba(23,58,81,.78); font-size: .9rem; line-height: 1.55; }
+.service-related--outreach .service-related__action { width: 2.2rem; height: 2.2rem; margin: 0; }
+.service-related--outreach .service-related__card:focus-visible { outline: .1875rem solid var(--color-accent); outline-offset: .2rem; }
+.service-page--outreach .service-advantages > .service-page__title { text-align: center; }
+.service-page--outreach .reviews { width: min(calc(100% - .75rem), 90rem); margin: 0 auto var(--section-space); }
+.service-page--outreach .reviews__header { margin-bottom: 1rem; }
+
+@media (min-width: 48rem) {
+  .service-payment--outreach { width: min(calc(100% - 1.25rem), 90rem); }
+  .service-related--outreach { width: min(calc(100% - 1.25rem), 90rem); }
+  .service-related--outreach .service-related__layout { grid-template-columns: minmax(15rem,.75fr) minmax(0,1.25fr); gap: 1.5rem; }
+  .service-related--outreach .service-related__list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; }
+}
+@media (min-width: 64rem) {
+  .home-help-pricing--dynamic .home-help-pricing__catalog { grid-row: 1; }
+  .service-page--outreach .service-related__visual {
+    position: sticky;
+    top: 1.25rem;
+    align-self: start;
+  }
+}
+@media (max-width: 60rem) {
+  .service-payment--outreach .service-payment__layout { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 48rem) {
+  .service-payment--outreach .service-payment__methods,
+  .service-payment--outreach .service-payment__notes { grid-template-columns: minmax(0,1fr); }
+}
+
+/* Shared service page adaptation: keep route copy and reshape the existing blocks. */
+.service-page--adapted {
+  --service-page-panel: #f4f8fa;
+  --service-page-line: rgba(23, 58, 81, .09);
+  --service-page-shadow: 0 1rem 2.75rem rgba(18, 48, 66, .07);
+}
+.service-page--adapted > .hero {
+  width: min(calc(100% - 1rem), 90rem);
+  min-height: 0;
+  margin: 1rem auto clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  border-radius: clamp(1.25rem, 3vw, 2rem);
+}
+.service-page--adapted > .hero .hero__layout { align-items: center; gap: clamp(1.25rem, 3vw, 3rem); }
+.service-page--adapted > .hero .hero__content { gap: clamp(.9rem, 2vw, 1.35rem); }
+.service-page--adapted > .hero .hero__title {
+  max-width: 14ch;
+  font-size: clamp(2rem, 5vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  text-transform: none;
+}
+.service-page--adapted > .hero .hero__lead { max-width: 43rem; font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.6; }
+.service-page--adapted > .hero .hero__features { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+.service-page--adapted > .hero .hero__feature { min-height: 4.15rem; padding: .65rem; border-radius: .9rem; }
+.service-page--adapted > .hero .hero__feature-text { font-size: .67rem; letter-spacing: .015em; }
+.service-page--adapted > .hero .hero__person { align-self: end; min-height: 36rem; }
+.service-page--adapted > .hero .hero__photo { border-radius: 1.5rem; }
+.service-page--adapted > .hero .doctor-card { border: 1px solid rgba(255,255,255,.55); box-shadow: 0 1rem 2.5rem rgba(8,28,42,.2); }
+.service-page--adapted > .hero .doctor-card__statement {
+  position: absolute;
+  z-index: 1;
+  top: 10%;
+  left: 0;
+  width: min(15rem, 52%);
+  margin: 0;
+  padding: .9rem 1rem;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 1rem 1rem 1rem .25rem;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 .75rem 2rem rgba(8,28,42,.12);
+  color: #173a51;
+  font-size: .9rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.service-page--adapted > .hero .doctor-card__stats { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: .5rem; margin-top: .85rem; }
+.service-page--adapted > .hero .doctor-card__stat {
+  display: grid;
+  align-content: start;
+  gap: .32rem;
+  min-width: 0;
+  min-height: 5.5rem;
+  padding: .7rem .6rem;
+  border-radius: .85rem;
+  background: #f1f6f8;
+  color: #173a51;
+  text-align: center;
+}
+.service-page--adapted > .hero .doctor-card__stat .icon { color: #2f86b0; font-size: 1.25rem; }
+.service-page--adapted > .hero .doctor-card__stat strong { font-size: .9rem; line-height: 1.2; }
+.service-page--adapted > .hero .doctor-card__stat span { color: rgba(23,58,81,.72); font-size: .72rem; line-height: 1.3; }
+.service-page--adapted > .hero .doctor-card__stat--role { text-align: left; }
+.service-page--adapted > .hero .doctor-card__question {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  width: fit-content;
+  margin: .85rem auto 0;
+  padding: .7rem 1rem;
+  border-radius: 999px;
+  background: #2f86b0;
+  color: #fff;
+  font-size: .86rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.service-page--adapted > .hero .doctor-card__question .icon { font-size: 1.1rem; }
+.service-page--adapted > .hero .hero__meta { grid-template-columns: repeat(3, minmax(0,1fr)); width: 100%; margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.23); }
+.service-page--adapted > .hero .hero__meta-item { min-width: 0; }
+.service-page--adapted > .hero .hero__meta-label { font-size: .66rem; }
+.service-page--adapted > .hero .hero__meta-value { font-size: 1rem; }
+.service-page--adapted > section:not(.hero):not(.consult-banner) {
+  box-sizing: border-box;
+  width: min(calc(100% - 1rem), 90rem);
+  margin: clamp(1.25rem, 3vw, 2.5rem) auto;
+  padding: clamp(1.1rem, 3vw, 2.3rem);
+  border: 1px solid var(--service-page-line);
+  border-radius: clamp(1.1rem, 2.4vw, 1.65rem);
+  background: linear-gradient(145deg, #fff, var(--service-page-panel));
+  box-shadow: var(--service-page-shadow);
+  color: var(--color-text);
+}
+.service-page--adapted > section:not(.hero):not(.consult-banner) > h2,
+.service-page--adapted .prices__title,
+.service-page--adapted .stages__title,
+.service-page--adapted .service-page__title,
+.service-page--adapted .faq__title,
+.service-page--adapted .reviews__title {
+  margin: 0 0 1.15rem;
+  font-size: clamp(1.55rem, 3.3vw, 2.65rem);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  text-transform: none;
+}
+.service-page--adapted .title-accent { color: var(--color-accent); }
+.service-page--adapted .prices__tabs { gap: .5rem; }
+.service-page--adapted .prices__tab { border-radius: .85rem; }
+.service-page--adapted .prices__tab--active,
+.service-page--adapted .prices__tab[aria-selected="true"] { background: #173a51; border-color: #173a51; }
+.service-page--adapted .prices-table-wrap { overflow: visible; border-radius: 0; background: transparent; box-shadow: none; }
+.service-page--adapted .prices-table { width: 100%; min-width: 0; border-collapse: separate; border-spacing: .65rem; }
+.service-page--adapted .prices-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.service-page--adapted .prices-table tbody { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.service-page--adapted .prices-table tbody tr {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .85rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--service-page-line);
+  border-radius: 1.1rem;
+  background: #fff;
+  box-shadow: 0 .5rem 1.5rem rgba(18,48,66,.045);
+}
+.service-page--adapted .prices-table tbody tr:not(:last-child) td { border: 0; }
+.service-page--adapted .prices-table td { width: 100%; padding: 0; border: 0; }
+.service-page--adapted .prices-table__service { min-width: 0; gap: .7rem; }
+.service-page--adapted .prices-table__icon { width: 2.7rem; height: 2.7rem; border-radius: .75rem; }
+.service-page--adapted .prices-table__name { font-size: .98rem; }
+.service-page--adapted .prices-table__desc { color: rgba(23,58,81,.72); line-height: 1.55; }
+.service-page--adapted .prices-table__price { color: #173a51; font-size: 1.25rem; }
+.service-page--adapted .prices-table__action { margin-top: auto; text-align: left; }
+.service-page--adapted .button--price { width: 100%; border-radius: .75rem; background: #2f86b0; color: #fff; box-shadow: none; }
+.service-page--adapted .service-payment { border: 0; background: transparent; box-shadow: none; }
+.service-page--adapted .service-payment__inner { padding: clamp(1rem, 2.5vw, 2rem); border: 1px solid var(--service-page-line); border-radius: 1.2rem; background: #f4f8fa; }
+.service-page--adapted .stages__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.service-page--adapted .stages__list::before { display: none; }
+.service-page--adapted .stages__item { min-width: 0; min-height: 10rem; padding: 1rem; border: 1px solid var(--service-page-line); border-radius: 1rem; background: #fff; }
+.service-page--adapted .stages__marker { position: static; width: 2.25rem; height: 2.25rem; margin: 0 0 .8rem; border-radius: .7rem; background: #e6f2f6; color: #173a51; }
+.service-page--adapted .stages__item-title { margin: 0; font-size: 1rem; font-weight: 700; }
+.service-page--adapted .stages__item-text { line-height: 1.55; }
+.service-page--adapted .included__item,
+.service-page--adapted .service-advantages__card,
+.service-page--adapted .faq-item,
+.service-page--adapted .review-card,
+.service-page--adapted .location-card {
+  border: 1px solid var(--service-page-line);
+  border-radius: 1rem;
+  box-shadow: 0 .45rem 1.4rem rgba(18,48,66,.045);
+}
+.service-page--adapted .service-advantages__grid { gap: .85rem; }
+.service-page--adapted .service-advantages__card { overflow: hidden; background: #fff; }
+.service-page--adapted .service-advantages__card h3 { margin: 0 0 .55rem; font-size: 1.05rem; line-height: 1.3; }
+.service-page--adapted .service-advantages__card p { line-height: 1.58; }
+.service-page--adapted .service-content-section {
+  box-sizing: border-box;
+  width: min(calc(100% - 1rem), 90rem);
+  margin: clamp(1.25rem, 3vw, 2.5rem) auto;
+  padding: clamp(1.1rem, 3vw, 2.3rem);
+  border: 1px solid var(--service-page-line);
+  border-radius: clamp(1.1rem, 2.4vw, 1.65rem);
+  background: linear-gradient(145deg,#fff,var(--service-page-panel));
+  box-shadow: var(--service-page-shadow);
+}
+.service-page--adapted .service-content-section__heading { max-width: 55rem; margin-bottom: 1.25rem; }
+.service-page--adapted .service-content-section__eyebrow { display: inline-flex; align-items: center; gap: .45rem; margin-bottom: .7rem; color: #2f86b0; font-size: .78rem; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+.service-page--adapted .service-content-section__heading .service-page__title { margin: 0 0 .65rem; font-size: clamp(1.55rem,3.3vw,2.65rem); line-height: 1.12; letter-spacing: -.025em; }
+.service-page--adapted .service-content-section__intro { margin: 0; color: rgba(23,58,81,.78); line-height: 1.6; }
+.service-page--adapted .service-content-section__grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; margin: 0; padding: 0; list-style: none; }
+.service-page--adapted .service-content-section__card { position: relative; display: grid; align-content: start; gap: .65rem; min-height: 11rem; padding: 1.05rem; overflow: hidden; border: 1px solid var(--service-page-line); border-radius: 1rem; background: #fff; }
+.service-page--adapted .service-content-section__icon { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: .8rem; background: #e8f3f7; color: #2f86b0; font-size: 1.35rem; }
+.service-page--adapted .service-content-section__index { position: absolute; top: .85rem; right: 1rem; color: rgba(23,58,81,.18); font-size: 1.6rem; font-weight: 800; }
+.service-page--adapted .service-content-section__card h3 { margin: 0; color: #173a51; font-size: 1rem; line-height: 1.3; }
+.service-page--adapted .service-content-section__card p { margin: 0; color: rgba(23,58,81,.74); font-size: .92rem; line-height: 1.55; }
+.service-page--adapted .faq__grid { gap: .8rem; }
+.service-page--adapted .faq-item { overflow: hidden; background: #fff; }
+.service-page--adapted .reviews__item { height: auto; }
+.service-page--adapted .review-card { height: 100%; background: #fff; }
+.service-page .icon.ph,
+.service-page--adapted .icon.ph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  font-family: "Phosphor", sans-serif !important;
+  font-size: 1em;
+  line-height: 1;
+}
+.service-page .icon.ph::before,
+.service-page--adapted .icon.ph::before { display: block; font-family: "Phosphor", sans-serif !important; }
+.service-page,
+.service-page--adapted { overflow-x: clip; }
+
+@media (min-width: 64rem) {
+  body:has(main#content.service-page--adapted, main#content.service-page--outreach) .header .nav__dropdown--services {
+    position: fixed;
+    top: 5.75rem;
+    right: auto;
+    left: 50%;
+    width: min(70rem, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100vh - 7rem);
+    overflow: auto;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .service-page--adapted > .hero .hero__features { grid-template-columns: 1fr; }
+  .service-page--adapted > .hero .hero__person { min-height: 26rem; }
+  .service-page--adapted .service-content-section__grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .service-page--adapted .prices-table tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-page--adapted .stages__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 47.99rem) {
+  .service-page--adapted > .hero { width: calc(100% - .75rem); margin-top: .5rem; padding: 1.15rem; }
+  .service-page--adapted > .hero .hero__features { grid-template-columns: 1fr; }
+  .service-page--adapted > .hero .hero__person { min-height: 12rem; }
+  .service-page--adapted > .hero .hero__photo,
+  .service-page--adapted > .hero .doctor-card__statement { display: none; }
+  .service-page--adapted > .hero .doctor-card { width: 100%; padding: 1rem; }
+  .service-page--adapted > .hero .doctor-card__stats { grid-template-columns: 1fr 1fr; }
+  .service-page--adapted > .hero .doctor-card__stat--role { grid-column: 1 / -1; }
+  .service-page--adapted > .hero .hero__meta { grid-template-columns: 1fr; gap: .8rem; }
+  .service-page--adapted .service-content-section__grid { grid-template-columns: 1fr; }
+  .service-page--adapted > section:not(.hero):not(.consult-banner) { width: calc(100% - .75rem); padding: 1rem; }
+  .service-page--adapted .prices-table tbody,
+  .service-page--adapted .stages__list { grid-template-columns: 1fr; }
+  .service-page--adapted .prices-table { border-spacing: 0; }
+  .service-page--adapted .prices-table tbody tr { padding: .95rem; }
+}

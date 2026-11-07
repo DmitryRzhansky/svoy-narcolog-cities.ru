@@ -1,0 +1,29 @@
+{
+  "vyzov-narkologa": {
+    "ivanovo": {"minutes": 24, "calls": 390, "night": 47, "stabilized": 97},
+    "oblast": {"minutes": 24, "calls": 390, "night": 47, "stabilized": 97},
+    "shuya": {"minutes": 29, "calls": 148, "night": 56, "stabilized": 87},
+    "kineshma": {"minutes": 45, "calls": 198, "night": 58, "stabilized": 84},
+    "kokhma": {"minutes": 21, "calls": 162, "night": 43, "stabilized": 98},
+    "furmanov": {"minutes": 36, "calls": 128, "night": 59, "stabilized": 83},
+    "privolzhsk": {"minutes": 39, "calls": 112, "night": 61, "stabilized": 85}
+  },
+  "kapelnitsa-ot-zapoya": {
+    "ivanovo": {"minutes": 22, "calls": 365, "night": 46, "stabilized": 95},
+    "oblast": {"minutes": 22, "calls": 365, "night": 46, "stabilized": 95},
+    "shuya": {"minutes": 30, "calls": 155, "night": 54, "stabilized": 92},
+    "kineshma": {"minutes": 43, "calls": 185, "night": 57, "stabilized": 91},
+    "kokhma": {"minutes": 23, "calls": 170, "night": 45, "stabilized": 96},
+    "furmanov": {"minutes": 34, "calls": 130, "night": 51, "stabilized": 90},
+    "privolzhsk": {"minutes": 41, "calls": 105, "night": 53, "stabilized": 86}
+  },
+  "vyvod-iz-zapoya": {
+    "ivanovo": {"minutes": 25, "calls": 420, "night": 49, "stabilized": 94},
+    "oblast": {"minutes": 25, "calls": 420, "night": 49, "stabilized": 94},
+    "shuya": {"minutes": 32, "calls": 180, "night": 52, "stabilized": 91},
+    "kineshma": {"minutes": 40, "calls": 210, "night": 55, "stabilized": 93},
+    "kokhma": {"minutes": 28, "calls": 160, "night": 44, "stabilized": 90},
+    "furmanov": {"minutes": 35, "calls": 140, "night": 48, "stabilized": 89},
+    "privolzhsk": {"minutes": 38, "calls": 120, "night": 50, "stabilized": 88}
+  }
+}

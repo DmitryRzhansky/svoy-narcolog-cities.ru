@@ -238,8 +238,9 @@ $fieldVehicles = [
   </header>
   <div class="service-field-rich__tabs" role="tablist" aria-label="Разделы выездной службы">
     <button type="button" role="tab" id="field-tab-equipment" aria-controls="field-panel-equipment" aria-selected="true" data-outreach-tab="equipment"><span class="icon icon--stethoscope" aria-hidden="true"></span> Оборудование</button>
-    <button type="button" role="tab" id="field-tab-geography" aria-controls="field-panel-geography" aria-selected="false" tabindex="-1" data-outreach-tab="geography"><span class="icon icon--pin" aria-hidden="true"></span> География и время</button>
-    <button type="button" role="tab" id="field-tab-transport" aria-controls="field-panel-transport" aria-selected="false" tabindex="-1" data-outreach-tab="transport"><span class="icon icon--clock" aria-hidden="true"></span> Автомобили</button>
+    <button type="button" role="tab" id="field-tab-geography" aria-controls="field-panel-geography" aria-selected="false" tabindex="-1" data-outreach-tab="geography"><span class="icon icon--pin" aria-hidden="true"></span> Районы выезда</button>
+    <button type="button" role="tab" id="field-tab-transport" aria-controls="field-panel-transport" aria-selected="false" tabindex="-1" data-outreach-tab="transport"><span class="icon icon--ambulance" aria-hidden="true"></span> Автомобили</button>
+    <button type="button" role="tab" id="field-tab-stats" aria-controls="field-panel-stats" aria-selected="false" tabindex="-1" data-outreach-tab="stats"><span class="icon icon--timer" aria-hidden="true"></span> Статистика</button>
   </div>
 
   <div class="service-field-rich__panel" id="field-panel-equipment" role="tabpanel" aria-labelledby="field-tab-equipment" data-outreach-panel="equipment">
@@ -277,7 +278,8 @@ $fieldVehicles = [
 
   <div class="service-field-rich__panel" id="field-panel-geography" role="tabpanel" aria-labelledby="field-tab-geography" data-outreach-panel="geography">
     <div class="service-field-rich__geo">
-      <div><p class="service-field-rich__panel-title">Иваново и города области</p><p>Принимаем обращения из Иванова, Шуи, Кинешмы, Кохмы, Фурманова и Приволжска. Выезд по конкретному адресу согласовывается диспетчером после уточнения состояния пациента.</p><p><?= $fieldEscape($outreachData['travel'] ?? 'Время пути зависит от конкретного адреса и дорожной обстановки.') ?></p><p>Среднее пяти расчётных поездок до границ городов области — около 43 минут по OSRM. Оценка не учитывает текущие пробки и время ожидания врача.</p></div>
+      <div class="service-field-rich__districts" data-outreach-geography-target></div>
+      <div><p class="service-field-rich__panel-title">Иваново и города области</p><p>Принимаем обращения из Иванова, Шуи, Кинешмы, Кохмы, Фурманова и Приволжска. Выезд по конкретному адресу согласовывается диспетчером после уточнения состояния пациента.</p><p><?= $fieldEscape($outreachData['travel'] ?? 'Время пути зависит от конкретного адреса и дорожной обстановки.') ?></p></div>
       <div class="service-field-rich__route-list"><span>Ориентиры по дорогам от клиники</span><ul><?php foreach ($fieldCities as $key => $name): $route = $fieldRoutes['cities'][$key] ?? []; ?><li><span><?= $fieldEscape($name) ?></span><strong><?= isset($route['duration_minutes']) ? $fieldEscape(number_format((float) $route['duration_minutes'], 0, ',', ' ') . ' мин') : 'Уточните' ?></strong></li><?php endforeach; ?></ul></div>
     </div>
   </div>
@@ -320,5 +322,10 @@ $fieldVehicles = [
       </ol>
     </section>
   </div>
+
+  <div class="service-field-rich__panel service-field-rich__stats-panel" id="field-panel-stats" role="tabpanel" aria-labelledby="field-tab-stats" data-outreach-panel="stats" hidden>
+    <p class="service-field-rich__panel-title">Статистика выездной помощи</p>
+    <div class="service-field-rich__stats" data-outreach-stats-target></div>
+  </div>
 </section>
-<script type="module" src="/assets/js/modules/service-outreach-rich.js"></script>
+<script type="module" src="/assets/js/modules/service-outreach-rich.js?v=outreach-tabs-20261102-1"></script>

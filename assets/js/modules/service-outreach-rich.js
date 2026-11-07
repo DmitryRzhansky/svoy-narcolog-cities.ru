@@ -61,8 +61,46 @@ function initOutreachTabs() {
 }
 
 function initServiceOutreach() {
+  reorderOutreachSections();
+  moveLocationSectionsIntoTabs();
   initDispatchSliders();
   initOutreachTabs();
+}
+
+function reorderOutreachSections() {
+  const main = document.querySelector("main#content");
+  if (!main?.classList.contains("service-page--outreach")) return;
+
+  const payment = main.querySelector(".service-payment--outreach");
+  const dispatch = main.querySelector(".service-dispatch");
+  const related = main.querySelector(".service-related--outreach");
+  const field = main.querySelector(".service-field-rich");
+  const advantages = main.querySelector(".service-advantages");
+  const reviews = main.querySelector(".reviews");
+
+  if (payment && dispatch) dispatch.before(payment);
+  if (dispatch && related && field) dispatch.after(related);
+  if (advantages && reviews) reviews.before(advantages);
+}
+
+function moveLocationSectionsIntoTabs() {
+  const main = document.querySelector("main#content");
+  const outreach = main?.querySelector(".service-field-rich");
+  if (!main || !outreach) return;
+
+  const destinations = [
+    ["[data-outreach-geography-target]", ".geography--districts"],
+    ["[data-outreach-stats-target]", ".stats"],
+  ];
+
+  destinations.forEach(([targetSelector, sourceSelector]) => {
+    const target = outreach.querySelector(targetSelector);
+    if (!target || target.childElementCount) return;
+
+    const source = [...main.querySelectorAll(sourceSelector)]
+      .find((section) => section !== target && !outreach.contains(section));
+    if (source) target.append(source);
+  });
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initServiceOutreach);
