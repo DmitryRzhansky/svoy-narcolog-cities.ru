@@ -18,8 +18,8 @@ $referenceText = static function ($value) use ($referenceEscape): string {
 };
 $referenceMarkup = $referenceMatch[1];
 $referenceOriginalMarkup = $referenceMarkup;
-$isInpatient = ($serviceContent['service_mode'] ?? '') === 'inpatient';
-if ($isInpatient
+$isOutreach = !empty($serviceContent['is_outreach']) || !empty($isOutreach ?? false);
+if (!$isOutreach
     && preg_match('~<section\b(?=[^>]*\bclass="[^"]*\bservice-field-rich\b[^"]*")[^>]*>~si', $referenceMarkup, $fieldSectionMatch, PREG_OFFSET_CAPTURE) === 1) {
     $fieldSectionStart = $fieldSectionMatch[0][1];
     preg_match_all('~</?section\b[^>]*>~si', $referenceMarkup, $sectionTags, PREG_OFFSET_CAPTURE, $fieldSectionStart);
@@ -45,7 +45,6 @@ $serviceLead = is_scalar($serviceContent['lead'] ?? null) ? trim((string) $servi
 $locationKey = is_string($page['content_location'] ?? null) ? $page['content_location'] : (string) ($legacyCity['key'] ?? 'ivanovo');
 $locationName = is_scalar($serviceContent['location_name'] ?? null) ? trim((string) $serviceContent['location_name']) : 'Иваново';
 $locationPrepositional = is_scalar($serviceContent['location_prepositional'] ?? null) ? trim((string) $serviceContent['location_prepositional']) : $locationName;
-$isOutreach = !empty($serviceContent['is_outreach']) || !empty($isOutreach ?? false);
 $serviceSlug = is_scalar($serviceContent['source_slug'] ?? null)
     ? trim((string) $serviceContent['source_slug'])
     : (is_array($legacyMatch ?? null) && is_scalar($legacyMatch[1] ?? null) ? (string) $legacyMatch[1] : '');
