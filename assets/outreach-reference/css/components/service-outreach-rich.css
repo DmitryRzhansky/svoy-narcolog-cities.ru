@@ -83,7 +83,7 @@
 .service-field-rich__dispatch-order li { position: relative; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: start; gap: .8rem; padding: 1rem; border: 1px solid #d7e8ee; border-radius: .9rem; background: #fff; box-shadow: 0 .25rem .8rem rgba(23, 58, 81, .045); line-height: 1.55; }
 .service-field-rich__dispatch-order li::before { display: grid; width: 2.25rem; height: 2.25rem; place-items: center; border-radius: .7rem; background: #fde9ec; color: #e7061a; content: counter(dispatch-step, decimal-leading-zero); counter-increment: dispatch-step; font-size: .82rem; font-weight: 800; }
 .service-field-rich__dispatch-step-copy { min-width: 0; }
-.service-field-rich__dispatch-step-copy h4 { margin: 0 0 .4rem; color: #214f67; font-size: .98rem; font-weight: 700; line-height: 1.35; }
+.service-field-rich__dispatch-step-copy [data-heading-level="4"] { margin: 0 0 .4rem; color: #214f67; font-size: .98rem; font-weight: 700; line-height: 1.35; }
 .service-field-rich__dispatch-step-copy p { margin: 0; line-height: 1.55; }
 .service-field-rich__dispatch-arrow { position: absolute; width: 1.35rem; height: 1.35rem; color: #287fa5; font-size: 1.35rem; }
 @media (max-width: 71.99rem) {

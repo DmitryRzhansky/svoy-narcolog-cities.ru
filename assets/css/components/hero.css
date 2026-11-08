@@ -175,6 +175,7 @@
 .hero__feature-icon .icon {
   width: 1.25rem;
   height: 1.25rem;
+  font-size: 1.25rem;
 }
 
 .hero__feature-icon::after {
@@ -283,6 +284,7 @@ a.hero__meta-value:hover {
 .hero__benefit-icon .icon {
   width: 1.25rem;
   height: 1.25rem;
+  font-size: 1.25rem;
 }
 
 .hero__benefit-icon::after {

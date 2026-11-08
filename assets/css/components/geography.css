@@ -139,6 +139,7 @@
 .geography__city-icon .icon {
   width: 0.95rem;
   height: 0.95rem;
+  font-size: 0.95rem;
 }
 
 .geography__city-name {
@@ -164,6 +165,7 @@
   height: 0.95rem;
   transform: rotate(-45deg);
   transition: transform var(--transition-base);
+  font-size: 0.95rem;
 }
 
 .geography__map {
@@ -246,7 +248,8 @@
   .geography__city-arrow .icon {
     width: 1.05rem;
     height: 1.05rem;
-  }
+  font-size: 1.05rem;
+}
 
   .geography__map {
     min-height: 28rem;

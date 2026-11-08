@@ -85,6 +85,7 @@
   width: 100%;
   height: 100%;
   transition: opacity var(--faq-duration) ease, transform var(--faq-duration) ease;
+  font-size: 1.25rem;
 }
 
 .faq-item__icon-plus {

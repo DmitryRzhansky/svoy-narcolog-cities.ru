@@ -101,13 +101,13 @@
 .service-payment--outreach .service-payment__methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; margin: 0; padding: 0; list-style: none; }
 .service-payment--outreach .service-payment__method { display: flex; min-width: 0; min-height: 4rem; align-items: center; gap: .65rem; padding: .75rem; border: 1px solid rgba(23,58,81,.08); border-radius: .9rem; background: #fff; font-weight: 600; }
 .service-payment--outreach .service-payment__method-icon { display: grid; flex: 0 0 2rem; width: 2rem; height: 2rem; place-items: center; border-radius: 50%; background: #e8f3f8; color: #287fa5; }
-.service-payment--outreach .service-payment__method-icon .icon { width: 1.1rem; height: 1.1rem; }
+.service-payment--outreach .service-payment__method-icon .icon { width: 1.1rem; height: 1.1rem; font-size: 1.1rem;}
 .service-payment--outreach .service-payment__notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 0; padding: 0; list-style: none; }
 .service-payment--outreach .service-payment__note { padding: 1rem; border: 1px solid rgba(23,58,81,.09); border-radius: .95rem; background: #fff; line-height: 1.55; }
 .service-payment--outreach .service-payment__note-title { margin: 0 0 .5rem; font-size: 1rem; line-height: 1.35; }
 .service-payment--outreach .service-payment__note p { margin: 0; color: rgba(23,58,81,.82); font-size: .9rem; }
 .service-payment--outreach .service-payment__qr { display: grid; align-content: center; justify-items: center; gap: .65rem; min-width: 0; margin: 0; padding: 1.4rem; border: 1px solid rgba(23,58,81,.08); border-radius: 1.25rem; background: #fff; text-align: center; }
-.service-payment--outreach .service-payment__qr h3 { margin: 0; font-size: 1.15rem; }
+.service-payment--outreach .service-payment__qr [data-heading-level="3"] { margin: 0; font-size: 1.15rem; }
 .service-payment--outreach .service-payment__qr p { max-width: 25rem; margin: 0; color: rgba(23,58,81,.74); font-size: .9rem; line-height: 1.5; }
 .service-payment--outreach .service-payment__qr-code { display: block; width: min(100%, 13rem); height: auto; aspect-ratio: 1; object-fit: contain; }
 .service-payment--outreach .service-payment__qr-frame { position: relative; display: grid; width: min(100%, 13rem); place-items: center; }
@@ -116,7 +116,7 @@
 .service-payment--outreach .service-payment__qr-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .service-payment--outreach .service-payment__qr figcaption { color: rgba(23,58,81,.74); font-size: .9rem; line-height: 1.45; }
 .service-payment--outreach .service-payment__note-icon { display: grid; width: 2.2rem; height: 2.2rem; place-items: center; margin-bottom: .7rem; border-radius: 50%; background: #e8f3f8; color: #287fa5; }
-.service-payment--outreach .service-payment__note-icon .icon { width: 1.1rem; height: 1.1rem; }
+.service-payment--outreach .service-payment__note-icon .icon { width: 1.1rem; height: 1.1rem; font-size: 1.1rem;}
 
 /* Add an illustration to the existing related-service links without replacing their content. */
 .service-related--outreach {
@@ -137,7 +137,7 @@
 .service-related--outreach .service-related__item { min-width: 0; }
 .service-related--outreach .service-related__card { display: grid; grid-template-columns: 3rem minmax(0,1fr) 2.2rem; align-items: center; gap: .8rem; height: 100%; padding: .2rem; color: inherit; text-decoration: none; }
 .service-related--outreach .service-related__icon-box { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: .8rem; background: rgba(225,6,19,.08); color: var(--color-accent); }
-.service-related--outreach .service-related__icon-box .icon { width: 1.55rem; height: 1.55rem; }
+.service-related--outreach .service-related__icon-box .icon { width: 1.55rem; height: 1.55rem; font-size: 1.55rem;}
 .service-related--outreach .service-related__copy { display: grid; align-content: start; justify-items: start; gap: .45rem; min-width: 0; }
 .service-related--outreach .service-related__name { margin: .1rem 0 0; color: #152f42; font-size: 1rem; font-weight: 700; line-height: 1.35; }
 .service-related--outreach .service-related__title-link { display: inline-flex; align-items: baseline; gap: .4rem; color: inherit; text-decoration: none; }
@@ -328,7 +328,7 @@
 }
 .service-page--adapted .service-advantages__grid { gap: .85rem; }
 .service-page--adapted .service-advantages__card { overflow: hidden; background: #fff; }
-.service-page--adapted .service-advantages__card h3 { margin: 0 0 .55rem; font-size: 1.05rem; line-height: 1.3; }
+.service-page--adapted .service-advantages__card [data-heading-level="3"] { margin: 0 0 .55rem; font-size: 1.05rem; line-height: 1.3; }
 .service-page--adapted .service-advantages__card p { line-height: 1.58; }
 .service-page--adapted .service-content-section {
   box-sizing: border-box;
@@ -348,7 +348,7 @@
 .service-page--adapted .service-content-section__card { position: relative; display: grid; align-content: start; gap: .65rem; min-height: 11rem; padding: 1.05rem; overflow: hidden; border: 1px solid var(--service-page-line); border-radius: 1rem; background: #fff; }
 .service-page--adapted .service-content-section__icon { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: .8rem; background: #e8f3f7; color: #2f86b0; font-size: 1.35rem; }
 .service-page--adapted .service-content-section__index { position: absolute; top: .85rem; right: 1rem; color: rgba(23,58,81,.18); font-size: 1.6rem; font-weight: 800; }
-.service-page--adapted .service-content-section__card h3 { margin: 0; color: #173a51; font-size: 1rem; line-height: 1.3; }
+.service-page--adapted .service-content-section__card [data-heading-level="3"] { margin: 0; color: #173a51; font-size: 1rem; line-height: 1.3; }
 .service-page--adapted .service-content-section__card p { margin: 0; color: rgba(23,58,81,.74); font-size: .92rem; line-height: 1.55; }
 .service-page--adapted .faq__grid { gap: .8rem; }
 .service-page--adapted .faq-item { overflow: hidden; background: #fff; }
@@ -363,7 +363,6 @@
   -webkit-mask-image: none !important;
   mask-image: none !important;
   font-family: "Phosphor", sans-serif !important;
-  font-size: 1em;
   line-height: 1;
 }
 .service-page .icon.ph::before,

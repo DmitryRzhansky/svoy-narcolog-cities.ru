@@ -24,17 +24,17 @@
     <ul class="service-payment__notes">
       <li class="service-payment__note">
         <span class="service-payment__note-icon" aria-hidden="true"><span class="icon icon--list"></span></span>
-        <h3 class="service-payment__note-title">Оформляем договор до начала лечения</h3>
+        <span data-heading-level="3" class="service-payment__note-title">Оформляем договор до начала лечения</span>
         <p>В договоре указаны данные клиники, согласованные услуги, стоимость и порядок оплаты.</p>
       </li>
       <li class="service-payment__note">
         <span class="service-payment__note-icon" aria-hidden="true"><span class="icon icon--check-circle"></span></span>
-        <h3 class="service-payment__note-title">Заранее сообщаем стоимость</h3>
+        <span data-heading-level="3" class="service-payment__note-title">Заранее сообщаем стоимость</span>
         <p>После осмотра врач объяснит, какая помощь нужна и сколько она будет стоить. Дополнительные платные процедуры согласуются до их проведения.</p>
       </li>
       <li class="service-payment__note">
         <span class="service-payment__note-icon" aria-hidden="true"><span class="icon icon--certificate"></span></span>
-        <h3 class="service-payment__note-title">Вы получите документы об обращении</h3>
+        <span data-heading-level="3" class="service-payment__note-title">Вы получите документы об обращении</span>
         <p>После оплаты у вас останется экземпляр договора и документ об оплате. Медицинскую выписку можно запросить отдельно.</p>
       </li>
     </ul>

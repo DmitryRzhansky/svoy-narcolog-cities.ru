@@ -12,15 +12,15 @@
     </ul>
     <ul class="service-payment__notes">
       <li class="service-payment__note">
-        <h3 class="service-payment__note-title">Договор до начала лечения</h3>
+        <span data-heading-level="3" class="service-payment__note-title">Договор до начала лечения</span>
         <p>Перед оказанием платной помощи оформляем договор с данными клиники, согласованными услугами, стоимостью и порядком оплаты.</p>
       </li>
       <li class="service-payment__note">
-        <h3 class="service-payment__note-title">Стоимость согласуем заранее</h3>
+        <span data-heading-level="3" class="service-payment__note-title">Стоимость согласуем заранее</span>
         <p>Врач объяснит план помощи и стоимость. Дополнительные платные процедуры согласовываются до их проведения.</p>
       </li>
       <li class="service-payment__note">
-        <h3 class="service-payment__note-title">Документы об обращении</h3>
+        <span data-heading-level="3" class="service-payment__note-title">Документы об обращении</span>
         <p>Вы получите экземпляр договора и документ об оплате. При необходимости уточните порядок получения медицинской выписки.</p>
       </li>
     </ul>

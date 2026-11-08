@@ -20,7 +20,7 @@ foreach ($prices as $servicePriceItem) {
       <?php foreach ($servicePriceCards as $servicePriceItem): if (!is_array($servicePriceItem)) { continue; } ?>
       <article class="home-help-card">
         <div class="home-help-card__heading">
-          <h3 class="home-help-card__title"><?= $serviceEscape($servicePriceItem['name'] ?? '') ?></h3>
+          <span data-heading-level="3" class="home-help-card__title"><?= $serviceEscape($servicePriceItem['name'] ?? '') ?></span>
           <p class="home-help-card__price"><?= $serviceEscape($servicePriceItem['price'] ?? '') ?></p>
         </div>
         <?php if (!empty($servicePriceItem['description'])): ?>
@@ -35,7 +35,7 @@ foreach ($prices as $servicePriceItem) {
     <?php if (is_array($servicePriceConsultation)): ?>
     <aside class="home-help-consult" aria-labelledby="service-consult-price-title">
       <span class="home-help-consult__eyebrow"><i aria-hidden="true" class="icon ph ph-stethoscope"></i>Консультация</span>
-      <h3 class="home-help-consult__title" id="service-consult-price-title"><?= $serviceEscape($servicePriceConsultation['name'] ?? 'Консультация врача-нарколога') ?></h3>
+      <span data-heading-level="3" class="home-help-consult__title" id="service-consult-price-title"><?= $serviceEscape($servicePriceConsultation['name'] ?? 'Консультация врача-нарколога') ?></span>
       <p class="home-help-consult__price"><?= $serviceEscape($servicePriceConsultation['price'] ?? '') ?></p>
       <?php if (!empty($servicePriceConsultation['description'])): ?>
       <div class="home-help-consult__copy"><p><?= $serviceText($servicePriceConsultation['description']) ?></p></div>

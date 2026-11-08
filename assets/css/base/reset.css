@@ -41,3 +41,24 @@ button {
   padding: 0;
   cursor: pointer;
 }
+
+:where([data-heading-level="3"]) {
+  display: block;
+  margin-block: 1em;
+  font-size: 1.17em;
+  font-weight: bold;
+}
+
+:where([data-heading-level="4"]) {
+  display: block;
+  margin-block: 1.33em;
+  font-size: 1em;
+  font-weight: bold;
+}
+
+:where([data-heading-level="5"]) {
+  display: block;
+  margin-block: 1.67em;
+  font-size: 0.83em;
+  font-weight: bold;
+}

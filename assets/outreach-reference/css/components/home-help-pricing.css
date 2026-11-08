@@ -229,7 +229,7 @@
   border-radius: 50%;
   background: var(--color-hero);
   color: #fff;
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   transform: rotate(-45deg);
   transition: background-color var(--transition-base), transform var(--transition-base);
 }
@@ -401,7 +401,7 @@
 }
 
 .home-help-pricing__action-icon .icon {
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   transform: rotate(-45deg);
   transition: transform var(--transition-base);
 }

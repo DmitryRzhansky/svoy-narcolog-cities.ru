@@ -51,7 +51,7 @@ $kapelnitsaChildSuffix = $kapelnitsaLocation['suffix'];
         <a class="service-content-section__card" href="/uslugi/kapelnitsa/ot-zapoya/<?= htmlspecialchars($kapelnitsaChildSuffix, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
           <span class="service-content-section__icon"><i class="icon ph ph-house-line" aria-hidden="true"></i></span>
           <span class="service-content-section__index">01</span>
-          <h3>Капельница при запое</h3>
+          <span data-heading-level="3">Капельница при запое</span>
           <p>Оценка состояния после длительного употребления алкоголя и обсуждение безопасного формата помощи.</p>
           <span class="service-content-section__link">Подробнее <i class="icon ph ph-arrow-right" aria-hidden="true"></i></span>
         </a>
@@ -60,7 +60,7 @@ $kapelnitsaChildSuffix = $kapelnitsaLocation['suffix'];
         <a class="service-content-section__card" href="/uslugi/kapelnitsa/ot-pokhmelya/<?= htmlspecialchars($kapelnitsaChildSuffix, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
           <span class="service-content-section__icon"><i class="icon ph ph-drop" aria-hidden="true"></i></span>
           <span class="service-content-section__index">02</span>
-          <h3>Капельница при похмелье</h3>
+          <span data-heading-level="3">Капельница при похмелье</span>
           <p>Осмотр при плохом самочувствии после алкоголя и назначение терапии только по показаниям.</p>
           <span class="service-content-section__link">Подробнее <i class="icon ph ph-arrow-right" aria-hidden="true"></i></span>
         </a>

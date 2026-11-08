@@ -55,6 +55,7 @@
 }
 
 .service-related__icon-box {
+  align-self: center;
   display: grid;
   width: 3rem;
   height: 3rem;

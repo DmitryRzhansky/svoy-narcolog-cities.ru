@@ -13,7 +13,9 @@ function createOutreachPriceCard(row) {
 
   const card = createPriceElement("article", "home-help-card");
   const heading = createPriceElement("div", "home-help-card__heading");
-  heading.append(createPriceElement("h3", "home-help-card__title", name || "Услуга"));
+  const priceTitle = createPriceElement("span", "home-help-card__title", name || "Услуга");
+  priceTitle.dataset.headingLevel = "3";
+  heading.append(priceTitle);
 
   const price = createPriceElement("p", "home-help-card__price");
   if (priceCell?.innerHTML.trim()) price.innerHTML = priceCell.innerHTML;
@@ -89,7 +91,8 @@ function enhanceOutreachPrices(root) {
   const eyebrowIcon = createPriceElement("span", "icon icon--stethoscope");
   eyebrowIcon.setAttribute("aria-hidden", "true");
   eyebrow.append(eyebrowIcon, document.createTextNode("Выездная помощь"));
-  const consultTitle = createPriceElement("h3", "home-help-consult__title", "Уточните стоимость и формат выезда");
+  const consultTitle = createPriceElement("span", "home-help-consult__title", "Уточните стоимость и формат выезда");
+  consultTitle.dataset.headingLevel = "3";
   const consultCopy = createPriceElement("div", "home-help-consult__copy");
   consultCopy.append(createPriceElement("p", "", "Диспетчер уточнит адрес и состояние пациента, а врач после осмотра объяснит план помощи."));
   const doctor = createPriceElement("img", "home-help-consult__doctor");

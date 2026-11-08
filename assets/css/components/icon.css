@@ -10,6 +10,7 @@
   mask-position: center;
   -webkit-mask-size: contain;
   mask-size: contain;
+  font-size: 1.5rem;
 }
 
 .icon--clock {

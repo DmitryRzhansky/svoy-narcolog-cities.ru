@@ -29,7 +29,7 @@
 .service-dispatch__steps { display: grid; gap: 0.8rem; margin: 1.5rem 0; padding: 0; list-style: none; }
 .service-dispatch__step { padding: 1.25rem; border-radius: 1.1rem; background: #fff; }
 .service-dispatch__number { color: var(--color-hero); font-weight: 700; }
-.service-dispatch__step h3 { margin: 0.5rem 0; font-size: 1.1rem; }
+.service-dispatch__step [data-heading-level="3"] { margin: 0.5rem 0; font-size: 1.1rem; }
 .service-dispatch__urgent { margin: 0 0 1rem; }
 
 .field-service__heading > p,
@@ -54,7 +54,7 @@
   background: #eaf5f9;
 }
 
-.field-service__route h3,
+.field-service__route [data-heading-level="3"],
 .field-service__subheading {
   font-size: clamp(1.25rem, 2vw, 1.7rem);
   font-weight: 700;
@@ -98,8 +98,8 @@
 .field-service__equipment-card > div,
 .service-advantages__card > div { padding: 1.1rem 1.25rem 1.35rem; }
 
-.field-service__equipment-card h4,
-.service-advantages__card h3 {
+.field-service__equipment-card [data-heading-level="4"],
+.service-advantages__card [data-heading-level="3"] {
   margin: 0 0 0.5rem;
   font-size: 1.15rem;
   line-height: 1.2;

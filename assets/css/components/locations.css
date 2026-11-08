@@ -95,6 +95,7 @@
   height: 1.1rem;
   margin-top: 0.12rem;
   color: var(--color-hero);
+  font-size: 1.1rem;
 }
 
 .locations__map {

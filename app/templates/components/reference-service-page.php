@@ -227,7 +227,7 @@ if ($priceTitle === '') {
 $referenceMarkup = $replaceSectionHeading($referenceMarkup, 'home-help-pricing', $priceTitle);
 
 if ($isOutreach && in_array($serviceSlug, array('kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya'), true)) {
-    $dripPriceCard = '<article class="home-help-card"><div class="home-help-card__heading"><h3 class="home-help-card__title">Осмотр и подбор помощи</h3><p class="home-help-card__price">По согласованию</p></div><dl class="home-help-card__details"><div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Как определяется стоимость</dt><dd>Врач оценит состояние и объяснит подходящий вариант помощи. Стоимость сообщат и согласуют до начала процедур.</dd></div></dl><a class="home-help-card__order" href="tel:+79936021432">Уточнить стоимость<i aria-hidden="true" class="icon ph ph-arrow-right"></i></a></article>';
+    $dripPriceCard = '<article class="home-help-card"><div class="home-help-card__heading"><span data-heading-level="3" class="home-help-card__title">Осмотр и подбор помощи</span><p class="home-help-card__price">По согласованию</p></div><dl class="home-help-card__details"><div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Как определяется стоимость</dt><dd>Врач оценит состояние и объяснит подходящий вариант помощи. Стоимость сообщат и согласуют до начала процедур.</dd></div></dl><a class="home-help-card__order" href="tel:+79936021432">Уточнить стоимость<i aria-hidden="true" class="icon ph ph-arrow-right"></i></a></article>';
     $referenceMarkup = $replaceDivContentByClass($referenceMarkup, 'home-help-pricing__cards', $dripPriceCard);
     $referenceMarkup = preg_replace(
         '~<p\\b[^>]*class="[^"]*\\bhome-help-pricing__verified\\b[^"]*"[^>]*>.*?</p>~si',
@@ -250,7 +250,7 @@ if (!$isOutreach) {
         $priceAmountMarkup = preg_match('/^(.*?)\s*(₽)$/u', $priceAmount, $amountMatch) === 1
             ? $referenceEscape(trim($amountMatch[1])) . '<span>₽</span>'
             : $referenceEscape($priceAmount);
-        $priceCards .= '<article class="home-help-card"><div class="home-help-card__heading"><h3 class="home-help-card__title">' . $referenceEscape($priceName) . '</h3><p class="home-help-card__price">' . $priceAmountMarkup . '</p></div><dl class="home-help-card__details"><div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Описание</dt><dd>' . $referenceEscape($priceDescription !== '' ? $priceDescription : $priceName) . '</dd></div></dl><a class="home-help-card__order" href="tel:+79936021432">Уточнить стоимость<i aria-hidden="true" class="icon ph ph-arrow-right"></i></a></article>';
+        $priceCards .= '<article class="home-help-card"><div class="home-help-card__heading"><span data-heading-level="3" class="home-help-card__title">' . $referenceEscape($priceName) . '</span><p class="home-help-card__price">' . $priceAmountMarkup . '</p></div><dl class="home-help-card__details"><div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Описание</dt><dd>' . $referenceEscape($priceDescription !== '' ? $priceDescription : $priceName) . '</dd></div></dl><a class="home-help-card__order" href="tel:+79936021432">Уточнить стоимость<i aria-hidden="true" class="icon ph ph-arrow-right"></i></a></article>';
     }
     $referenceMarkup = $replaceDivContentByClass($referenceMarkup, 'home-help-pricing__cards', $priceCards);
 
@@ -267,7 +267,7 @@ if (!$isOutreach) {
         ? $referenceEscape(trim($consultMatch[1])) . '<span>₽</span>'
         : $referenceEscape($consultPrice !== '' ? $consultPrice : 'По согласованию');
     $referenceMarkup = preg_replace_callback('~(<p\b[^>]*class="[^"]*\bhome-help-consult__price\b[^"]*">).*?(</p>)~si', static fn($match) => $match[1] . $consultPriceMarkup . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
-    $referenceMarkup = preg_replace_callback('~(<h3\b(?=[^>]*\bclass="[^"]*\bhome-help-consult__title\b[^"]*")[^>]*>).*?(</h3>)~si', static fn($match) => $match[1] . 'Консультация врача' . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
+    $referenceMarkup = preg_replace_callback('~(<span\b(?=[^>]*\bclass="[^"]*\bhome-help-consult__title\b[^"]*")[^>]*>).*?(</span>)~si', static fn($match) => $match[1] . 'Консультация врача' . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
     $consultCopy = '<p>В стоимость входит консультация врача и оценка состояния пациента.</p>'
         . '<p>' . $referenceEscape($consultDescription !== '' ? $consultDescription : 'Врач объяснит подходящие варианты помощи и их стоимость до начала услуги.') . '</p>'
         . '<p><strong>Согласованную стоимость сообщают до начала услуги.</strong></p>';
@@ -372,7 +372,7 @@ if (!empty($serviceContent['sections']) && is_array($serviceContent['sections'])
             foreach ($contentSection['items'] as $itemIndex => $contentItem) {
                 if (!is_array($contentItem)) { continue; }
                 $icon = is_string($contentItem['icon'] ?? null) && preg_match('/\Aph-[a-z0-9-]+\z/', $contentItem['icon']) === 1 ? $contentItem['icon'] : 'ph-check-circle';
-                $extraSections .= '<li class="service-content-section__card"><span class="service-content-section__icon"><i aria-hidden="true" class="icon ph ' . $referenceEscape($icon) . '"></i></span><span class="service-content-section__index">' . $referenceEscape($contentItem['number'] ?? str_pad((string) ($itemIndex + 1), 2, '0', STR_PAD_LEFT)) . '</span><h3>' . $referenceEscape($contentItem['title'] ?? '') . '</h3><p>' . $referenceEscape($contentItem['text'] ?? '') . '</p></li>';
+                $extraSections .= '<li class="service-content-section__card"><span class="service-content-section__icon"><i aria-hidden="true" class="icon ph ' . $referenceEscape($icon) . '"></i></span><span class="service-content-section__index">' . $referenceEscape($contentItem['number'] ?? str_pad((string) ($itemIndex + 1), 2, '0', STR_PAD_LEFT)) . '</span><span data-heading-level="3">' . $referenceEscape($contentItem['title'] ?? '') . '</span><p>' . $referenceEscape($contentItem['text'] ?? '') . '</p></li>';
             }
             $extraSections .= '</ul>';
         }
@@ -393,7 +393,7 @@ if (!$isOutreach) {
             $infoCopy = is_scalar($step['text'] ?? null) ? trim((string) $step['text']) : '';
             if ($infoTitle === '' && $infoCopy === '') { continue; }
             $icon = array('ph-phone-incoming', 'ph-clipboard-text', 'ph-stethoscope', 'ph-shield-check', 'ph-list-checks', 'ph-arrow-right')[min($stepIndex, 5)];
-            $infoCards .= '<li class="service-content-section__card"><span class="service-content-section__icon"><i aria-hidden="true" class="icon ph ' . $referenceEscape($icon) . '"></i></span><span class="service-content-section__index">' . str_pad((string) ($stepIndex + 1), 2, '0', STR_PAD_LEFT) . '</span><h3>' . $referenceEscape($infoTitle) . '</h3><p>' . $referenceEscape($infoCopy) . '</p></li>';
+            $infoCards .= '<li class="service-content-section__card"><span class="service-content-section__icon"><i aria-hidden="true" class="icon ph ' . $referenceEscape($icon) . '"></i></span><span class="service-content-section__index">' . str_pad((string) ($stepIndex + 1), 2, '0', STR_PAD_LEFT) . '</span><span data-heading-level="3">' . $referenceEscape($infoTitle) . '</span><p>' . $referenceEscape($infoCopy) . '</p></li>';
         }
         if ($infoCards !== '') {
             $infoIntro = $serviceLead !== '' ? $serviceLead : 'Порядок помощи определяется после обсуждения состояния и запроса пациента.';
@@ -452,7 +452,7 @@ if (!$isReferenceOutreach) {
         $copy = array_shift($advantageCopies);
         if (!is_array($copy)) { return ''; }
         $card = $match[0];
-        $card = preg_replace('~(<h3\b[^>]*>).*?(</h3>)~si', '$1' . $referenceEscape($copy[0]) . '$2', $card, 1) ?? $card;
+        $card = preg_replace('~(<span\b(?=[^>]*\bdata-heading-level="3")[^>]*>).*?(</span>)~si', '$1' . $referenceEscape($copy[0]) . '$2', $card, 1) ?? $card;
         $card = preg_replace('~(<p\b[^>]*>).*?(</p>)~si', '$1' . $referenceEscape($copy[1]) . '$2', $card, 1) ?? $card;
         return $card;
     }, $referenceMarkup, 4) ?? $referenceMarkup;
@@ -486,7 +486,7 @@ if (!$isReferenceOutreach) {
     $medicalList .= '</ul>';
     $referenceMarkup = preg_replace_callback('~(<h2\b(?=[^>]*\bid="landing-legal-title")[^>]*>).*?(</h2>)~si', static fn($match) => $match[1] . 'Медицинская <span class="title-accent">информация</span>' . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
     $referenceMarkup = preg_replace_callback('~(<p\b(?=[^>]*\bclass="[^\"]*\blanding-legal__intro\b[^\"]*")[^>]*>).*?(</p>)~si', static fn($match) => $match[1] . $referenceEscape($medicalIntro) . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
-    $referenceMarkup = preg_replace_callback('~(<h3\b(?=[^>]*\bclass="[^\"]*\blanding-legal__subheading\b[^\"]*")[^>]*>).*?(</h3>)~si', static fn($match) => $match[1] . $referenceEscape($medicalSubheading) . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
+    $referenceMarkup = preg_replace_callback('~(<span\b(?=[^>]*\bclass="[^\"]*\blanding-legal__subheading\b[^\"]*")[^>]*>).*?(</span>)~si', static fn($match) => $match[1] . $referenceEscape($medicalSubheading) . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
     $referenceMarkup = preg_replace_callback('~(<p\b(?=[^>]*\bclass="[^\"]*\blanding-legal__contra-intro\b[^\"]*")[^>]*>).*?(</p>)~si', static fn($match) => $match[1] . $referenceEscape($medicalContraIntro) . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
     $referenceMarkup = preg_replace('~<ul\b(?=[^>]*\bclass="[^\"]*\blanding-legal__contra-list\b[^\"]*")[^>]*>.*?</ul>~si', $medicalList, $referenceMarkup, 1) ?? $referenceMarkup;
     $referenceMarkup = str_replace('Дополнены медицинский дисклеймер и раздел противопоказаний', 'Актуализирована медицинская информация и проверены источники', $referenceMarkup);
@@ -602,7 +602,7 @@ if ($clinicLocationMarkup !== '') {
     $referenceMarkup = str_replace($clinicLocationToken, $clinicLocationMarkup, $referenceMarkup);
 }
 
-echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1">' . "\n";
+echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1&v=site-icons-20261108-2">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/styles.css?v=service-reviews-restored-20261107-1">' . "\n";
 $mainClass = $isOutreach ? 'service-page service-page--outreach' : 'service-page service-page--adapted';

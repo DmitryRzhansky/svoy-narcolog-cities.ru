@@ -123,7 +123,7 @@ if ($advOutreach) {
       <?php $imagePath = '/assets/images/service-illustrations/' . $imageName . '.webp'; if (is_file(dirname(__DIR__, 3) . $imagePath)): ?>
       <img src="<?= $advEscape($imagePath) ?>" alt="" width="480" height="270" loading="lazy" decoding="async">
       <?php endif; ?>
-      <div><h3><?= $advEscape($title) ?></h3><p><?= $advEscape($copy) ?></p></div>
+      <div><span data-heading-level="3"><?= $advEscape($title) ?></span><p><?= $advEscape($copy) ?></p></div>
     </li>
     <?php endforeach; ?>
   </ul>

@@ -265,6 +265,7 @@
 .licenses__legal-link-icon .icon {
   width: 1.1rem;
   height: 1.1rem;
+  font-size: 1.1rem;
 }
 
 .licenses__legal-link:hover .licenses__legal-link-icon {

@@ -84,6 +84,7 @@ body.body--lock .float-bar {
 .float-bar__tip-close .icon {
   width: 0.95rem;
   height: 0.95rem;
+  font-size: 0.95rem;
 }
 
 .float-bar__tip-close:hover {
@@ -163,6 +164,7 @@ body.body--lock .float-bar {
 .float-bar__btn--chat .icon {
   width: 1.45rem;
   height: 1.45rem;
+  font-size: 1.45rem;
 }
 
 .float-bar__icon-close {
@@ -226,6 +228,7 @@ body.body--lock .float-bar {
 .float-bar__btn--top .icon {
   width: 1.35rem;
   height: 1.35rem;
+  font-size: 1.35rem;
 }
 
 .float-bar__channel {
@@ -244,6 +247,7 @@ body.body--lock .float-bar {
 .float-bar__channel .icon {
   width: 1.35rem;
   height: 1.35rem;
+  font-size: 1.35rem;
 }
 
 .float-bar__channel--phone {

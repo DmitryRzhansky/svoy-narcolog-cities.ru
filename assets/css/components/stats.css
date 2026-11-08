@@ -64,6 +64,7 @@
 .stats__icon .icon {
   width: 2.75rem;
   height: 2.75rem;
+  font-size: 2.75rem;
 }
 
 .stats__value {
@@ -143,5 +144,6 @@
   .stats__icon .icon {
     width: 3rem;
     height: 3rem;
-  }
+  font-size: 3rem;
+}
 }

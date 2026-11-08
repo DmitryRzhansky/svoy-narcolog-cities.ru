@@ -171,6 +171,7 @@
 .header__quick .icon {
   width: 1rem;
   height: 1rem;
+  font-size: 1rem;
 }
 
 .header__burger {
@@ -487,6 +488,7 @@
 .header__social-link .icon {
   width: 1.25rem;
   height: 1.25rem;
+  font-size: 1.25rem;
 }
 
 .header__cta {
