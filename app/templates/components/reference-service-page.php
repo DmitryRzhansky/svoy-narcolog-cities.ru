@@ -23,9 +23,9 @@ $serviceMode = is_scalar($serviceContent['service_mode'] ?? null) ? trim((string
 $isInpatient = $serviceMode === 'inpatient';
 if ($isInpatient) {
     $inpatientHeroFeatures = array(
-        array('icon' => 'icon--eye ph ph-eye', 'title' => 'КРУГЛОСУТОЧНОЕ НАБЛЮДЕНИЕ', 'description' => 'медицинского персонала'),
-        array('icon' => 'icon--stethoscope ph ph-stethoscope', 'title' => 'ЛЕЧЕНИЕ ПО СОСТОЯНИЮ', 'description' => 'назначения после осмотра врача'),
-        array('icon' => 'icon--notes ph ph-notes', 'title' => 'ПЛАН ПОСЛЕ ВЫПИСКИ', 'description' => 'следующий этап обсуждают заранее'),
+        array('icon' => 'icon icon--eye ph ph-eye', 'title' => 'КРУГЛОСУТОЧНОЕ НАБЛЮДЕНИЕ', 'description' => 'медицинского персонала'),
+        array('icon' => 'icon icon--stethoscope ph ph-stethoscope', 'title' => 'ЛЕЧЕНИЕ ПО СОСТОЯНИЮ', 'description' => 'назначения после осмотра врача'),
+        array('icon' => 'icon icon--notes ph ph-notes', 'title' => 'ПЛАН ПОСЛЕ ВЫПИСКИ', 'description' => 'следующий этап обсуждают заранее'),
     );
     $referenceMarkup = preg_replace_callback('~<li\b(?=[^>]*\bclass="[^"]*\bhero__feature\b[^"]*")[^>]*>.*?</li>~si', static function ($match) use (&$inpatientHeroFeatures, $referenceEscape) {
         $feature = array_shift($inpatientHeroFeatures);
@@ -66,6 +66,21 @@ $serviceSlug = is_scalar($serviceContent['source_slug'] ?? null)
     : (is_array($legacyMatch ?? null) && is_scalar($legacyMatch[1] ?? null) ? (string) $legacyMatch[1] : '');
 $isCodingPage = $serviceSlug === 'kodirovanie-ot-alkogolya';
 $isReferenceOutreach = $isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya', 'vyvod-iz-zapoya'), true);
+$isAlcoholTreatmentOverview = !$isOutreach && $serviceSlug === 'lechenie-alkogolizma';
+if ($isAlcoholTreatmentOverview) {
+    $clinicHeroFeatures = array(
+        array('icon' => 'icon icon--stethoscope ph ph-stethoscope', 'title' => 'ОЦЕНКА СОСТОЯНИЯ', 'description' => 'до выбора лечебной тактики'),
+        array('icon' => 'icon icon--notes ph ph-notes', 'title' => 'ПЛАН ЛЕЧЕНИЯ', 'description' => 'с учётом показаний и истории пациента'),
+        array('icon' => 'icon icon--eye ph ph-eye', 'title' => 'НАБЛЮДЕНИЕ В ДИНАМИКЕ', 'description' => 'план корректируют по состоянию'),
+    );
+    $referenceMarkup = preg_replace_callback('~<li\b(?=[^>]*\bclass="[^"]*\bhero__feature\b[^"]*")[^>]*>.*?</li>~si', static function ($match) use (&$clinicHeroFeatures, $referenceEscape) {
+        $feature = array_shift($clinicHeroFeatures);
+        if (!is_array($feature)) { return ''; }
+        $item = preg_replace_callback('~(<i\b[^>]*\bclass=")[^"]*("[^>]*>)~si', static fn($iconMatch) => $iconMatch[1] . $feature['icon'] . $iconMatch[2], $match[0], 1) ?? $match[0];
+        $item = preg_replace_callback('~(<strong\b(?=[^>]*\bclass="[^"]*\bhero__feature-title\b[^"]*")[^>]*>).*?(</strong>)~si', static fn($titleMatch) => $titleMatch[1] . $referenceEscape($feature['title']) . $titleMatch[2], $item, 1) ?? $item;
+        return preg_replace_callback('~(<span\b(?=[^>]*\bclass="[^"]*\bhero__feature-description\b[^"]*")[^>]*>).*?(</span>)~si', static fn($descriptionMatch) => $descriptionMatch[1] . $referenceEscape($feature['description']) . $descriptionMatch[2], $item, 1) ?? $item;
+    }, $referenceMarkup, 3) ?? $referenceMarkup;
+}
 $priceItems = is_array($serviceContent['prices'] ?? null) ? array_values($serviceContent['prices']) : array();
 $heroPrice = is_scalar($serviceContent['hero_price'] ?? null) ? trim((string) $serviceContent['hero_price']) : '';
 $faqItems = is_array($serviceContent['faq'] ?? null) ? array_slice(array_values($serviceContent['faq']), 0, 10) : array();
@@ -313,6 +328,8 @@ if (!$isOutreach) {
 $stepsTitle = is_scalar($serviceContent['steps_title'] ?? null) ? trim((string) $serviceContent['steps_title']) : '';
 if ($isInpatient) {
     $stepsTitle = 'Как проходит поступление в стационар в ' . $locationPrepositional;
+} elseif ($isAlcoholTreatmentOverview) {
+    $stepsTitle = 'Как строится лечение алкогольной зависимости в ' . $locationPrepositional;
 } elseif (!$isReferenceOutreach) {
     $stepsTitle = 'Как вызвать врача-нарколога в ' . $locationPrepositional;
 } elseif ($isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya', 'vyvod-iz-zapoya'), true)) {
@@ -422,7 +439,7 @@ if (!empty($serviceContent['sections']) && is_array($serviceContent['sections'])
 }
 
 $serviceSpecificInfoMarkup = $extraSections ?? '';
-if (!$isOutreach && !$isInpatient) {
+if (!$isOutreach && !$isInpatient && !$isAlcoholTreatmentOverview) {
     if ($serviceSpecificInfoMarkup === '') {
         $infoSteps = array_values(array_filter(is_array($serviceContent['steps'] ?? null) ? $serviceContent['steps'] : array(), 'is_array'));
         $infoCards = '';
@@ -638,7 +655,7 @@ if ($locationKey !== 'ivanovo' && preg_match('~<ul\b[^>]*class="geography__citie
     $referenceMarkup = preg_replace('~<div\b[^>]*class="[^"]*\bservice-field-rich__districts-note\b[^"]*">.*?</div>~si', $districtNote, $referenceMarkup, 1) ?? $referenceMarkup;
 }
 
-if ($isInpatient) {
+if ($isInpatient || $isAlcoholTreatmentOverview) {
     $inpatientIntro = 'Стационарный формат даёт возможность наблюдать за состоянием пациента круглосуточно, повторно оценивать изменения и корректировать помощь по решению врача. Ни один этап не назначается автоматически: тактику определяют после осмотра и обсуждения медицинской истории.';
     $inpatientCards = array(
         array('ph-eye', 'Наблюдение в динамике', 'Медицинский персонал наблюдает за состоянием пациента круглосуточно. Сообщайте о новых симптомах и изменениях самочувствия: они важны для повторной оценки врачом.'),
@@ -646,7 +663,15 @@ if ($isInpatient) {
         array('ph-arrows-clockwise', 'Повторная оценка состояния', 'Тактику можно пересмотреть с учётом реакции пациента на лечение. При зависимости от наркотических веществ отдельно оценивают динамику физического и психического состояния, сна и поведения.'),
         array('ph-sign-out', 'План после стационара', 'До выписки обсуждают продолжение помощи: амбулаторные консультации или реабилитационную поддержку. Купирование острых симптомов само по себе не заменяет дальнейшее лечение зависимости.'),
     );
-    if (str_starts_with($serviceSlug, 'lechenie-alkogolizma/')) {
+    if ($isAlcoholTreatmentOverview) {
+        $inpatientIntro = 'Лечение алкогольной зависимости не сводится к одной процедуре. Врач оценивает состояние и историю употребления, затем обсуждает подходящий план: он может включать медикаментозное лечение, психотерапию и наблюдение с учётом показаний и предыдущего опыта пациента.';
+        $inpatientCards = array(
+            array('ph-clipboard-text', 'Оценка перед назначениями', 'Подготовьте сведения о длительности употребления, повторных запоях и срывах, хронических заболеваниях, принимаемых лекарствах и предыдущих попытках лечения. Это помогает врачу оценить ситуацию до выбора тактики.'),
+            array('ph-stethoscope', 'Выбор формата помощи', 'После оценки состояния врач объясняет, какой объём наблюдения и лечения подходит сейчас. Если амбулаторного формата недостаточно или состояние требует постоянного контроля, обсуждают стационарный этап.'),
+            array('ph-list-checks', 'Несколько частей плана', 'В зависимости от показаний лечение может включать медикаментозную терапию, психотерапию и врачебное наблюдение. Кодирование не является обязательным условием лечения и обсуждается отдельно.'),
+            array('ph-arrows-clockwise', 'Корректировка и продолжение', 'Врач оценивает динамику и при необходимости пересматривает план. До завершения этапа помощи важно обсудить следующий контакт и способы продолжить лечение, чтобы работать не только с острыми симптомами.'),
+        );
+    } elseif (str_starts_with($serviceSlug, 'lechenie-alkogolizma/')) {
         $inpatientIntro = 'Лечение алкогольной зависимости в стационаре проходит под круглосуточным медицинским наблюдением. Врач оценивает состояние до назначений, следит за динамикой и перед выпиской помогает определить следующий этап; кодирование не является обязательным шагом.';
         $inpatientCards[2][2] = 'Врач наблюдает за самочувствием и реакцией на назначенную терапию и при необходимости пересматривает план. Кодирование обсуждают отдельно: оно не является обязательным условием лечения в стационаре.';
         $inpatientCards[3][2] = 'Перед выпиской уточните, к кому и когда обращаться дальше, какие рекомендации соблюдать и что делать при ухудшении самочувствия. План продолжения лечения обсуждается отдельно от стационарного этапа.';
@@ -661,9 +686,14 @@ if ($isInpatient) {
         $inpatientCards[2][2] = 'Медицинские назначения выбирает врач после осмотра и корректирует по реакции пациента. На повторной оценке команда решает, можно ли завершить стационарный этап или нужно продолжить наблюдение.';
     }
 
-    $inpatientInfoMarkup = '<section aria-labelledby="service-inpatient-info-title" class="service-related service-related--inpatient">'
+    $infoModifier = $isInpatient ? 'service-related--inpatient' : 'service-related--clinic';
+    $admissionModifier = $isInpatient ? 'service-dispatch--inpatient' : 'service-dispatch--clinic';
+    $infoTitle = $isAlcoholTreatmentOverview
+        ? 'Что включает лечение алкогольной зависимости в ' . $locationPrepositional
+        : 'Что включает стационарная помощь в ' . $locationPrepositional;
+    $inpatientInfoMarkup = '<section aria-labelledby="service-inpatient-info-title" class="service-related ' . $infoModifier . '">'
         . '<header class="service-related__header"><div><h2 class="service-page__title" id="service-inpatient-info-title">'
-        . $highlightLocation('Что включает стационарная помощь в ' . $locationPrepositional)
+        . $highlightLocation($infoTitle)
         . '</h2><p class="service-related__intro">' . $referenceEscape($inpatientIntro) . '</p></div></header>'
         . '<div class="service-related__layout"><div class="service-related__panel"><ul class="service-related__list">';
     foreach ($inpatientCards as $inpatientCard) {
@@ -674,7 +704,9 @@ if ($isInpatient) {
     }
     $inpatientInfoMarkup .= '</ul></div></div></section>';
 
-    $admissionTitle = 'Как проходит поступление в стационар в ' . $locationPrepositional;
+    $admissionTitle = $isAlcoholTreatmentOverview
+        ? 'Как строится лечение алкоголизма в ' . $locationPrepositional
+        : 'Как проходит поступление в стационар в ' . $locationPrepositional;
     $admissionIntro = 'Заранее подготовленные сведения помогают врачу точнее оценить ситуацию. Ниже — что сообщить при обращении и какие решения принимаются на каждом этапе.';
     $admissionSteps = array(
         array('Подготовьте сведения о пациенте', 'Назовите вещество и время последнего употребления, опишите симптомы и когда они начались. Перечислите хронические заболевания, аллергии, принимаемые лекарства и прежние осложнения или госпитализации.'),
@@ -682,7 +714,15 @@ if ($isInpatient) {
         array('Согласуйте план лечения и наблюдения', 'Медицинские назначения определяет врач после осмотра. Состояние оценивают повторно, а план при необходимости корректируют с учётом самочувствия и реакции пациента.'),
         array('Обсудите следующий этап до выписки', 'Команда оценивает динамику и решает, можно ли завершить стационарный этап или наблюдение следует продолжить. Перед выпиской обсуждают дальнейшее лечение, амбулаторные консультации или реабилитационную поддержку.'),
     );
-    if (str_starts_with($serviceSlug, 'lechenie-alkogolizma/')) {
+    if ($isAlcoholTreatmentOverview) {
+        $admissionIntro = 'Лечение начинается с оценки состояния и разговора о том, как алкоголь влияет на здоровье и повседневную жизнь. Чёткое описание истории употребления и предыдущего лечения помогает обсудить реалистичный план действий.';
+        $admissionSteps = array(
+            array('Опишите ситуацию и историю лечения', 'Расскажите, как давно и часто употребляется алкоголь, когда это было в последний раз, были ли запои и срывы. Перечислите заболевания, лекарства и методы, которые уже пробовали.'),
+            array('Обсудите оценку состояния', 'Врач уточняет жалобы, симптомы, медицинскую историю и возможные риски. После этого специалист объясняет, какой формат помощи подходит и требуется ли более интенсивное наблюдение.'),
+            array('Согласуйте план', 'Обсудите задачи каждого этапа, возможные варианты медикаментозной терапии и психотерапии, ограничения, стоимость и порядок повторных консультаций. Кодирование не назначается автоматически.'),
+            array('Следите за динамикой и следующим шагом', 'На повторном контакте сообщите, что изменилось и как выполняются рекомендации. Врач может скорректировать план и объяснить, куда обращаться при ухудшении состояния или риске нового срыва.'),
+        );
+    } elseif (str_starts_with($serviceSlug, 'lechenie-alkogolizma/')) {
         $admissionIntro = 'При обращении полезно заранее сообщить, как долго продолжается употребление, когда оно было в последний раз и какие симптомы беспокоят. Решение о тактике и необходимости стационарного наблюдения принимают после оценки состояния.';
         $admissionSteps[0][1] = 'Сообщите длительность употребления, время последнего приёма алкоголя, текущие симптомы, хронические заболевания и принимаемые лекарства. Если раньше были судороги, тяжёлая отмена или госпитализация, обязательно скажите об этом.';
         $admissionSteps[2][1] = 'Врач объясняет предложенный вариант терапии, ограничения и ожидаемые задачи стационарного этапа. Кодирование не является обязательным шагом; назначения зависят от осмотра и медицинских показаний.';
@@ -697,7 +737,7 @@ if ($isInpatient) {
         $admissionSteps[2][1] = 'Врач определяет назначения после осмотра; их корректируют по самочувствию и реакции пациента. На повторной оценке учитывают физическое и психическое состояние, сон, поведение и риск осложнений.';
     }
 
-    $admissionMarkup = '<section aria-labelledby="service-inpatient-admission-title" class="service-page__section service-dispatch service-dispatch--inpatient">'
+    $admissionMarkup = '<section aria-labelledby="service-inpatient-admission-title" class="service-page__section service-dispatch ' . $admissionModifier . '">'
         . '<div class="service-dispatch__heading"><div><h2 class="service-page__title" id="service-inpatient-admission-title">'
         . $highlightLocation($admissionTitle)
         . '</h2><p class="service-dispatch__intro">' . $referenceEscape($admissionIntro) . '</p></div></div>'
@@ -721,7 +761,7 @@ if ($clinicLocationMarkup !== '') {
     $referenceMarkup = str_replace($clinicLocationToken, $clinicLocationMarkup, $referenceMarkup);
 }
 
-echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1&v=inpatient-sections-20261108-1">' . "\n";
+echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1&v=clinic-care-blocks-20261108-1">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/styles.css?v=service-reviews-restored-20261107-1">' . "\n";
 $mainClass = $isOutreach ? 'service-page service-page--outreach' : 'service-page service-page--adapted';
