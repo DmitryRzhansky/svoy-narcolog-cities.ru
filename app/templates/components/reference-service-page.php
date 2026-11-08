@@ -656,112 +656,208 @@ if ($locationKey !== 'ivanovo' && preg_match('~<ul\b[^>]*class="geography__citie
 }
 
 if ($isInpatient || $isAlcoholTreatmentOverview) {
-    $inpatientIntro = 'Стационарный формат даёт возможность наблюдать за состоянием пациента круглосуточно, повторно оценивать изменения и корректировать помощь по решению врача. Ни один этап не назначается автоматически: тактику определяют после осмотра и обсуждения медицинской истории.';
-    $inpatientCards = array(
-        array('ph-eye', 'Наблюдение в динамике', 'Медицинский персонал наблюдает за состоянием пациента круглосуточно. Сообщайте о новых симптомах и изменениях самочувствия: они важны для повторной оценки врачом.'),
-        array('ph-clipboard-text', 'Назначения после осмотра', 'Врач учитывает симптомы, сопутствующие заболевания, принимаемые лекарства и предыдущий опыт лечения. Схему не выбирают заранее по одному шаблону.'),
-        array('ph-arrows-clockwise', 'Повторная оценка состояния', 'Тактику можно пересмотреть с учётом реакции пациента на лечение. При зависимости от наркотических веществ отдельно оценивают динамику физического и психического состояния, сна и поведения.'),
-        array('ph-sign-out', 'План после стационара', 'До выписки обсуждают продолжение помощи: амбулаторные консультации или реабилитационную поддержку. Купирование острых симптомов само по себе не заменяет дальнейшее лечение зависимости.'),
-    );
+    $careTitle = '';
+    $careIntro = '';
+    $careSubheading = '';
+    $careParagraphs = array();
+    $careFacts = array();
+    $careImage = '/assets/images/clinic-care-generated/alcohol-inpatient-3d.webp';
+    $careImageAlt = 'Стилизованная 3D-иллюстрация палаты клиники';
+    $careImageCaption = 'Иллюстрация условий стационарного наблюдения';
+    $pathTitle = '';
+    $pathIntro = '';
+    $pathParagraphs = array();
+    $pathImage = '/assets/images/clinic-care-generated/alcohol-inpatient-stages-photo.webp';
+    $pathImageAlt = 'Врач обсуждает план лечения с пациентом в стационаре';
+    $pathImageCaption = 'Обсуждение медицинского плана в стационаре';
+    $relatedTitle = 'Что почитать и обсудить дальше';
+    $relatedLinks = array();
+
     if ($isAlcoholTreatmentOverview) {
-        $inpatientIntro = 'Лечение алкогольной зависимости не сводится к одной процедуре. Врач оценивает состояние и историю употребления, затем обсуждает подходящий план: он может включать медикаментозное лечение, психотерапию и наблюдение с учётом показаний и предыдущего опыта пациента.';
-        $inpatientCards = array(
-            array('ph-clipboard-text', 'Оценка перед назначениями', 'Подготовьте сведения о длительности употребления, повторных запоях и срывах, хронических заболеваниях, принимаемых лекарствах и предыдущих попытках лечения. Это помогает врачу оценить ситуацию до выбора тактики.'),
-            array('ph-stethoscope', 'Выбор формата помощи', 'После оценки состояния врач объясняет, какой объём наблюдения и лечения подходит сейчас. Если амбулаторного формата недостаточно или состояние требует постоянного контроля, обсуждают стационарный этап.'),
-            array('ph-list-checks', 'Несколько частей плана', 'В зависимости от показаний лечение может включать медикаментозную терапию, психотерапию и врачебное наблюдение. Кодирование не является обязательным условием лечения и обсуждается отдельно.'),
-            array('ph-arrows-clockwise', 'Корректировка и продолжение', 'Врач оценивает динамику и при необходимости пересматривает план. До завершения этапа помощи важно обсудить следующий контакт и способы продолжить лечение, чтобы работать не только с острыми симптомами.'),
+        $careTitle = 'Что включает лечение алкогольной зависимости в ' . $locationPrepositional;
+        $careIntro = 'План начинается с оценки состояния и истории употребления. После этого врач обсуждает подходящий формат, задачи каждого этапа и ожидаемое наблюдение.';
+        $careSubheading = 'Что врачу важно знать на первой консультации';
+        $careParagraphs = array(
+            'Расскажите, как давно и часто человек употребляет алкоголь, когда это было в последний раз, как проходят запои и что происходило при предыдущих попытках остановиться. Эти сведения помогают оценить текущую ситуацию и не пропустить важные изменения состояния.',
+            'Перечислите хронические заболевания, аллергии, лекарства и прежний опыт лечения — включая побочные реакции и периоды срыва. Если какие-то данные неизвестны, так и скажите: не нужно самостоятельно ставить диагноз или подбирать препараты.',
+        );
+        $careFacts = array(
+            array('Текущее самочувствие', 'симптомы сейчас и когда они начались'),
+            array('История употребления', 'длительность, последний эпизод, запои и срывы'),
+            array('Медицинские сведения', 'заболевания, аллергии и принимаемые препараты'),
+            array('Предыдущая помощь', 'что уже пробовали и как пациент отреагировал'),
+        );
+        $careImage = '/assets/images/clinic-care-generated/alcohol-consultation-3d.webp';
+        $careImageAlt = 'Стилизованная 3D-иллюстрация кабинета консультации';
+        $careImageCaption = 'Первичная консультация в клинике';
+        $pathTitle = 'Этапы лечения алкоголизма в ' . $locationPrepositional;
+        $pathIntro = 'Формат помощи зависит от симптомов и медицинских рисков. Врач объясняет, с чего безопаснее начать и как будет оцениваться результат.';
+        $pathImage = '/assets/images/clinic-care-generated/alcohol-treatment-stages-photo.webp';
+        $pathImageAlt = 'Врач-мужчина обсуждает лечение с пациентом-мужчиной';
+        $pathImageCaption = 'Консультация и выбор формата помощи';
+        $pathParagraphs = array(
+            array('Консультация и анамнез', 'Врач уточняет жалобы, длительность употребления, предыдущие запои и срывы, заболевания и лекарства. Подготовленные сведения помогают перейти от общего запроса к конкретным вопросам лечения.'),
+            array('Выбор формата помощи', 'После оценки состояния обсуждают амбулаторное лечение или стационарное наблюдение. Если пациенту нужна регулярная медицинская оценка в течение суток, врач объяснит, почему рассматривается госпитализация.'),
+            array('Согласованный план', 'План может включать медикаментозное лечение, психотерапию и врачебное наблюдение. Кодирование не является обязательным этапом; его обсуждают отдельно, с объяснением ограничений и показаний.'),
+            array('Повторная оценка и продолжение', 'На следующих консультациях обсуждают динамику, сложности соблюдения плана и риск нового срыва. Врач может уточнить тактику и согласовать следующий этап помощи.'),
+        );
+        $relatedLinks = array(
+            array('/uslugi/lechenie-alkogolizma/ambulatorno/', 'Амбулаторное лечение алкоголизма', 'Как устроены консультации и наблюдение без госпитализации.'),
+            array('/uslugi/lechenie-alkogolizma/v-stacionare/', 'Лечение алкоголизма в стационаре', 'Круглосуточное наблюдение и этапы пребывания в клинике.'),
+            array('/uslugi/reabilitaciya/alkogolizm/', 'Реабилитация при алкогольной зависимости', 'Продолжение работы после медицинского этапа.'),
+            array('/uslugi/kodirovanie-ot-alkogolya/', 'Кодирование от алкоголя', 'Отдельная процедура, которую обсуждают после консультации.'),
         );
     } elseif (str_starts_with($serviceSlug, 'lechenie-alkogolizma/')) {
-        $inpatientIntro = 'Лечение алкогольной зависимости в стационаре проходит под круглосуточным медицинским наблюдением. Врач оценивает состояние до назначений, следит за динамикой и перед выпиской помогает определить следующий этап; кодирование не является обязательным шагом.';
-        $inpatientCards[2][2] = 'Врач наблюдает за самочувствием и реакцией на назначенную терапию и при необходимости пересматривает план. Кодирование обсуждают отдельно: оно не является обязательным условием лечения в стационаре.';
-        $inpatientCards[3][2] = 'Перед выпиской уточните, к кому и когда обращаться дальше, какие рекомендации соблюдать и что делать при ухудшении самочувствия. План продолжения лечения обсуждается отдельно от стационарного этапа.';
-    } elseif (str_starts_with($serviceSlug, 'snyatie-lomki/')) {
-        $inpatientIntro = 'Симптомы наркотической отмены в стационаре купируют под круглосуточным наблюдением. Врач подбирает и корректирует терапию по состоянию пациента, отдельно оценивает осложнения и обсуждает переход к дальнейшему лечению зависимости.';
-        $inpatientCards[0][2] = 'Персонал наблюдает за состоянием круглосуточно, а врач оценивает симптомы отмены и возможные осложнения. Сразу сообщайте об изменениях самочувствия — это помогает своевременно пересмотреть тактику.';
-        $inpatientCards[2][2] = 'Назначения выбирает врач после осмотра и корректирует по самочувствию и реакции пациента. Команда повторно оценивает динамику и решает, можно ли завершить стационарный этап или требуется продолжить наблюдение.';
-        $inpatientCards[3][2] = 'Снятие симптомов отмены — отдельный этап, а не всё лечение зависимости. Перед выпиской обсуждают дальнейший план, включая амбулаторные консультации или реабилитационную поддержку.';
-    } elseif (str_starts_with($serviceSlug, 'lechenie-narkomanii/')) {
-        $inpatientIntro = 'При лечении наркотической зависимости стационар обеспечивает круглосуточное наблюдение за физическим и психическим состоянием, сном и поведением пациента. Врач определяет лечение после осмотра, а дальнейший маршрут обсуждают до выписки.';
-        $inpatientCards[0][2] = 'Персонал круглосуточно наблюдает за самочувствием, сном и поведением пациента. Это позволяет врачу повторно оценивать динамику и решать, завершать ли стационарный этап или продолжать наблюдение.';
-        $inpatientCards[2][2] = 'Медицинские назначения выбирает врач после осмотра и корректирует по реакции пациента. На повторной оценке команда решает, можно ли завершить стационарный этап или нужно продолжить наблюдение.';
-    }
-
-    $infoModifier = $isInpatient ? 'service-related--inpatient' : 'service-related--clinic';
-    $admissionModifier = $isInpatient ? 'service-dispatch--inpatient' : 'service-dispatch--clinic';
-    $infoTitle = $isAlcoholTreatmentOverview
-        ? 'Что включает лечение алкогольной зависимости в ' . $locationPrepositional
-        : 'Что включает стационарная помощь в ' . $locationPrepositional;
-    $inpatientInfoMarkup = '<section aria-labelledby="service-inpatient-info-title" class="service-related ' . $infoModifier . '">'
-        . '<header class="service-related__header"><div><h2 class="service-page__title" id="service-inpatient-info-title">'
-        . $highlightLocation($infoTitle)
-        . '</h2><p class="service-related__intro">' . $referenceEscape($inpatientIntro) . '</p></div></header>'
-        . '<div class="service-related__layout"><div class="service-related__panel"><ul class="service-related__list">';
-    foreach ($inpatientCards as $inpatientCard) {
-        $inpatientInfoMarkup .= '<li class="service-related__item"><article class="service-related__card">'
-            . '<span aria-hidden="true" class="service-related__icon-box"><i class="icon ph ' . $referenceEscape($inpatientCard[0]) . '"></i></span>'
-            . '<div class="service-related__copy"><span class="service-related__name" data-heading-level="3">' . $referenceEscape($inpatientCard[1]) . '</span>'
-            . '<p class="service-related__description">' . $referenceEscape($inpatientCard[2]) . '</p></div></article></li>';
-    }
-    $inpatientInfoMarkup .= '</ul></div></div></section>';
-
-    $admissionTitle = $isAlcoholTreatmentOverview
-        ? 'Как строится лечение алкоголизма в ' . $locationPrepositional
-        : 'Как проходит поступление в стационар в ' . $locationPrepositional;
-    $admissionIntro = 'Заранее подготовленные сведения помогают врачу точнее оценить ситуацию. Ниже — что сообщить при обращении и какие решения принимаются на каждом этапе.';
-    $admissionSteps = array(
-        array('Подготовьте сведения о пациенте', 'Назовите вещество и время последнего употребления, опишите симптомы и когда они начались. Перечислите хронические заболевания, аллергии, принимаемые лекарства и прежние осложнения или госпитализации.'),
-        array('Пройдите осмотр при поступлении', 'Врач оценивает физическое и психическое состояние, симптомы отмены, сопутствующие заболевания и возможные риски. По результатам осмотра специалист объясняет условия и задачи наблюдения.'),
-        array('Согласуйте план лечения и наблюдения', 'Медицинские назначения определяет врач после осмотра. Состояние оценивают повторно, а план при необходимости корректируют с учётом самочувствия и реакции пациента.'),
-        array('Обсудите следующий этап до выписки', 'Команда оценивает динамику и решает, можно ли завершить стационарный этап или наблюдение следует продолжить. Перед выпиской обсуждают дальнейшее лечение, амбулаторные консультации или реабилитационную поддержку.'),
-    );
-    if ($isAlcoholTreatmentOverview) {
-        $admissionIntro = 'Лечение начинается с оценки состояния и разговора о том, как алкоголь влияет на здоровье и повседневную жизнь. Чёткое описание истории употребления и предыдущего лечения помогает обсудить реалистичный план действий.';
-        $admissionSteps = array(
-            array('Опишите ситуацию и историю лечения', 'Расскажите, как давно и часто употребляется алкоголь, когда это было в последний раз, были ли запои и срывы. Перечислите заболевания, лекарства и методы, которые уже пробовали.'),
-            array('Обсудите оценку состояния', 'Врач уточняет жалобы, симптомы, медицинскую историю и возможные риски. После этого специалист объясняет, какой формат помощи подходит и требуется ли более интенсивное наблюдение.'),
-            array('Согласуйте план', 'Обсудите задачи каждого этапа, возможные варианты медикаментозной терапии и психотерапии, ограничения, стоимость и порядок повторных консультаций. Кодирование не назначается автоматически.'),
-            array('Следите за динамикой и следующим шагом', 'На повторном контакте сообщите, что изменилось и как выполняются рекомендации. Врач может скорректировать план и объяснить, куда обращаться при ухудшении состояния или риске нового срыва.'),
+        $careTitle = 'Что происходит в стационаре при лечении алкоголизма в ' . $locationPrepositional;
+        $careIntro = 'Стационарный этап предполагает круглосуточное медицинское наблюдение. Врач назначает терапию после оценки состояния и повторно обсуждает план по мере изменения самочувствия.';
+        $careSubheading = 'До поступления сообщите врачу';
+        $careParagraphs = array(
+            'Подготовьте сведения о длительности и последнем эпизоде употребления, симптомах сейчас, хронических заболеваниях и принимаемых лекарствах. Отдельно скажите о прежних судорогах, тяжёлой отмене, госпитализациях и реакции на лечение.',
+            'При поступлении врач оценивает состояние и объясняет задачи стационарного этапа. Кодирование не входит в обязательную последовательность: его обсуждают отдельно, если это соответствует запросу пациента и медицинским показаниям.',
         );
-    } elseif (str_starts_with($serviceSlug, 'lechenie-alkogolizma/')) {
-        $admissionIntro = 'При обращении полезно заранее сообщить, как долго продолжается употребление, когда оно было в последний раз и какие симптомы беспокоят. Решение о тактике и необходимости стационарного наблюдения принимают после оценки состояния.';
-        $admissionSteps[0][1] = 'Сообщите длительность употребления, время последнего приёма алкоголя, текущие симптомы, хронические заболевания и принимаемые лекарства. Если раньше были судороги, тяжёлая отмена или госпитализация, обязательно скажите об этом.';
-        $admissionSteps[2][1] = 'Врач объясняет предложенный вариант терапии, ограничения и ожидаемые задачи стационарного этапа. Кодирование не является обязательным шагом; назначения зависят от осмотра и медицинских показаний.';
+        $careFacts = array(
+            array('Когда употреблял', 'время последнего алкоголя и длительность эпизода'),
+            array('Что беспокоит сейчас', 'симптомы, изменения самочувствия и сна'),
+            array('Что важно учесть', 'заболевания, аллергии и лекарства'),
+            array('Что было раньше', 'осложнения, госпитализации и прежнее лечение'),
+        );
+        $pathTitle = 'Поступление, наблюдение и выписка в ' . $locationPrepositional;
+        $pathIntro = 'Стационарный этап состоит из оценки состояния, назначений врача и повторного обсуждения дальнейшего маршрута.';
+        $pathParagraphs = array(
+            array('Обращение и подготовка', 'Уточните условия поступления и сообщите о текущих симптомах, последнем употреблении, лекарствах и сопутствующих заболеваниях. Возьмите медицинские выписки и список препаратов, если они есть.'),
+            array('Осмотр при поступлении', 'Врач собирает анамнез, оценивает физическое и психическое состояние, симптомы отмены и возможные риски. После осмотра объясняет план и отвечает на вопросы пациента.'),
+            array('Лечение и наблюдение', 'Медицинские назначения определяет врач. Состояние оценивают в динамике; при изменении самочувствия или реакции на терапию тактику пересматривают.'),
+            array('Решение о следующем этапе', 'Перед выпиской обсуждают состояние пациента, рекомендации, повторные консультации и дальнейшее лечение зависимости. Стационарный этап не заменяет план продолжения помощи.'),
+        );
+        $careImage = '/assets/images/clinic-care-generated/alcohol-inpatient-3d.webp';
+        $careImageAlt = 'Стилизованная 3D-иллюстрация палаты стационара';
+        $careImageCaption = 'Условия стационарного наблюдения';
+        $pathImage = '/assets/images/clinic-care-generated/alcohol-inpatient-stages-photo.webp';
+        $pathImageAlt = 'Врач-мужчина обсуждает план лечения с пациентом-мужчиной в стационаре';
+        $pathImageCaption = 'Обсуждение состояния во время стационарного этапа';
+        $relatedLinks = array(
+            array('/uslugi/lechenie-alkogolizma/', 'Лечение алкогольной зависимости', 'Общий план помощи и варианты формата.'),
+            array('/uslugi/lechenie-alkogolizma/ambulatorno/', 'Амбулаторный этап', 'Консультации и наблюдение после выписки.'),
+            array('/uslugi/reabilitaciya/alkogolizm/', 'Реабилитация', 'Дальнейшая поддержка после медицинского этапа.'),
+        );
     } elseif (str_starts_with($serviceSlug, 'snyatie-lomki/')) {
-        $admissionIntro = 'При симптомах отмены важно не подбирать лекарства самостоятельно. Сообщите врачу, что и когда употреблял пациент, какие симптомы появились и какие препараты он уже принял.';
-        $admissionSteps[0][1] = 'Запишите название вещества, время последнего употребления, начало и характер симптомов, а также лекарства, которые пациент уже принял. Сообщите об аллергиях, хронических заболеваниях и прежних осложнениях.';
-        $admissionSteps[2][1] = 'Врач назначает лечение после осмотра и корректирует его по состоянию пациента. Команда повторно оценивает симптомы отмены и возможные осложнения, чтобы определить дальнейший объём наблюдения.';
-        $admissionSteps[3][1] = 'Перед выпиской обсуждают не только завершение этапа снятия ломки, но и продолжение лечения зависимости. Варианты дальнейшей помощи — амбулаторные консультации или реабилитационная поддержка.';
-    } elseif (str_starts_with($serviceSlug, 'lechenie-narkomanii/')) {
-        $admissionIntro = 'Для первичной оценки особенно важны вид вещества, время последнего употребления, текущие симптомы и принятые лекарства. Если точные сведения неизвестны, так и скажите врачу.';
-        $admissionSteps[0][1] = 'Уточните, какое вещество и когда употреблялось, опишите симптомы и изменения сна или поведения. Перечислите лекарства, хронические заболевания, аллергии и прежний опыт лечения.';
-        $admissionSteps[2][1] = 'Врач определяет назначения после осмотра; их корректируют по самочувствию и реакции пациента. На повторной оценке учитывают физическое и психическое состояние, сон, поведение и риск осложнений.';
+        $careTitle = 'Что происходит при снятии ломки в стационаре в ' . $locationPrepositional;
+        $careIntro = 'Симптомы наркотической отмены оценивает врач. В стационаре состояние наблюдают круглосуточно, а назначения корректируют по самочувствию и реакции пациента.';
+        $careSubheading = 'Какие сведения подготовить';
+        $careParagraphs = array(
+            'Сообщите, какое вещество употреблялось и когда это было в последний раз, какие симптомы появились и когда они начались. Перечислите уже принятые лекарства, хронические заболевания и аллергии.',
+            'Расскажите о прежних осложнениях и лечении. Не давайте пациенту новые препараты без назначения: врачу важно знать, что уже принято и как менялось состояние.',
+        );
+        $careFacts = array(
+            array('Вещество и время', 'что употреблялось и когда был последний приём'),
+            array('Симптомы', 'что изменилось и как давно это началось'),
+            array('Лекарства', 'что пациент принял до осмотра'),
+            array('Медицинская история', 'заболевания, аллергии и прежние осложнения'),
+        );
+        $pathTitle = 'Как проходит стационарное снятие ломки в ' . $locationPrepositional;
+        $pathIntro = 'Задача этого этапа — оценивать симптомы отмены и состояние пациента, а затем обсудить продолжение лечения зависимости.';
+        $pathParagraphs = array(
+            array('Перед поступлением', 'Запишите время последнего употребления, симптомы и названия лекарств, которые уже приняты. Сообщите об аллергиях, хронических заболеваниях и прежних осложнениях.'),
+            array('Осмотр врача', 'Специалист оценивает физическое и психическое состояние, симптомы отмены и возможные риски. Тактика определяется по результатам осмотра.'),
+            array('Терапия под наблюдением', 'Лечение назначает врач и корректирует по реакции пациента. Команда повторно оценивает динамику и решает, нужно ли продолжать стационарное наблюдение.'),
+            array('План после купирования симптомов', 'Перед выпиской обсуждают следующий этап лечения зависимости, амбулаторные консультации или реабилитационную поддержку. Снятие ломки само по себе не завершает лечение.'),
+        );
+        $careImage = '/assets/images/clinic-care-generated/withdrawal-observation-3d.webp';
+        $careImageAlt = 'Стилизованная 3D-иллюстрация комнаты медицинского наблюдения';
+        $careImageCaption = 'Медицинское наблюдение при симптомах отмены';
+        $pathImage = '/assets/images/clinic-care-generated/withdrawal-stages-photo.webp';
+        $pathImageAlt = 'Врач-мужчина разговаривает с пациентом-мужчиной в палате';
+        $pathImageCaption = 'Оценка состояния во время стационарного этапа';
+        $relatedLinks = array(
+            array('/uslugi/lechenie-narkomanii/', 'Лечение наркотической зависимости', 'Варианты продолжения помощи после купирования острых симптомов.'),
+            array('/uslugi/lechenie-narkomanii/ambulatorno/', 'Амбулаторное лечение', 'Консультации и наблюдение после стационарного этапа.'),
+            array('/uslugi/reabilitaciya/narkomaniya/', 'Реабилитация', 'Поддержка на следующем этапе лечения.'),
+        );
+    } else {
+        $careTitle = 'Что происходит при лечении наркомании в стационаре в ' . $locationPrepositional;
+        $careIntro = 'Стационар помогает организовать круглосуточное наблюдение, когда врачу важно оценивать физическое и психическое состояние, сон и поведение пациента.';
+        $careSubheading = 'Что сообщить при поступлении';
+        $careParagraphs = array(
+            'Назовите вещество и время последнего употребления, опишите симптомы, изменения сна и поведения. Перечислите лекарства, сопутствующие заболевания, аллергии и предыдущие попытки лечения.',
+            'Если точные сведения неизвестны, сообщите об этом. Врач оценивает ситуацию по имеющейся информации и объясняет задачи наблюдения и лечения.' ,
+        );
+        $careFacts = array(
+            array('Последнее употребление', 'вещество и время, если это известно'),
+            array('Изменения состояния', 'симптомы, сон и поведение'),
+            array('Что принимает пациент', 'лекарства, хронические заболевания и аллергии'),
+            array('Предыдущий опыт', 'попытки лечения и известные реакции'),
+        );
+        $pathTitle = 'Как проходит лечение наркомании в стационаре в ' . $locationPrepositional;
+        $pathIntro = 'Команда оценивает динамику и определяет, когда можно завершить стационарный этап и как продолжить лечение.';
+        $pathParagraphs = array(
+            array('Сбор информации', 'До поступления подготовьте сведения о веществе, времени последнего употребления, текущих симптомах и принимаемых лекарствах. Это поможет врачу быстрее собрать анамнез.'),
+            array('Осмотр и план наблюдения', 'Врач оценивает физическое и психическое состояние, симптомы отмены и сопутствующие заболевания. Специалист объясняет условия наблюдения и задачи медицинской помощи.'),
+            array('Лечение и повторная оценка', 'Назначения выбирает врач после осмотра. Самочувствие, сон и поведение оценивают в динамике; при необходимости план корректируют.'),
+            array('План после стационара', 'Перед выпиской обсуждают дальнейшее лечение, амбулаторные консультации или реабилитационную поддержку. Команда объясняет, какой следующий контакт потребуется.'),
+        );
+        $careImage = '/assets/images/clinic-care-generated/addiction-inpatient-3d.webp';
+        $careImageAlt = 'Стилизованная 3D-иллюстрация консультации врача и пациента';
+        $careImageCaption = 'Индивидуальное обсуждение плана помощи';
+        $pathImage = '/assets/images/clinic-care-generated/addiction-inpatient-stages-photo.webp';
+        $pathImageAlt = 'Врач-мужчина обсуждает лечение с пациентом-мужчиной';
+        $pathImageCaption = 'Консультация при поступлении в стационар';
+        $relatedLinks = array(
+            array('/uslugi/lechenie-narkomanii/', 'Лечение наркотической зависимости', 'Общий план помощи и варианты лечения.'),
+            array('/uslugi/lechenie-narkomanii/ambulatorno/', 'Амбулаторный этап', 'Продолжение консультаций и наблюдения после выписки.'),
+            array('/uslugi/reabilitaciya/narkomaniya/', 'Реабилитация', 'Поддержка после медицинского этапа.'),
+        );
     }
 
-    $admissionMarkup = '<section aria-labelledby="service-inpatient-admission-title" class="service-page__section service-dispatch ' . $admissionModifier . '">'
-        . '<div class="service-dispatch__heading"><div><h2 class="service-page__title" id="service-inpatient-admission-title">'
-        . $highlightLocation($admissionTitle)
-        . '</h2><p class="service-dispatch__intro">' . $referenceEscape($admissionIntro) . '</p></div></div>'
-        . '<div class="service-dispatch__carousel"><div class="service-dispatch__slides">';
-    foreach ($admissionSteps as $stepIndex => $admissionStep) {
+    $careInfoTitle = '<h2 class="service-page__title" id="service-clinic-care-title">' . $highlightLocation($careTitle) . '</h2>';
+    $careFactsMarkup = '<ul class="clinic-care-overview__facts">';
+    foreach ($careFacts as $careFact) {
+        $careFactsMarkup .= '<li><strong>' . $referenceEscape($careFact[0]) . '</strong><span>' . $referenceEscape($careFact[1]) . '</span></li>';
+    }
+    $careFactsMarkup .= '</ul>';
+    $careParagraphMarkup = '';
+    foreach ($careParagraphs as $careParagraph) {
+        $careParagraphMarkup .= '<p>' . $referenceEscape($careParagraph) . '</p>';
+    }
+    $careImagePath = $careImage;
+    $careInfoMarkup = '<section aria-labelledby="service-clinic-care-title" class="clinic-care-overview">'
+        . '<div class="clinic-care-overview__layout"><div class="clinic-care-overview__copy">'
+        . '<span class="clinic-care-overview__eyebrow">' . ($isInpatient ? 'СТАЦИОНАРНЫЙ ЭТАП' : 'ЛЕЧЕНИЕ В КЛИНИКЕ') . '</span>'
+        . $careInfoTitle
+        . '<p class="clinic-care-overview__lead">' . $referenceEscape($careIntro) . '</p>'
+        . '<div class="clinic-care-overview__body">' . $careParagraphMarkup . '<span class="clinic-care-overview__subheading" data-heading-level="3">' . $referenceEscape($careSubheading) . '</span>'
+        . $careFactsMarkup . '</div></div>'
+        . '<figure class="clinic-care-overview__figure"><img src="' . $referenceEscape($careImagePath) . '" alt="' . $referenceEscape($careImageAlt) . '" width="1280" height="960" loading="lazy" decoding="async"><figcaption>' . $referenceEscape($careImageCaption) . '</figcaption></figure></div>'
+        . '</section>';
+
+    $pathStepsMarkup = '<ol class="clinic-care-path__steps">';
+    foreach ($pathParagraphs as $stepIndex => $pathParagraph) {
         $number = str_pad((string) ($stepIndex + 1), 2, '0', STR_PAD_LEFT);
-        $admissionMarkup .= '<article class="service-dispatch__slide"><div class="service-dispatch__slide-content">'
-            . '<p class="service-dispatch__number">Этап ' . $number . ' <span>из 04</span></p>'
-            . '<p class="service-dispatch__slide-title">' . $referenceEscape($admissionStep[0]) . '</p>'
-            . '<p>' . $referenceEscape($admissionStep[1]) . '</p></div></article>';
+        $pathStepsMarkup .= '<li><span class="clinic-care-path__number">' . $number . '</span><div><span class="clinic-care-path__step-title" data-heading-level="3">' . $referenceEscape($pathParagraph[0]) . '</span><p>' . $referenceEscape($pathParagraph[1]) . '</p></div></li>';
     }
-    $admissionMarkup .= '</div></div></section>';
+    $pathStepsMarkup .= '</ol>';
+    $relatedMarkup = '<nav class="clinic-care-path__related" aria-label="Связанные этапы лечения"><span class="clinic-care-path__related-title" data-heading-level="3">' . $referenceEscape($relatedTitle) . '</span><ul>';
+    foreach ($relatedLinks as $relatedLink) {
+        $url = is_string($relatedLink[0] ?? null) ? $relatedLink[0] : '';
+        if ($url === '' || preg_match('~\A/(?!/)[^\s<>"\']*\z~u', $url) !== 1) { continue; }
+        $relatedMarkup .= '<li><a href="' . $referenceEscape($url) . '"><span class="clinic-care-path__link-name">' . $referenceEscape($relatedLink[1] ?? '') . '</span><span class="clinic-care-path__link-description">' . $referenceEscape($relatedLink[2] ?? '') . '</span><i class="icon ph ph-arrow-up-right" aria-hidden="true"></i></a></li>';
+    }
+    $relatedMarkup .= '</ul></nav>';
+    $pathImageMarkup = '<figure class="clinic-care-path__figure"><img src="' . $referenceEscape($pathImage) . '" alt="' . $referenceEscape($pathImageAlt) . '" width="1280" height="960" loading="lazy" decoding="async"><figcaption>' . $referenceEscape($pathImageCaption) . '</figcaption></figure>';
+    $pathInfoMarkup = '<section aria-labelledby="service-clinic-path-title" class="clinic-care-path"><header class="clinic-care-path__header"><span class="clinic-care-overview__eyebrow">ПОРЯДОК ПОМОЩИ</span><h2 class="service-page__title" id="service-clinic-path-title">' . $highlightLocation($pathTitle) . '</h2><p>' . $referenceEscape($pathIntro) . '</p></header><div class="clinic-care-path__layout">'
+        . '<div class="clinic-care-path__content">' . $pathStepsMarkup . $relatedMarkup . '</div>'
+        . $pathImageMarkup . '</div></section>';
 
     [$referenceMarkup] = $extractSectionByClass($referenceMarkup, 'service-dispatch', '___INPATIENT_ADMISSION_SECTION___');
     [$referenceMarkup] = $extractSectionByClass($referenceMarkup, 'service-related', '___INPATIENT_INFO_SECTION___');
-    $referenceMarkup = str_replace('___INPATIENT_ADMISSION_SECTION___', $admissionMarkup, $referenceMarkup);
-    $referenceMarkup = str_replace('___INPATIENT_INFO_SECTION___', $inpatientInfoMarkup, $referenceMarkup);
+    $referenceMarkup = str_replace('___INPATIENT_ADMISSION_SECTION___', $pathInfoMarkup, $referenceMarkup);
+    $referenceMarkup = str_replace('___INPATIENT_INFO_SECTION___', $careInfoMarkup, $referenceMarkup);
 }
 
 if ($clinicLocationMarkup !== '') {
     $referenceMarkup = str_replace($clinicLocationToken, $clinicLocationMarkup, $referenceMarkup);
 }
 
-echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1&v=clinic-care-blocks-20261108-1">' . "\n";
+echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1&v=clinic-care-blocks-20261108-2">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/styles.css?v=service-reviews-restored-20261107-1">' . "\n";
 $mainClass = $isOutreach ? 'service-page service-page--outreach' : 'service-page service-page--adapted';
