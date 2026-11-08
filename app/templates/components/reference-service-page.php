@@ -18,6 +18,27 @@ $referenceText = static function ($value) use ($referenceEscape): string {
 };
 $referenceMarkup = $referenceMatch[1];
 $referenceOriginalMarkup = $referenceMarkup;
+$isInpatient = ($serviceContent['service_mode'] ?? '') === 'inpatient';
+if ($isInpatient
+    && preg_match('~<section\b(?=[^>]*\bclass="[^"]*\bservice-field-rich\b[^"]*")[^>]*>~si', $referenceMarkup, $fieldSectionMatch, PREG_OFFSET_CAPTURE) === 1) {
+    $fieldSectionStart = $fieldSectionMatch[0][1];
+    preg_match_all('~</?section\b[^>]*>~si', $referenceMarkup, $sectionTags, PREG_OFFSET_CAPTURE, $fieldSectionStart);
+    $sectionDepth = 0;
+    foreach ($sectionTags[0] as $sectionTag) {
+        $tag = $sectionTag[0];
+        $tagOffset = $sectionTag[1];
+        if (preg_match('~^</section\b~i', $tag) === 1) {
+            $sectionDepth--;
+        } else {
+            $sectionDepth++;
+        }
+        if ($sectionDepth === 0) {
+            $fieldSectionEnd = $tagOffset + strlen($tag);
+            $referenceMarkup = substr($referenceMarkup, 0, $fieldSectionStart) . substr($referenceMarkup, $fieldSectionEnd);
+            break;
+        }
+    }
+}
 $serviceName = is_scalar($serviceContent['service_name'] ?? null) ? trim((string) $serviceContent['service_name']) : 'Наркологическая помощь';
 $serviceHeading = is_scalar($serviceContent['h1'] ?? null) ? trim((string) $serviceContent['h1']) : '';
 $serviceLead = is_scalar($serviceContent['lead'] ?? null) ? trim((string) $serviceContent['lead']) : '';
