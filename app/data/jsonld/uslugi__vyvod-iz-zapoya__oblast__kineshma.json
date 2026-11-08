@@ -132,7 +132,7 @@
       "@id": "https://svoy-narcolog.ru/uslugi/vyvod-iz-zapoya/oblast/kineshma/#webpage",
       "url": "https://svoy-narcolog.ru/uslugi/vyvod-iz-zapoya/oblast/kineshma/",
       "name": "Вывод из запоя в Кинешме — от 5 000 ₽ — Свой нарколог",
-      "description": "Вывод из запоя в Кинешме с участием нарколога. Помощь дома или в стационаре по состоянию. Ориентир по выезду 40–60 минут, от 5 000 ₽.",
+      "description": "Для каждой указанной улицы и ориентира в Кинешме отдельно рассчитано время поездки от клиники в Иванове. Расчёт не включает текущие пробки, остановки и формирование экипажа.",
       "inLanguage": "ru-RU",
       "isPartOf": {
         "@id": "https://svoy-narcolog.ru/#website"
@@ -161,7 +161,7 @@
       ],
       "@id": "https://svoy-narcolog.ru/uslugi/vyvod-iz-zapoya/oblast/kineshma/#service",
       "name": "Вывод из запоя в городе Кинешма",
-      "description": "Вывод из запоя в Кинешме с участием нарколога. Помощь дома или в стационаре по состоянию. Ориентир по выезду 40–60 минут, от 5 000 ₽.",
+      "description": "Для каждой указанной улицы и ориентира в Кинешме отдельно рассчитано время поездки от клиники в Иванове. Расчёт не включает текущие пробки, остановки и формирование экипажа.",
       "url": "https://svoy-narcolog.ru/uslugi/vyvod-iz-zapoya/oblast/kineshma/",
       "serviceType": "Вывод из запоя",
       "provider": {

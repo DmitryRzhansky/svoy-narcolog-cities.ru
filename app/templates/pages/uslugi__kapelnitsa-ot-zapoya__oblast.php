@@ -308,7 +308,7 @@ if (!empty($isOutreach)) {
         <div class="geography__layout">
           <ul class="geography__cities">
 <li>
-              <a class="geography__city-link" href="/uslugi/kapelnitsa-ot-zapoya/oblast/shuya/">
+              <a class="geography__city-link" href="/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/">
                 <span class="geography__city-icon">
                   <span class="icon icon--pin" aria-hidden="true"></span>
                 </span>
@@ -319,7 +319,7 @@ if (!empty($isOutreach)) {
               </a>
             </li>
             <li>
-              <a class="geography__city-link" href="/uslugi/kapelnitsa-ot-zapoya/oblast/kineshma/">
+              <a class="geography__city-link" href="/uslugi/kapelnitsa/ot-zapoya/oblast/kineshma/">
                 <span class="geography__city-icon">
                   <span class="icon icon--pin" aria-hidden="true"></span>
                 </span>
@@ -330,7 +330,7 @@ if (!empty($isOutreach)) {
               </a>
             </li>
             <li>
-              <a class="geography__city-link" href="/uslugi/kapelnitsa-ot-zapoya/oblast/kokhma/">
+              <a class="geography__city-link" href="/uslugi/kapelnitsa/ot-zapoya/oblast/kokhma/">
                 <span class="geography__city-icon">
                   <span class="icon icon--pin" aria-hidden="true"></span>
                 </span>
@@ -341,7 +341,7 @@ if (!empty($isOutreach)) {
               </a>
             </li>
             <li>
-              <a class="geography__city-link" href="/uslugi/kapelnitsa-ot-zapoya/oblast/furmanov/">
+              <a class="geography__city-link" href="/uslugi/kapelnitsa/ot-zapoya/oblast/furmanov/">
                 <span class="geography__city-icon">
                   <span class="icon icon--pin" aria-hidden="true"></span>
                 </span>
@@ -352,7 +352,7 @@ if (!empty($isOutreach)) {
               </a>
             </li>
             <li>
-              <a class="geography__city-link" href="/uslugi/kapelnitsa-ot-zapoya/oblast/privolzhsk/">
+              <a class="geography__city-link" href="/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/">
                 <span class="geography__city-icon">
                   <span class="icon icon--pin" aria-hidden="true"></span>
                 </span>

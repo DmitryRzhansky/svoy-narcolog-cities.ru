@@ -1,0 +1,1765 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "origin": {
+    "lat": 57.011084,
+    "lon": 40.967878
+  },
+  "method": "OSRM public Table API on OpenStreetMap road network; returned durations do not include live traffic or stops; duration_minutes rounded to nearest minute; distance_km rounded to 0.1 km.",
+  "geocoder": "Nominatim OpenStreetMap",
+  "routing_engine": "https://router.project-osrm.org/table",
+  "captured_date": "2026-11-07",
+  "service_areas": {
+    "shuya": {
+      "пл. Ленина": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 56.854875,
+        "lon": 41.376588,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 278053386,
+        "osm_name": "площадь Ленина",
+        "distance_km": 33.8,
+        "duration_minutes": 41,
+        "duration_seconds": 2489.0,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.376588,56.854875;41.353902,56.838503;41.3952961,56.8354188;41.380829,56.846145;41.333722,56.869176;41.386587,56.857417;41.354621,56.845706;41.3691724,56.8583986;41.393333,56.852778;41.390587,56.85788;41.371515,56.833482;41.3556,56.8483?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:25Z",
+        "source_date": "2026-11-07",
+        "point_method": "Nominatim way point; OSRM snapped to road network",
+        "request_destination_index": 1,
+        "request_destination_coordinate": [
+          41.376588,
+          56.854875
+        ],
+        "selected_address": "площадь Ленина, точка маршрута, Шуя",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/278053386"
+        ]
+      },
+      "мкр. Афанасьева": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 56.838503,
+        "lon": 41.353902,
+        "selected_address": "ул. 1-я Афанасьева, Шуя",
+        "geocoder_display_name": "1-я Афанасьева улица, Шуя",
+        "osm_type": "way",
+        "osm_id": 186028588,
+        "osm_name": "1-я Афанасьева улица",
+        "distance_km": 33.5,
+        "duration_minutes": 41,
+        "duration_reported_minutes": 40.6,
+        "duration_seconds": 2435.3,
+        "captured_at_utc": "2026-11-07T15:03:25Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/186028588"
+        ],
+        "point_method": "Named OSM street way; routed to its representative midpoint point.",
+        "data_gap": null,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.376588,56.854875;41.353902,56.838503;41.3952961,56.8354188;41.380829,56.846145;41.333722,56.869176;41.386587,56.857417;41.354621,56.845706;41.3691724,56.8583986;41.393333,56.852778;41.390587,56.85788;41.371515,56.833482;41.3556,56.8483?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "request_destination_index": 2,
+        "request_destination_coordinate": [
+          41.353902,
+          56.838503
+        ],
+        "source_date": "2026-11-07"
+      },
+      "мкр. Победа": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 56.8354188,
+        "lon": 41.3952961,
+        "selected_address": "ул. Кооперативная, 35А, Шуя",
+        "geocoder_display_name": "Кооперативная улица, 35А, Шуя",
+        "osm_type": "way",
+        "osm_id": 59422020,
+        "osm_name": "Кооперативная улица, 35А",
+        "distance_km": 36.5,
+        "duration_minutes": 44,
+        "duration_reported_minutes": 44.3,
+        "duration_seconds": 2659.6,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.376588,56.854875;41.353902,56.838503;41.3952961,56.8354188;41.380829,56.846145;41.333722,56.869176;41.386587,56.857417;41.354621,56.845706;41.3691724,56.8583986;41.393333,56.852778;41.390587,56.85788;41.371515,56.833482;41.3556,56.8483?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:25Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/59422020",
+          "https://punkt-ozon.ru/shuya/ozon-49120356214"
+        ],
+        "point_method": "Representative address explicitly located in mkr. Pobeda.",
+        "data_gap": null,
+        "request_destination_index": 3,
+        "request_destination_coordinate": [
+          41.3952961,
+          56.8354188
+        ],
+        "source_date": "2026-11-07"
+      },
+      "Южный городок": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 56.846145,
+        "lon": 41.380829,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 114301000,
+        "osm_name": "Южный городок",
+        "distance_km": 34.1,
+        "duration_minutes": 42,
+        "duration_seconds": 2503.2,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.376588,56.854875;41.353902,56.838503;41.3952961,56.8354188;41.380829,56.846145;41.333722,56.869176;41.386587,56.857417;41.354621,56.845706;41.3691724,56.8583986;41.393333,56.852778;41.390587,56.85788;41.371515,56.833482;41.3556,56.8483?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:25Z",
+        "source_date": "2026-11-07",
+        "point_method": "Nominatim representative point",
+        "request_destination_index": 4,
+        "request_destination_coordinate": [
+          41.380829,
+          56.846145
+        ],
+        "selected_address": "Южный городок, точка маршрута, Шуя",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/114301000"
+        ]
+      },
+      "Учебный городок": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 56.869176,
+        "lon": 41.333722,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 97211246,
+        "osm_name": "Учебный городок",
+        "distance_km": 34.3,
+        "duration_minutes": 43,
+        "duration_seconds": 2582.4,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.376588,56.854875;41.353902,56.838503;41.3952961,56.8354188;41.380829,56.846145;41.333722,56.869176;41.386587,56.857417;41.354621,56.845706;41.3691724,56.8583986;41.393333,56.852778;41.390587,56.85788;41.371515,56.833482;41.3556,56.8483?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:25Z",
+        "source_date": "2026-11-07",
+        "point_method": "Nominatim representative point",
+        "request_destination_index": 5,
+        "request_destination_coordinate": [
+          41.333722,
+          56.869176
+        ],
+        "selected_address": "Учебный городок, точка маршрута, Шуя",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/97211246"
+        ]
+      },
+      "ул. Зинаиды Касаткиной": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 56.857417,
+        "lon": 41.386587,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 57902439,
+        "osm_name": "улица Зинаиды Касаткиной",
+        "distance_km": 34.3,
+        "duration_minutes": 42,
+        "duration_seconds": 2515.1,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.376588,56.854875;41.353902,56.838503;41.3952961,56.8354188;41.380829,56.846145;41.333722,56.869176;41.386587,56.857417;41.354621,56.845706;41.3691724,56.8583986;41.393333,56.852778;41.390587,56.85788;41.371515,56.833482;41.3556,56.8483?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:25Z",
+        "source_date": "2026-11-07",
+        "point_method": "Nominatim street-way point",
+        "request_destination_index": 6,
+        "request_destination_coordinate": [
+          41.386587,
+          56.857417
+        ],
+        "selected_address": "улица Зинаиды Касаткиной, точка маршрута, Шуя",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/57902439"
+        ]
+      },
+      "ул. 1-я Московская": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 56.845706,
+        "lon": 41.354621,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 40370524,
+        "osm_name": "1-я Московская улица",
+        "distance_km": 32.7,
+        "duration_minutes": 39,
+        "duration_seconds": 2369.4,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.376588,56.854875;41.353902,56.838503;41.3952961,56.8354188;41.380829,56.846145;41.333722,56.869176;41.386587,56.857417;41.354621,56.845706;41.3691724,56.8583986;41.393333,56.852778;41.390587,56.85788;41.371515,56.833482;41.3556,56.8483?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:25Z",
+        "source_date": "2026-11-07",
+        "point_method": "Nominatim street-way point",
+        "request_destination_index": 7,
+        "request_destination_coordinate": [
+          41.354621,
+          56.845706
+        ],
+        "selected_address": "1-я Московская улица, точка маршрута, Шуя",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/40370524"
+        ]
+      },
+      "пл. Тезинская": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 56.8583986,
+        "lon": 41.3691724,
+        "geocoder_display_name": "Тезинская площадь, Шуя, городской округ Шуя, Ивановская область",
+        "osm_type": "way",
+        "osm_id": 56026819,
+        "osm_name": "Тезинская площадь",
+        "distance_km": 33.0,
+        "duration_minutes": 41,
+        "duration_seconds": 2465.0,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.376588,56.854875;41.353902,56.838503;41.3952961,56.8354188;41.380829,56.846145;41.333722,56.869176;41.386587,56.857417;41.354621,56.845706;41.3691724,56.8583986;41.393333,56.852778;41.390587,56.85788;41.371515,56.833482;41.3556,56.8483?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:25Z",
+        "source_date": "2026-11-07",
+        "point_method": "Nominatim geocoded the exact named square; OSRM routed to its mapped point.",
+        "request_destination_index": 8,
+        "request_destination_coordinate": [
+          41.3691724,
+          56.8583986
+        ],
+        "selected_address": "Тезинская площадь, Шуя",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/56026819"
+        ]
+      },
+      "набережная реки Теза": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 56.852778,
+        "lon": 41.393333,
+        "selected_address": "мост у 1-й Набережной, Шуя",
+        "geocoder_display_name": null,
+        "osm_type": null,
+        "osm_id": null,
+        "osm_name": "Мост / 1-я Набережная",
+        "distance_km": 34.6,
+        "duration_minutes": 42,
+        "duration_reported_minutes": 42.2,
+        "duration_seconds": 2531.8,
+        "captured_at_utc": "2026-11-07T15:03:25Z",
+        "source_urls": [],
+        "point_method": "Local bridge/access point on the Teza embankment, not town centroid.",
+        "data_gap": "OSM feature ID and original point-source URL were not retained; the stored destination coordinate and route were rechecked on 2026-11-07.",
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.376588,56.854875;41.353902,56.838503;41.3952961,56.8354188;41.380829,56.846145;41.333722,56.869176;41.386587,56.857417;41.354621,56.845706;41.3691724,56.8583986;41.393333,56.852778;41.390587,56.85788;41.371515,56.833482;41.3556,56.8483?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "request_destination_index": 9,
+        "request_destination_coordinate": [
+          41.393333,
+          56.852778
+        ],
+        "source_date": "2026-11-07"
+      },
+      "Городской парк культуры и отдыха": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 56.85788,
+        "lon": 41.390587,
+        "geocoder_display_name": "Городской парк культуры и отдыха, площадь Первомайская, 7, Шуя",
+        "osm_type": null,
+        "osm_id": null,
+        "osm_name": "Городской парк культуры и отдыха — Orgeo place 17738",
+        "distance_km": 34.5,
+        "duration_minutes": 42,
+        "duration_seconds": 2513.4,
+        "captured_at_utc": "2026-11-07T15:03:25Z",
+        "point_method": "Representative park point, not town centroid; Orgeo place/event 17738; park confirmed by shuya-park.ru",
+        "source_urls": [
+          "https://orgeo.ru/place/17738",
+          "https://shuya-park.ru/",
+          "https://shuya-park.ru/new-waterfront/"
+        ],
+        "data_gap": "OSM feature ID and original point-source URL were not retained; the stored destination coordinate and route were rechecked on 2026-11-07.",
+        "selected_address": "пл. Первомайская, 7, Шуя",
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.376588,56.854875;41.353902,56.838503;41.3952961,56.8354188;41.380829,56.846145;41.333722,56.869176;41.386587,56.857417;41.354621,56.845706;41.3691724,56.8583986;41.393333,56.852778;41.390587,56.85788;41.371515,56.833482;41.3556,56.8483?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "request_destination_index": 10,
+        "request_destination_coordinate": [
+          41.390587,
+          56.85788
+        ],
+        "source_date": "2026-11-07"
+      },
+      "Лихушинский парк": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 56.833482,
+        "lon": 41.371515,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 55602687,
+        "osm_name": "Лихушинский парк",
+        "distance_km": 34.8,
+        "duration_minutes": 42,
+        "duration_seconds": 2512.6,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.376588,56.854875;41.353902,56.838503;41.3952961,56.8354188;41.380829,56.846145;41.333722,56.869176;41.386587,56.857417;41.354621,56.845706;41.3691724,56.8583986;41.393333,56.852778;41.390587,56.85788;41.371515,56.833482;41.3556,56.8483?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:25Z",
+        "source_date": "2026-11-07",
+        "point_method": "Nominatim park polygon representative point",
+        "request_destination_index": 11,
+        "request_destination_coordinate": [
+          41.371515,
+          56.833482
+        ],
+        "selected_address": "Лихушинский парк, точка маршрута, Шуя",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/55602687"
+        ]
+      },
+      "Павловский парк": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 56.8483,
+        "lon": 41.3556,
+        "selected_address": "1-я Московская улица, 34, Шуя",
+        "geocoder_display_name": null,
+        "osm_type": null,
+        "osm_id": null,
+        "osm_name": "Павловский парк, ближайшая адресная точка",
+        "distance_km": 32.4,
+        "duration_minutes": 39,
+        "duration_reported_minutes": 39.2,
+        "duration_seconds": 2350.2,
+        "captured_at_utc": "2026-11-07T15:03:25Z",
+        "source_urls": [],
+        "point_method": "Representative address on the park side, not town centroid.",
+        "data_gap": "OSM feature ID and original point-source URL were not retained; the stored destination coordinate and route were rechecked on 2026-11-07.",
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.376588,56.854875;41.353902,56.838503;41.3952961,56.8354188;41.380829,56.846145;41.333722,56.869176;41.386587,56.857417;41.354621,56.845706;41.3691724,56.8583986;41.393333,56.852778;41.390587,56.85788;41.371515,56.833482;41.3556,56.8483?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "request_destination_index": 12,
+        "request_destination_coordinate": [
+          41.3556,
+          56.8483
+        ],
+        "source_date": "2026-11-07"
+      }
+    },
+    "kineshma": {
+      "Центр города": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.44269,
+        "lon": 42.168783,
+        "geocoder_display_name": "Кинешма, городской округ Кинешма, Ивановская область, Центральный федеральный округ, Россия",
+        "osm_type": "relation",
+        "osm_id": 3442996,
+        "osm_name": "Кинешма",
+        "distance_km": 105.8,
+        "duration_minutes": 96,
+        "duration_seconds": 5756.1,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;42.168783,57.44269;42.162428,57.446926;42.096384,57.448826;42.1179,57.451;42.18405,57.435588;42.142449,57.436296;42.108277,57.433713;42.152667,57.445585;42.158939,57.446489;42.163276,57.443967;42.165477,57.440404;42.170687,57.444381?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "point_method": "OSM town relation representative point; not a street-level center",
+        "request_destination_index": 1,
+        "request_destination_coordinate": [
+          42.168783,
+          57.44269
+        ],
+        "source_date": "2026-11-07",
+        "selected_address": "Кинешма, точка маршрута, Кинешма",
+        "source_urls": [
+          "https://www.openstreetmap.org/relation/3442996"
+        ]
+      },
+      "Волжский бульвар": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.446926,
+        "lon": 42.162428,
+        "geocoder_display_name": "Волжский бульвар, Кинешма, городской округ Кинешма, Ивановская область, Центральный федеральный округ, 155813, Россия",
+        "osm_type": "way",
+        "osm_id": 829714424,
+        "osm_name": "Волжский бульвар",
+        "distance_km": 105.5,
+        "duration_minutes": 96,
+        "duration_seconds": 5780.2,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;42.168783,57.44269;42.162428,57.446926;42.096384,57.448826;42.1179,57.451;42.18405,57.435588;42.142449,57.436296;42.108277,57.433713;42.152667,57.445585;42.158939,57.446489;42.163276,57.443967;42.165477,57.440404;42.170687,57.444381?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "point_method": "Nominatim named OSM way representative point",
+        "request_destination_index": 2,
+        "request_destination_coordinate": [
+          42.162428,
+          57.446926
+        ],
+        "source_date": "2026-11-07",
+        "selected_address": "Волжский бульвар, точка маршрута, Кинешма",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/829714424"
+        ]
+      },
+      "мкр. Автоагрегат": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.448826,
+        "lon": 42.096384,
+        "geocoder_display_name": "ул. имени Юрия Горохова",
+        "osm_type": null,
+        "osm_id": null,
+        "osm_name": "ул. имени Юрия Горохова",
+        "distance_km": 104.7,
+        "duration_minutes": 95,
+        "duration_seconds": 5691.6,
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "point_method": "Representative street-address point within the named microdistrict; not a town-centroid fallback.",
+        "source_urls": [
+          "https://kineshma.yaspravka.com/moskvich/",
+          "https://yandex.com/maps/10689/kineshma/geo/ulitsa_imeni_yuriya_gorokhova/30356402/"
+        ],
+        "data_gap": "OSM feature ID and original point-source URL were not retained; the stored destination coordinate and route were rechecked on 2026-11-07.",
+        "selected_address": "ул. имени Юрия Горохова, Кинешма",
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;42.168783,57.44269;42.162428,57.446926;42.096384,57.448826;42.1179,57.451;42.18405,57.435588;42.142449,57.436296;42.108277,57.433713;42.152667,57.445585;42.158939,57.446489;42.163276,57.443967;42.165477,57.440404;42.170687,57.444381?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "request_destination_index": 3,
+        "request_destination_coordinate": [
+          42.096384,
+          57.448826
+        ],
+        "source_date": "2026-11-07"
+      },
+      "мкр. Волжанка": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.451,
+        "lon": 42.1179,
+        "geocoder_display_name": "ул. Менделеева, 7",
+        "osm_type": null,
+        "osm_id": null,
+        "osm_name": "ул. Менделеева, 7",
+        "distance_km": 105.5,
+        "duration_minutes": 96,
+        "duration_seconds": 5743.3,
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "point_method": "Representative street-address point within the named microdistrict; not a town-centroid fallback.",
+        "source_urls": [
+          "https://punkt-ozon.ru/kineshma/ozon-194260061939",
+          "https://ivanovo.bebeshka.info/kineshma/ozon-1222077/"
+        ],
+        "data_gap": "OSM feature ID and original point-source URL were not retained; the stored destination coordinate and route were rechecked on 2026-11-07.",
+        "selected_address": "ул. Менделеева, 7, Кинешма",
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;42.168783,57.44269;42.162428,57.446926;42.096384,57.448826;42.1179,57.451;42.18405,57.435588;42.142449,57.436296;42.108277,57.433713;42.152667,57.445585;42.158939,57.446489;42.163276,57.443967;42.165477,57.440404;42.170687,57.444381?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "request_destination_index": 4,
+        "request_destination_coordinate": [
+          42.1179,
+          57.451
+        ],
+        "source_date": "2026-11-07"
+      },
+      "мкр. Залесье": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.435588,
+        "lon": 42.18405,
+        "geocoder_display_name": "ул. Кутузова, 6Б",
+        "osm_type": null,
+        "osm_id": null,
+        "osm_name": "ул. Кутузова, 6Б",
+        "distance_km": 107.6,
+        "duration_minutes": 98,
+        "duration_seconds": 5899.8,
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "point_method": "Representative street-address point within the named microdistrict; not a town-centroid fallback.",
+        "source_urls": [
+          "https://yandex.com/maps/10689/kineshma/house/YEsYdw9kSUAHQFttfXhydHlrbA%3D%3D/"
+        ],
+        "data_gap": "OSM feature ID and original point-source URL were not retained; the stored destination coordinate and route were rechecked on 2026-11-07.",
+        "selected_address": "ул. Кутузова, 6Б, Кинешма",
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;42.168783,57.44269;42.162428,57.446926;42.096384,57.448826;42.1179,57.451;42.18405,57.435588;42.142449,57.436296;42.108277,57.433713;42.152667,57.445585;42.158939,57.446489;42.163276,57.443967;42.165477,57.440404;42.170687,57.444381?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "request_destination_index": 5,
+        "request_destination_coordinate": [
+          42.18405,
+          57.435588
+        ],
+        "source_date": "2026-11-07"
+      },
+      "мкр. Сокольники": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.436296,
+        "lon": 42.142449,
+        "selected_address": "Парк в микрорайоне Сокольники, Кинешма",
+        "geocoder_display_name": null,
+        "osm_type": null,
+        "osm_id": null,
+        "osm_name": "локальный парк в Сокольниках",
+        "distance_km": 105.2,
+        "duration_minutes": 96,
+        "duration_reported_minutes": 96.1,
+        "duration_seconds": 5764.5,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;42.168783,57.44269;42.162428,57.446926;42.096384,57.448826;42.1179,57.451;42.18405,57.435588;42.142449,57.436296;42.108277,57.433713;42.152667,57.445585;42.158939,57.446489;42.163276,57.443967;42.165477,57.440404;42.170687,57.444381?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "source_urls": [
+          "https://admkineshma.ru/city/tos/tos/tos_sokolniki/index.php",
+          "https://tur-ray.ru/dostoprimechatelnosti-kineshmy.html"
+        ],
+        "point_method": "Representative local park point within the named district, not district centroid.",
+        "data_gap": null,
+        "request_destination_index": 6,
+        "request_destination_coordinate": [
+          42.142449,
+          57.436296
+        ],
+        "source_date": "2026-11-07"
+      },
+      "мкр. Электроконтакт": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.433713,
+        "lon": 42.108277,
+        "geocoder_display_name": "ул. Вичугская, 150",
+        "osm_type": null,
+        "osm_id": null,
+        "osm_name": "ул. Вичугская, 150",
+        "distance_km": 101.8,
+        "duration_minutes": 91,
+        "duration_seconds": 5458.9,
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "point_method": "Representative street-address point within the named microdistrict; not a town-centroid fallback.",
+        "source_urls": [
+          "https://ivn.guidebook.ru/kineshma/vichugskaya/elektrokontakt.html",
+          "https://admkineshma.ru/city/investicii/investpassport/"
+        ],
+        "data_gap": "OSM feature ID and original point-source URL were not retained; the stored destination coordinate and route were rechecked on 2026-11-07.",
+        "selected_address": "ул. Вичугская, 150, Кинешма",
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;42.168783,57.44269;42.162428,57.446926;42.096384,57.448826;42.1179,57.451;42.18405,57.435588;42.142449,57.436296;42.108277,57.433713;42.152667,57.445585;42.158939,57.446489;42.163276,57.443967;42.165477,57.440404;42.170687,57.444381?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "request_destination_index": 7,
+        "request_destination_coordinate": [
+          42.108277,
+          57.433713
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Ленина": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.445585,
+        "lon": 42.152667,
+        "geocoder_display_name": "улица Ленина, Кинешма, городской округ Кинешма, Ивановская область, Центральный федеральный округ, 155813, Россия",
+        "osm_type": "way",
+        "osm_id": 379993996,
+        "osm_name": "улица Ленина",
+        "distance_km": 104.9,
+        "duration_minutes": 95,
+        "duration_seconds": 5723.3,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;42.168783,57.44269;42.162428,57.446926;42.096384,57.448826;42.1179,57.451;42.18405,57.435588;42.142449,57.436296;42.108277,57.433713;42.152667,57.445585;42.158939,57.446489;42.163276,57.443967;42.165477,57.440404;42.170687,57.444381?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "point_method": "Nominatim street-way representative point",
+        "request_destination_index": 8,
+        "request_destination_coordinate": [
+          42.152667,
+          57.445585
+        ],
+        "source_date": "2026-11-07",
+        "selected_address": "улица Ленина, точка маршрута, Кинешма",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/379993996"
+        ]
+      },
+      "ул. Советская": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.446489,
+        "lon": 42.158939,
+        "geocoder_display_name": "Советская улица, Кинешма, городской округ Кинешма, Ивановская область, Центральный федеральный округ, 155813, Россия",
+        "osm_type": "way",
+        "osm_id": 86057206,
+        "osm_name": "Советская улица",
+        "distance_km": 105.3,
+        "duration_minutes": 96,
+        "duration_seconds": 5745.7,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;42.168783,57.44269;42.162428,57.446926;42.096384,57.448826;42.1179,57.451;42.18405,57.435588;42.142449,57.436296;42.108277,57.433713;42.152667,57.445585;42.158939,57.446489;42.163276,57.443967;42.165477,57.440404;42.170687,57.444381?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "point_method": "Nominatim street-way representative point",
+        "request_destination_index": 9,
+        "request_destination_coordinate": [
+          42.158939,
+          57.446489
+        ],
+        "source_date": "2026-11-07",
+        "selected_address": "Советская улица, точка маршрута, Кинешма",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/86057206"
+        ]
+      },
+      "ул. Фрунзе": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.443967,
+        "lon": 42.163276,
+        "geocoder_display_name": "улица Фрунзе, Кинешма, городской округ Кинешма, Ивановская область, Центральный федеральный округ, 155813, Россия",
+        "osm_type": "way",
+        "osm_id": 86057203,
+        "osm_name": "улица Фрунзе",
+        "distance_km": 105.6,
+        "duration_minutes": 96,
+        "duration_seconds": 5746.6,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;42.168783,57.44269;42.162428,57.446926;42.096384,57.448826;42.1179,57.451;42.18405,57.435588;42.142449,57.436296;42.108277,57.433713;42.152667,57.445585;42.158939,57.446489;42.163276,57.443967;42.165477,57.440404;42.170687,57.444381?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "point_method": "Nominatim street-way representative point",
+        "request_destination_index": 10,
+        "request_destination_coordinate": [
+          42.163276,
+          57.443967
+        ],
+        "source_date": "2026-11-07",
+        "selected_address": "улица Фрунзе, точка маршрута, Кинешма",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/86057203"
+        ]
+      },
+      "набережная реки Кинешемки": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.440404,
+        "lon": 42.165477,
+        "geocoder_display_name": "набережная реки Кинешемки, Кинешма, городской округ Кинешма, Ивановская область, Центральный федеральный округ, 155813, Россия",
+        "osm_type": "way",
+        "osm_id": 1085035953,
+        "osm_name": "набережная реки Кинешемки",
+        "distance_km": 105.7,
+        "duration_minutes": 96,
+        "duration_seconds": 5740.6,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;42.168783,57.44269;42.162428,57.446926;42.096384,57.448826;42.1179,57.451;42.18405,57.435588;42.142449,57.436296;42.108277,57.433713;42.152667,57.445585;42.158939,57.446489;42.163276,57.443967;42.165477,57.440404;42.170687,57.444381?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "point_method": "Nominatim named OSM way representative point",
+        "request_destination_index": 11,
+        "request_destination_coordinate": [
+          42.165477,
+          57.440404
+        ],
+        "source_date": "2026-11-07",
+        "selected_address": "набережная реки Кинешемки, точка маршрута, Кинешма",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/1085035953"
+        ]
+      },
+      "Речной вокзал": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.444381,
+        "lon": 42.170687,
+        "geocoder_display_name": "речной вокзал, 8, площадь Революции, Кинешма, городской округ Кинешма, Ивановская область, Центральный федеральный округ, 155813, Россия",
+        "osm_type": "way",
+        "osm_id": 119166101,
+        "osm_name": "речной вокзал",
+        "distance_km": 106.2,
+        "duration_minutes": 97,
+        "duration_seconds": 5804.5,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;42.168783,57.44269;42.162428,57.446926;42.096384,57.448826;42.1179,57.451;42.18405,57.435588;42.142449,57.436296;42.108277,57.433713;42.152667,57.445585;42.158939,57.446489;42.163276,57.443967;42.165477,57.440404;42.170687,57.444381?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "point_method": "Nominatim named OSM feature representative point",
+        "request_destination_index": 12,
+        "request_destination_coordinate": [
+          42.170687,
+          57.444381
+        ],
+        "source_date": "2026-11-07",
+        "selected_address": "речной вокзал, точка маршрута, Кинешма",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/119166101"
+        ]
+      }
+    },
+    "kokhma": {
+      "Центр города": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 56.9315448,
+        "lon": 41.0939402,
+        "geocoder_display_name": null,
+        "osm_type": "relation",
+        "osm_id": 3443000,
+        "osm_name": "Кохма",
+        "distance_km": 13.6,
+        "duration_minutes": 20,
+        "duration_seconds": 1180.4,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.0939402,56.9315448;41.091861,56.9300943;41.0900437,56.9427852;41.0925945,56.9323375;41.0966252,56.9264814;41.0911001,56.9338689;41.090694,56.935082;41.0798553,56.9222785;41.0915701,56.9358687;41.0805925,56.9328329;41.0891623,56.9361469;41.080158,56.925968?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "selected_address": "Точка населённого пункта Кохма",
+        "point_method": "OSM settlement relation point; used only for the explicitly listed “Центр города” entry.",
+        "source_urls": [
+          "https://www.openstreetmap.org/relation/3443000"
+        ],
+        "data_gap": null,
+        "request_destination_index": 1,
+        "request_destination_coordinate": [
+          41.0939402,
+          56.9315448
+        ],
+        "source_date": "2026-11-07"
+      },
+      "пл. Октябрьская": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 56.9300943,
+        "lon": 41.091861,
+        "selected_address": "пл. Октябрьская, Кохма",
+        "geocoder_display_name": "Октябрьская площадь, Кохма",
+        "osm_type": "way",
+        "osm_id": 274102984,
+        "osm_name": "Октябрьская площадь",
+        "distance_km": 13.2,
+        "duration_minutes": 19,
+        "duration_reported_minutes": 18.9,
+        "duration_seconds": 1133.9,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.0939402,56.9315448;41.091861,56.9300943;41.0900437,56.9427852;41.0925945,56.9323375;41.0966252,56.9264814;41.0911001,56.9338689;41.090694,56.935082;41.0798553,56.9222785;41.0915701,56.9358687;41.0805925,56.9328329;41.0891623,56.9361469;41.080158,56.925968?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/274102984"
+        ],
+        "point_method": "Named OSM square way point.",
+        "data_gap": null,
+        "request_destination_index": 2,
+        "request_destination_coordinate": [
+          41.091861,
+          56.9300943
+        ],
+        "source_date": "2026-11-07"
+      },
+      "мкр. Просторный": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 56.9427852,
+        "lon": 41.0900437,
+        "selected_address": "ул. Тимирязева, 30.4, Кохма",
+        "geocoder_display_name": "улица Тимирязева, Кохма",
+        "osm_type": "way",
+        "osm_id": 124656057,
+        "osm_name": "улица Тимирязева",
+        "distance_km": 16.0,
+        "duration_minutes": 21,
+        "duration_reported_minutes": 20.8,
+        "duration_seconds": 1250.3,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.0939402,56.9315448;41.091861,56.9300943;41.0900437,56.9427852;41.0925945,56.9323375;41.0966252,56.9264814;41.0911001,56.9338689;41.090694,56.935082;41.0798553,56.9222785;41.0915701,56.9358687;41.0805925,56.9328329;41.0891623,56.9361469;41.080158,56.925968?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/124656057",
+          "https://ivkvartal.ru/projects/prostorny/map",
+          "https://xn--80az8a.xn--d1aqf.xn--p1ai/54686"
+        ],
+        "point_method": "Street point inside the microdistrict; not a town centroid.",
+        "data_gap": null,
+        "request_destination_index": 3,
+        "request_destination_coordinate": [
+          41.0900437,
+          56.9427852
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Советская": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 56.9323375,
+        "lon": 41.0925945,
+        "selected_address": "ул. Советская, середина OSM way, Кохма",
+        "geocoder_display_name": "Советская улица, Кохма",
+        "osm_type": "way",
+        "osm_id": 276099390,
+        "osm_name": "Советская улица",
+        "distance_km": 13.8,
+        "duration_minutes": 20,
+        "duration_seconds": 1181.2,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.0939402,56.9315448;41.091861,56.9300943;41.0900437,56.9427852;41.0925945,56.9323375;41.0966252,56.9264814;41.0911001,56.9338689;41.090694,56.935082;41.0798553,56.9222785;41.0915701,56.9358687;41.0805925,56.9328329;41.0891623,56.9361469;41.080158,56.925968?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/276099390"
+        ],
+        "point_method": "OSM way geometry midpoint of the named street.",
+        "data_gap": null,
+        "request_destination_index": 4,
+        "request_destination_coordinate": [
+          41.0925945,
+          56.9323375
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Ивановская": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 56.9264814,
+        "lon": 41.0966252,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 274102986,
+        "osm_name": "Ивановская улица",
+        "distance_km": 13.5,
+        "duration_minutes": 19,
+        "duration_seconds": 1166.2,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.0939402,56.9315448;41.091861,56.9300943;41.0900437,56.9427852;41.0925945,56.9323375;41.0966252,56.9264814;41.0911001,56.9338689;41.090694,56.935082;41.0798553,56.9222785;41.0915701,56.9358687;41.0805925,56.9328329;41.0891623,56.9361469;41.080158,56.925968?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "selected_address": "Ивановская улица, середина OSM way, Кохма",
+        "point_method": "Named OSM street way midpoint.",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/274102986"
+        ],
+        "data_gap": null,
+        "request_destination_index": 5,
+        "request_destination_coordinate": [
+          41.0966252,
+          56.9264814
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. 1 Мая": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 56.9338689,
+        "lon": 41.0911001,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 124655140,
+        "osm_name": "улица 1 Мая",
+        "distance_km": 13.9,
+        "duration_minutes": 20,
+        "duration_seconds": 1194.0,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.0939402,56.9315448;41.091861,56.9300943;41.0900437,56.9427852;41.0925945,56.9323375;41.0966252,56.9264814;41.0911001,56.9338689;41.090694,56.935082;41.0798553,56.9222785;41.0915701,56.9358687;41.0805925,56.9328329;41.0891623,56.9361469;41.080158,56.925968?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "selected_address": "улица 1 Мая, середина OSM way, Кохма",
+        "point_method": "Named OSM street way midpoint.",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/124655140"
+        ],
+        "data_gap": null,
+        "request_destination_index": 6,
+        "request_destination_coordinate": [
+          41.0911001,
+          56.9338689
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Куклева Романа": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 56.935082,
+        "lon": 41.090694,
+        "selected_address": "улица Романа Куклева, representative midpoint, Кохма",
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 124655120,
+        "osm_name": "улица Романа Куклева",
+        "distance_km": 14.0,
+        "duration_minutes": 20,
+        "duration_reported_minutes": 19.9,
+        "duration_seconds": 1193.7,
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/124655120"
+        ],
+        "point_method": "Named OSM street way midpoint.",
+        "data_gap": null,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.0939402,56.9315448;41.091861,56.9300943;41.0900437,56.9427852;41.0925945,56.9323375;41.0966252,56.9264814;41.0911001,56.9338689;41.090694,56.935082;41.0798553,56.9222785;41.0915701,56.9358687;41.0805925,56.9328329;41.0891623,56.9361469;41.080158,56.925968?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "request_destination_index": 7,
+        "request_destination_coordinate": [
+          41.090694,
+          56.935082
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Парковая": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 56.9222785,
+        "lon": 41.0798553,
+        "selected_address": "ул. Парковая, Кохма",
+        "geocoder_display_name": "Парковая улица, Кохма",
+        "osm_type": "way",
+        "osm_id": 974684150,
+        "osm_name": "улица Парковая",
+        "distance_km": 14.6,
+        "duration_minutes": 21,
+        "duration_reported_minutes": 21.3,
+        "duration_seconds": 1277.1,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.0939402,56.9315448;41.091861,56.9300943;41.0900437,56.9427852;41.0925945,56.9323375;41.0966252,56.9264814;41.0911001,56.9338689;41.090694,56.935082;41.0798553,56.9222785;41.0915701,56.9358687;41.0805925,56.9328329;41.0891623,56.9361469;41.080158,56.925968?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/974684150"
+        ],
+        "point_method": "Named OSM way representative point on the street.",
+        "data_gap": "Exact capture second was not retained.",
+        "request_destination_index": 8,
+        "request_destination_coordinate": [
+          41.0798553,
+          56.9222785
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Фрунзе": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 56.9358687,
+        "lon": 41.0915701,
+        "selected_address": "ул. Фрунзе, midpoint of named OSM way, Кохма",
+        "geocoder_display_name": "улица Фрунзе, Кохма",
+        "osm_type": "way",
+        "osm_id": 276099297,
+        "osm_name": "улица Фрунзе",
+        "distance_km": 14.1,
+        "duration_minutes": 20,
+        "duration_seconds": 1212.7,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.0939402,56.9315448;41.091861,56.9300943;41.0900437,56.9427852;41.0925945,56.9323375;41.0966252,56.9264814;41.0911001,56.9338689;41.090694,56.935082;41.0798553,56.9222785;41.0915701,56.9358687;41.0805925,56.9328329;41.0891623,56.9361469;41.080158,56.925968?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/276099297"
+        ],
+        "point_method": "Nominatim representative point on named OSM street way.",
+        "data_gap": null,
+        "request_destination_index": 9,
+        "request_destination_coordinate": [
+          41.0915701,
+          56.9358687
+        ],
+        "source_date": "2026-11-07"
+      },
+      "Парк воинской славы": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 56.9328329,
+        "lon": 41.0805925,
+        "selected_address": "ул. Ивановская, 18, Кохма",
+        "geocoder_display_name": "улица Ивановская, 18, Кохма",
+        "osm_type": "way",
+        "osm_id": 274138804,
+        "osm_name": "Ивановская улица, 18 (доступ к парку)",
+        "distance_km": 12.4,
+        "duration_minutes": 19,
+        "duration_reported_minutes": 18.5,
+        "duration_seconds": 1112.2,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.0939402,56.9315448;41.091861,56.9300943;41.0900437,56.9427852;41.0925945,56.9323375;41.0966252,56.9264814;41.0911001,56.9338689;41.090694,56.935082;41.0798553,56.9222785;41.0915701,56.9358687;41.0805925,56.9328329;41.0891623,56.9361469;41.080158,56.925968?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/274138804",
+          "https://dvp.ivanovoobl.ru/upload/medialibrary/dce/Перечень%20проектов.pdf"
+        ],
+        "point_method": "Representative local access point at the park address.",
+        "data_gap": null,
+        "request_destination_index": 10,
+        "request_destination_coordinate": [
+          41.0805925,
+          56.9328329
+        ],
+        "source_date": "2026-11-07"
+      },
+      "Аллея Кедровая": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 56.9361469,
+        "lon": 41.0891623,
+        "selected_address": "ул. Романа Куклева, 1, Кохма",
+        "geocoder_display_name": "улица Романа Куклева, 1, Кохма",
+        "osm_type": "way",
+        "osm_id": 976707478,
+        "osm_name": "дом 1, улица Романа Куклева",
+        "distance_km": 14.2,
+        "duration_minutes": 20,
+        "duration_reported_minutes": 20.1,
+        "duration_seconds": 1207.0,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.0939402,56.9315448;41.091861,56.9300943;41.0900437,56.9427852;41.0925945,56.9323375;41.0966252,56.9264814;41.0911001,56.9338689;41.090694,56.935082;41.0798553,56.9222785;41.0915701,56.9358687;41.0805925,56.9328329;41.0891623,56.9361469;41.080158,56.925968?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/976707478",
+          "https://www.nashe-slovo.ru/formirovanie-sovremennoj-gorodskoj-sredy-v-koxme/",
+          "https://base.garant.ru/23353612/c833950df0c886b8cca1bb79bb993eea/"
+        ],
+        "point_method": "Distinct local address at the start of the alley, not the same point as the street midpoint.",
+        "data_gap": null,
+        "request_destination_index": 11,
+        "request_destination_coordinate": [
+          41.0891623,
+          56.9361469
+        ],
+        "source_date": "2026-11-07"
+      },
+      "стадион «Рекорд»": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 56.925968,
+        "lon": 41.080158,
+        "selected_address": "Стадион «Рекорд», Кохма",
+        "geocoder_display_name": null,
+        "osm_type": null,
+        "osm_id": null,
+        "osm_name": "стадион «Рекорд»",
+        "distance_km": 13.1,
+        "duration_minutes": 19,
+        "duration_reported_minutes": 19.5,
+        "duration_seconds": 1168.8,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.0939402,56.9315448;41.091861,56.9300943;41.0900437,56.9427852;41.0925945,56.9323375;41.0966252,56.9264814;41.0911001,56.9338689;41.090694,56.935082;41.0798553,56.9222785;41.0915701,56.9358687;41.0805925,56.9328329;41.0891623,56.9361469;41.080158,56.925968?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:26Z",
+        "source_urls": [
+          "https://orgeo.ru/place/8229"
+        ],
+        "point_method": "Orgeo representative stadium point.",
+        "data_gap": "OSM object ID not recorded; Orgeo location used.",
+        "request_destination_index": 12,
+        "request_destination_coordinate": [
+          41.080158,
+          56.925968
+        ],
+        "source_date": "2026-11-07"
+      }
+    },
+    "furmanov": {
+      "Центр города": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.248756,
+        "lon": 41.10923,
+        "geocoder_display_name": null,
+        "osm_type": "relation",
+        "osm_id": 3443018,
+        "osm_name": "Фурманов",
+        "distance_km": 34.2,
+        "duration_minutes": 35,
+        "duration_seconds": 2100.1,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.10923,57.248756;41.1091255,57.2486525;41.1111776,57.2504789;41.0875414,57.2530127;41.1013685,57.2646614;41.0828192,57.2514384;41.0999644,57.2453533;41.0973185,57.2444348;41.1077436,57.2469403;41.110259,57.251176;41.1032333,57.2488615;41.1173,57.2458?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "selected_address": "Точка населённого пункта Фурманов",
+        "point_method": "OSM settlement relation point; used only for the explicitly listed “Центр города” entry.",
+        "source_urls": [
+          "https://www.openstreetmap.org/relation/3443018"
+        ],
+        "data_gap": null,
+        "request_destination_index": 1,
+        "request_destination_coordinate": [
+          41.10923,
+          57.248756
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Социалистическая": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.2486525,
+        "lon": 41.1091255,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 254318005,
+        "osm_name": "Социалистическая улица",
+        "distance_km": 34.2,
+        "duration_minutes": 35,
+        "duration_seconds": 2093.5,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.10923,57.248756;41.1091255,57.2486525;41.1111776,57.2504789;41.0875414,57.2530127;41.1013685,57.2646614;41.0828192,57.2514384;41.0999644,57.2453533;41.0973185,57.2444348;41.1077436,57.2469403;41.110259,57.251176;41.1032333,57.2488615;41.1173,57.2458?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "selected_address": "Социалистическая улица, середина OSM way, Фурманов",
+        "point_method": "Named OSM street way midpoint.",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/254318005"
+        ],
+        "data_gap": null,
+        "request_destination_index": 2,
+        "request_destination_coordinate": [
+          41.1091255,
+          57.2486525
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Советская": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.2504789,
+        "lon": 41.1111776,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 54678742,
+        "osm_name": "Советская улица",
+        "distance_km": 33.3,
+        "duration_minutes": 33,
+        "duration_seconds": 2006.3,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.10923,57.248756;41.1091255,57.2486525;41.1111776,57.2504789;41.0875414,57.2530127;41.1013685,57.2646614;41.0828192,57.2514384;41.0999644,57.2453533;41.0973185,57.2444348;41.1077436,57.2469403;41.110259,57.251176;41.1032333,57.2488615;41.1173,57.2458?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "selected_address": "Советская улица, середина OSM way, Фурманов",
+        "point_method": "Named OSM street way midpoint.",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/54678742"
+        ],
+        "data_gap": null,
+        "request_destination_index": 3,
+        "request_destination_coordinate": [
+          41.1111776,
+          57.2504789
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Ленинская": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.2530127,
+        "lon": 41.0875414,
+        "selected_address": "Ленинская улица, представительская точка, Фурманов",
+        "geocoder_display_name": "Ленинская улица, Фурманов, Ивановская область",
+        "osm_type": "way",
+        "osm_id": 130880693,
+        "osm_name": "Ленинская улица",
+        "distance_km": 35.2,
+        "duration_minutes": 37,
+        "duration_seconds": 2227.7,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.10923,57.248756;41.1091255,57.2486525;41.1111776,57.2504789;41.0875414,57.2530127;41.1013685,57.2646614;41.0828192,57.2514384;41.0999644,57.2453533;41.0973185,57.2444348;41.1077436,57.2469403;41.110259,57.251176;41.1032333,57.2488615;41.1173,57.2458?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_date": "2026-11-07",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/130880693"
+        ],
+        "point_method": "Representative point of the mapped local street Ленинская, routed with OSRM from the Ivanovo origin.",
+        "data_gap": null,
+        "request_destination_index": 4,
+        "request_destination_coordinate": [
+          41.0875414,
+          57.2530127
+        ]
+      },
+      "ул. Пушкина": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.2646614,
+        "lon": 41.1013685,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 176218502,
+        "osm_name": "улица Пушкина",
+        "distance_km": 36.0,
+        "duration_minutes": 38,
+        "duration_seconds": 2253.6,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.10923,57.248756;41.1091255,57.2486525;41.1111776,57.2504789;41.0875414,57.2530127;41.1013685,57.2646614;41.0828192,57.2514384;41.0999644,57.2453533;41.0973185,57.2444348;41.1077436,57.2469403;41.110259,57.251176;41.1032333,57.2488615;41.1173,57.2458?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "selected_address": "улица Пушкина, середина OSM way, Фурманов",
+        "point_method": "Named OSM street way midpoint.",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/176218502"
+        ],
+        "data_gap": null,
+        "request_destination_index": 5,
+        "request_destination_coordinate": [
+          41.1013685,
+          57.2646614
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Кирова": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.2514384,
+        "lon": 41.0828192,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 130880708,
+        "osm_name": "улица Кирова",
+        "distance_km": 35.5,
+        "duration_minutes": 37,
+        "duration_seconds": 2230.8,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.10923,57.248756;41.1091255,57.2486525;41.1111776,57.2504789;41.0875414,57.2530127;41.1013685,57.2646614;41.0828192,57.2514384;41.0999644,57.2453533;41.0973185,57.2444348;41.1077436,57.2469403;41.110259,57.251176;41.1032333,57.2488615;41.1173,57.2458?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "selected_address": "улица Кирова, середина OSM way, Фурманов",
+        "point_method": "Named OSM street way midpoint.",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/130880708"
+        ],
+        "data_gap": null,
+        "request_destination_index": 6,
+        "request_destination_coordinate": [
+          41.0828192,
+          57.2514384
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Фабричная": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.2453533,
+        "lon": 41.0999644,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 130663119,
+        "osm_name": "Фабричная улица",
+        "distance_km": 32.2,
+        "duration_minutes": 35,
+        "duration_seconds": 2103.4,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.10923,57.248756;41.1091255,57.2486525;41.1111776,57.2504789;41.0875414,57.2530127;41.1013685,57.2646614;41.0828192,57.2514384;41.0999644,57.2453533;41.0973185,57.2444348;41.1077436,57.2469403;41.110259,57.251176;41.1032333,57.2488615;41.1173,57.2458?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "selected_address": "Фабричная улица, середина OSM way, Фурманов",
+        "point_method": "Named OSM street way midpoint.",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/130663119"
+        ],
+        "data_gap": null,
+        "request_destination_index": 7,
+        "request_destination_coordinate": [
+          41.0999644,
+          57.2453533
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Первомайская": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.2444348,
+        "lon": 41.0973185,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 130663114,
+        "osm_name": "Первомайская улица",
+        "distance_km": 32.2,
+        "duration_minutes": 35,
+        "duration_seconds": 2117.4,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.10923,57.248756;41.1091255,57.2486525;41.1111776,57.2504789;41.0875414,57.2530127;41.1013685,57.2646614;41.0828192,57.2514384;41.0999644,57.2453533;41.0973185,57.2444348;41.1077436,57.2469403;41.110259,57.251176;41.1032333,57.2488615;41.1173,57.2458?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "selected_address": "Первомайская улица, середина OSM way, Фурманов",
+        "point_method": "Named OSM street way midpoint.",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/130663114"
+        ],
+        "data_gap": null,
+        "request_destination_index": 8,
+        "request_destination_coordinate": [
+          41.0973185,
+          57.2444348
+        ],
+        "source_date": "2026-11-07"
+      },
+      "парк культуры и отдыха": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.2469403,
+        "lon": 41.1077436,
+        "selected_address": "ул. Студнева, representative midpoint, Фурманов",
+        "geocoder_display_name": "улица Студнева, Фурманов",
+        "osm_type": "way",
+        "osm_id": 129933467,
+        "osm_name": "улица Студнева",
+        "distance_km": 34.5,
+        "duration_minutes": 35,
+        "duration_reported_minutes": 35.5,
+        "duration_seconds": 2128.7,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.10923,57.248756;41.1091255,57.2486525;41.1111776,57.2504789;41.0875414,57.2530127;41.1013685,57.2646614;41.0828192,57.2514384;41.0999644,57.2453533;41.0973185,57.2444348;41.1077436,57.2469403;41.110259,57.251176;41.1032333,57.2488615;41.1173,57.2458?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/129933467",
+          "https://furmanov.spravker.ru/lesoparki/"
+        ],
+        "point_method": "Midpoint of local street providing access to the park/culture area.",
+        "data_gap": null,
+        "request_destination_index": 9,
+        "request_destination_coordinate": [
+          41.1077436,
+          57.2469403
+        ],
+        "source_date": "2026-11-07"
+      },
+      "сквер у ДК": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.251176,
+        "lon": 41.110259,
+        "selected_address": "Центральный дворец культуры, ул. Советская, 7, Фурманов",
+        "geocoder_display_name": "Центральный дворец культуры, Советская улица, 7, Фурманов",
+        "osm_type": null,
+        "osm_id": null,
+        "osm_name": "Центральный дворец культуры, Советская, 7",
+        "distance_km": 34.1,
+        "duration_minutes": 35,
+        "duration_reported_minutes": 35.5,
+        "duration_seconds": 2127.8,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.10923,57.248756;41.1091255,57.2486525;41.1111776,57.2504789;41.0875414,57.2530127;41.1013685,57.2646614;41.0828192,57.2514384;41.0999644,57.2453533;41.0973185,57.2444348;41.1077436,57.2469403;41.110259,57.251176;41.1032333,57.2488615;41.1173,57.2458?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://yandex.uz/maps/org/tsentralny_dvorets_kultury/1107679954/",
+          "https://www.culture.ru/institutes/35925/centralnyi-dvorets-kultury-g-furmanova"
+        ],
+        "point_method": "Yandex Maps organization marker for the Central House of Culture; its official address is Sovetskaya, 7. The destination is the building marker beside the square.",
+        "data_gap": null,
+        "request_destination_index": 10,
+        "request_destination_coordinate": [
+          41.110259,
+          57.251176
+        ],
+        "source_date": "2026-11-07",
+        "geocoder": "Yandex Maps"
+      },
+      "район льнокомбината": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.2488615,
+        "lon": 41.1032333,
+        "selected_address": "ул. Социалистическая, 2, Фурманов",
+        "geocoder_display_name": "Социалистическая улица, 2, Фурманов",
+        "osm_type": "way",
+        "osm_id": 130663179,
+        "osm_name": "Социалистическая улица, 2 (Фурмановская фабрика №1)",
+        "distance_km": 34.6,
+        "duration_minutes": 37,
+        "duration_reported_minutes": 36.8,
+        "duration_seconds": 2208.4,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.10923,57.248756;41.1091255,57.2486525;41.1111776,57.2504789;41.0875414,57.2530127;41.1013685,57.2646614;41.0828192,57.2514384;41.0999644,57.2453533;41.0973185,57.2444348;41.1077436,57.2469403;41.110259,57.251176;41.1032333,57.2488615;41.1173,57.2458?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/130663179",
+          "https://ru.wikipedia.org/wiki/Фурманов_(город)"
+        ],
+        "point_method": "Representative point at the textile mill legal address.",
+        "data_gap": null,
+        "request_destination_index": 11,
+        "request_destination_coordinate": [
+          41.1032333,
+          57.2488615
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ж/д вокзал": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.2458,
+        "lon": 41.1173,
+        "selected_address": "ул. Вокзальная, 1, Фурманов",
+        "geocoder_display_name": "Вокзальная улица, 1, Фурманов",
+        "osm_type": null,
+        "osm_id": null,
+        "osm_name": "железнодорожный вокзал Фурманов",
+        "distance_km": 32.8,
+        "duration_minutes": 33,
+        "duration_reported_minutes": 32.7,
+        "duration_seconds": 1960.4,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.10923,57.248756;41.1091255,57.2486525;41.1111776,57.2504789;41.0875414,57.2530127;41.1013685,57.2646614;41.0828192,57.2514384;41.0999644,57.2453533;41.0973185,57.2444348;41.1077436,57.2469403;41.110259,57.251176;41.1032333,57.2488615;41.1173,57.2458?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://furmanov.esbd.ru/zdvokzal"
+        ],
+        "point_method": "Station entrance/access point from the local station directory.",
+        "data_gap": null,
+        "request_destination_index": 12,
+        "request_destination_coordinate": [
+          41.1173,
+          57.2458
+        ],
+        "source_date": "2026-11-07"
+      }
+    },
+    "privolzhsk": {
+      "Центр города": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.380333,
+        "lon": 41.281178,
+        "geocoder_display_name": null,
+        "osm_type": "relation",
+        "osm_id": 3443027,
+        "osm_name": "Приволжск",
+        "distance_km": 49.9,
+        "duration_minutes": 47,
+        "duration_seconds": 2832.0,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.281178,57.380333;41.289825,57.3793032;41.2780477,57.3906433;41.288156,57.3764577;41.2952723,57.3840088;41.271443,57.389264;41.28343724,57.37733339;41.2813568,57.3729401;41.2820743,57.3808011;41.2763782,57.3819035;41.2964846,57.3713442;41.269131,57.366541?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "selected_address": "Точка населённого пункта Приволжск",
+        "point_method": "OSM settlement relation point; used only for the explicitly listed “Центр города” entry.",
+        "source_urls": [
+          "https://www.openstreetmap.org/relation/3443027"
+        ],
+        "data_gap": null,
+        "request_destination_index": 1,
+        "request_destination_coordinate": [
+          41.281178,
+          57.380333
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Советская": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.3793032,
+        "lon": 41.289825,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 69334042,
+        "osm_name": "Советская улица",
+        "distance_km": 50.5,
+        "duration_minutes": 48,
+        "duration_seconds": 2870.8,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.281178,57.380333;41.289825,57.3793032;41.2780477,57.3906433;41.288156,57.3764577;41.2952723,57.3840088;41.271443,57.389264;41.28343724,57.37733339;41.2813568,57.3729401;41.2820743,57.3808011;41.2763782,57.3819035;41.2964846,57.3713442;41.269131,57.366541?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "selected_address": "Советская улица, середина OSM way, Приволжск",
+        "point_method": "Named OSM street way midpoint.",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/69334042"
+        ],
+        "data_gap": null,
+        "request_destination_index": 2,
+        "request_destination_coordinate": [
+          41.289825,
+          57.3793032
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Ленина": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.3906433,
+        "lon": 41.2780477,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 68337795,
+        "osm_name": "улица Ленина",
+        "distance_km": 51.1,
+        "duration_minutes": 49,
+        "duration_seconds": 2937.3,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.281178,57.380333;41.289825,57.3793032;41.2780477,57.3906433;41.288156,57.3764577;41.2952723,57.3840088;41.271443,57.389264;41.28343724,57.37733339;41.2813568,57.3729401;41.2820743,57.3808011;41.2763782,57.3819035;41.2964846,57.3713442;41.269131,57.366541?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "selected_address": "улица Ленина, середина OSM way, Приволжск",
+        "point_method": "Named OSM street way midpoint.",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/68337795"
+        ],
+        "data_gap": null,
+        "request_destination_index": 3,
+        "request_destination_coordinate": [
+          41.2780477,
+          57.3906433
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Октябрьская": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.3764577,
+        "lon": 41.288156,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 168348113,
+        "osm_name": "1-я Октябрьская улица",
+        "distance_km": 50.5,
+        "duration_minutes": 48,
+        "duration_seconds": 2880.7,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.281178,57.380333;41.289825,57.3793032;41.2780477,57.3906433;41.288156,57.3764577;41.2952723,57.3840088;41.271443,57.389264;41.28343724,57.37733339;41.2813568,57.3729401;41.2820743,57.3808011;41.2763782,57.3819035;41.2964846,57.3713442;41.269131,57.366541?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "selected_address": "1-я Октябрьская улица, середина OSM way, Приволжск",
+        "point_method": "Named OSM street way midpoint.",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/168348113"
+        ],
+        "data_gap": null,
+        "request_destination_index": 4,
+        "request_destination_coordinate": [
+          41.288156,
+          57.3764577
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Мира": {
+        "status": "exact",
+        "route_status": "available",
+        "lat": 57.3840088,
+        "lon": 41.2952723,
+        "geocoder_display_name": null,
+        "osm_type": "way",
+        "osm_id": 113825154,
+        "osm_name": "улица Мира",
+        "distance_km": 51.1,
+        "duration_minutes": 49,
+        "duration_seconds": 2955.4,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.281178,57.380333;41.289825,57.3793032;41.2780477,57.3906433;41.288156,57.3764577;41.2952723,57.3840088;41.271443,57.389264;41.28343724,57.37733339;41.2813568,57.3729401;41.2820743,57.3808011;41.2763782,57.3819035;41.2964846,57.3713442;41.269131,57.366541?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "selected_address": "улица Мира, середина OSM way, Приволжск",
+        "point_method": "Named OSM street way midpoint.",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/113825154"
+        ],
+        "data_gap": null,
+        "request_destination_index": 5,
+        "request_destination_coordinate": [
+          41.2952723,
+          57.3840088
+        ],
+        "source_date": "2026-11-07"
+      },
+      "ул. Заводская": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.389264,
+        "lon": 41.271443,
+        "selected_address": "Заводская улица, Приволжск, Ивановская область",
+        "geocoder_display_name": "Заводская улица, Приволжск, Ивановская область",
+        "geocoder": "Yandex Maps",
+        "map_feature_name": "Заводская улица",
+        "osm_type": null,
+        "osm_id": null,
+        "osm_name": null,
+        "distance_km": 53.2,
+        "duration_minutes": 54,
+        "duration_seconds": 3226.3,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.281178,57.380333;41.289825,57.3793032;41.2780477,57.3906433;41.288156,57.3764577;41.2952723,57.3840088;41.271443,57.389264;41.28343724,57.37733339;41.2813568,57.3729401;41.2820743,57.3808011;41.2763782,57.3819035;41.2964846,57.3713442;41.269131,57.366541?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_date": "2026-11-07",
+        "source_urls": [
+          "https://yandex.com/maps/?text=%D0%97%D0%B0%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%20%D0%9F%D1%80%D0%B8%D0%B2%D0%BE%D0%BB%D0%B6%D1%81%D0%BA%2C%20%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C",
+          "https://eip.ru/gorspravka/postindexes?cty=3701300100000"
+        ],
+        "point_method": "Representative street coordinate returned by Yandex Maps search for the exact city and street name; OSRM route snapped to the road network.",
+        "data_gap": "No OSM way or city postal-list entry was found for this street; Yandex Maps returned the named street and point. No house number was identified.",
+        "request_destination_index": 6,
+        "request_destination_coordinate": [
+          41.271443,
+          57.389264
+        ]
+      },
+      "ул. Набережная Красная": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.377333387276,
+        "lon": 41.283437242871,
+        "selected_address": "Краснонабережная улица, 22, Приволжск",
+        "geocoder_display_name": "Краснонабережная улица, 22, Приволжск, Приволжский район, Ивановская область, 155550",
+        "geocoder": "ArcGIS World Geocoding",
+        "osm_type": null,
+        "osm_id": null,
+        "osm_name": "Краснонабережная улица, 22",
+        "distance_km": 50.4,
+        "duration_minutes": 48,
+        "duration_seconds": 2874.5,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.281178,57.380333;41.289825,57.3793032;41.2780477,57.3906433;41.288156,57.3764577;41.2952723,57.3840088;41.271443,57.389264;41.28343724,57.37733339;41.2813568,57.3729401;41.2820743,57.3808011;41.2763782,57.3819035;41.2964846,57.3713442;41.269131,57.366541?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_date": "2026-11-07",
+        "source_urls": [
+          "https://eip.ru/gorspravka/postindexes?cty=3701300100000",
+          "https://www.mirkvartir.ru/Ивановская+область/Приволжский+район/Приволжск/Набережная+красная+улица/9786718/",
+          "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=pjson&outFields=*&maxLocations=3&SingleLine=Приволжск%2C%20Краснонабережная%2C%2022%2C%20Ивановская%20область%2C%20Россия"
+        ],
+        "point_method": "Selected an exact house address on the local street Краснонабережная, which matches the abbreviated card label Набережная.",
+        "data_gap": "Local address directories use the name Набережная красная; the geocoder returns the same address variant as Краснонабережная улица, 22.",
+        "request_destination_index": 7,
+        "request_destination_coordinate": [
+          41.283437242871,
+          57.377333387276
+        ]
+      },
+      "Аллея Победы, ул. Фурманова, 11": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.3729401,
+        "lon": 41.2813568,
+        "selected_address": "ул. Фурманова, 11, Аллея Победы, Приволжск",
+        "geocoder_display_name": "11, улица Фурманова, Приволжск, Приволжский район, Ивановская область",
+        "osm_type": "node",
+        "osm_id": 7536306922,
+        "osm_name": "улица Фурманова, 11",
+        "distance_km": 49.3,
+        "duration_minutes": 47,
+        "duration_reported_minutes": 46.6,
+        "duration_seconds": 2797.2,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.281178,57.380333;41.289825,57.3793032;41.2780477,57.3906433;41.288156,57.3764577;41.2952723,57.3840088;41.271443,57.389264;41.28343724,57.37733339;41.2813568,57.3729401;41.2820743,57.3808011;41.2763782,57.3819035;41.2964846,57.3713442;41.269131,57.366541?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/node/7536306922",
+          "https://za-gorodsreda.ru/gorod37-sreda/",
+          "https://privolzhskaya-nov.ru/news/zavershili-blagoustrojstvo-%C2%ABallei-pobedyi%C2%BB.html"
+        ],
+        "point_method": "The urban-improvement source places Alley of Victory at Furmаnova, 11; the route target is the geocoded address point.",
+        "data_gap": null,
+        "request_destination_index": 8,
+        "request_destination_coordinate": [
+          41.2813568,
+          57.3729401
+        ],
+        "source_date": "2026-11-07",
+        "geocoder": "Nominatim OpenStreetMap"
+      },
+      "сквер у администрации": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.3808011,
+        "lon": 41.2820743,
+        "selected_address": "ул. Революционная, 63, Приволжск",
+        "geocoder_display_name": "улица Революционная, 63, Приволжск",
+        "osm_type": "way",
+        "osm_id": 168348170,
+        "osm_name": "Революционная улица, 63",
+        "distance_km": 50.0,
+        "duration_minutes": 47,
+        "duration_reported_minutes": 47.4,
+        "duration_seconds": 2845.3,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.281178,57.380333;41.289825,57.3793032;41.2780477,57.3906433;41.288156,57.3764577;41.2952723,57.3840088;41.271443,57.389264;41.28343724,57.37733339;41.2813568,57.3729401;41.2820743,57.3808011;41.2763782,57.3819035;41.2964846,57.3713442;41.269131,57.366541?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/168348170"
+        ],
+        "point_method": "Representative address at the local administration.",
+        "data_gap": null,
+        "request_destination_index": 9,
+        "request_destination_coordinate": [
+          41.2820743,
+          57.3808011
+        ],
+        "source_date": "2026-11-07"
+      },
+      "район льнокомбината": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.3819035,
+        "lon": 41.2763782,
+        "selected_address": "пл. Революции, 1, Приволжск",
+        "geocoder_display_name": "площадь Революции, 1, Приволжск",
+        "osm_type": "way",
+        "osm_id": 168348131,
+        "osm_name": "площадь Революции, 1, льнокомбинат",
+        "distance_km": 50.3,
+        "duration_minutes": 49,
+        "duration_reported_minutes": 48.5,
+        "duration_seconds": 2912.4,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.281178,57.380333;41.289825,57.3793032;41.2780477,57.3906433;41.288156,57.3764577;41.2952723,57.3840088;41.271443,57.389264;41.28343724,57.37733339;41.2813568,57.3729401;41.2820743,57.3808011;41.2763782,57.3819035;41.2964846,57.3713442;41.269131,57.366541?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/168348131"
+        ],
+        "point_method": "Legal address of the Yakovlevsky linen combine, representative point for the plant area.",
+        "data_gap": null,
+        "request_destination_index": 10,
+        "request_destination_coordinate": [
+          41.2763782,
+          57.3819035
+        ],
+        "source_date": "2026-11-07"
+      },
+      "мкр. Юбилейный": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.3713442,
+        "lon": 41.2964846,
+        "selected_address": "ул. Пролетарская, 1, Приволжск",
+        "geocoder_display_name": "улица Пролетарская, 1, Приволжск",
+        "osm_type": "way",
+        "osm_id": 168914683,
+        "osm_name": "ЖК Юбилейный, Пролетарская, 1",
+        "distance_km": 51.3,
+        "duration_minutes": 49,
+        "duration_reported_minutes": 48.9,
+        "duration_seconds": 2935.7,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.281178,57.380333;41.289825,57.3793032;41.2780477,57.3906433;41.288156,57.3764577;41.2952723,57.3840088;41.271443,57.389264;41.28343724,57.37733339;41.2813568,57.3729401;41.2820743,57.3808011;41.2763782,57.3819035;41.2964846,57.3713442;41.269131,57.366541?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://www.openstreetmap.org/way/168914683",
+          "https://my-gkh.ru/getorganization/zhk-yubileyny-ivanovskaya"
+        ],
+        "point_method": "Representative address of the ЖК Yubileyny.",
+        "data_gap": "The address confirms a ЖК named Yubileyny, not the boundary of a formally named microdistrict.",
+        "request_destination_index": 11,
+        "request_destination_coordinate": [
+          41.2964846,
+          57.3713442
+        ],
+        "source_date": "2026-11-07"
+      },
+      "Пассажирская платформа «Приволжск»": {
+        "status": "representative_point",
+        "route_status": "available",
+        "lat": 57.366541,
+        "lon": 41.269131,
+        "selected_address": "Пассажирская платформа Приволжск, Ивановская область",
+        "geocoder_display_name": "Пассажирская платформа Приволжск, железнодорожный остановочный пункт",
+        "osm_type": null,
+        "osm_id": null,
+        "osm_name": "Пассажирская платформа Приволжск",
+        "distance_km": 48.4,
+        "duration_minutes": 46,
+        "duration_reported_minutes": 46.1,
+        "duration_seconds": 2763.1,
+        "request_url": "https://router.project-osrm.org/table/v1/driving/40.967878,57.011084;41.281178,57.380333;41.289825,57.3793032;41.2780477,57.3906433;41.288156,57.3764577;41.2952723,57.3840088;41.271443,57.389264;41.28343724,57.37733339;41.2813568,57.3729401;41.2820743,57.3808011;41.2763782,57.3819035;41.2964846,57.3713442;41.269131,57.366541?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12&annotations=duration,distance",
+        "captured_at_utc": "2026-11-07T15:03:27Z",
+        "source_urls": [
+          "https://ivanovoobl.ru/press?id=59151&type=news",
+          "https://www.ivanovonews.ru/news/1372584/",
+          "https://yandex.com/maps/?ll=41.269131,57.366541&z=16"
+        ],
+        "point_method": "Yandex Maps transit stop coordinate for the current passenger platform; regional sources confirm passenger service.",
+        "data_gap": null,
+        "request_destination_index": 12,
+        "request_destination_coordinate": [
+          41.269131,
+          57.366541
+        ],
+        "source_date": "2026-11-07",
+        "geocoder": "Yandex Maps transit feature",
+        "map_feature_id": "station__lh_9886036"
+      }
+    }
+  },
+  "collection_summary": {
+    "shuya": {
+      "route_rows_retained": 12,
+      "exact_osm_points": 8,
+      "representative_points": 4,
+      "unresolved_localities": 0,
+      "rows_without_exact_capture_time": 0,
+      "rows_with_match_caveat": [
+        "мкр. Афанасьева",
+        "набережная реки Теза",
+        "Городской парк культуры и отдыха",
+        "Павловский парк"
+      ]
+    },
+    "kineshma": {
+      "route_rows_retained": 12,
+      "exact_osm_points": 6,
+      "representative_points": 6,
+      "unresolved_localities": 0,
+      "rows_without_exact_capture_time": 0,
+      "rows_with_match_caveat": [
+        "мкр. Автоагрегат",
+        "мкр. Волжанка",
+        "мкр. Залесье",
+        "мкр. Электроконтакт"
+      ]
+    },
+    "kokhma": {
+      "route_rows_retained": 12,
+      "exact_osm_points": 7,
+      "representative_points": 5,
+      "unresolved_localities": 0,
+      "rows_without_exact_capture_time": 0,
+      "rows_with_match_caveat": [
+        "пл. Октябрьская",
+        "мкр. Просторный",
+        "ул. Ивановская",
+        "ул. 1 Мая",
+        "ул. Куклева Романа",
+        "ул. Парковая",
+        "Парк воинской славы",
+        "стадион «Рекорд»"
+      ]
+    },
+    "furmanov": {
+      "route_rows_retained": 12,
+      "exact_osm_points": 6,
+      "representative_points": 6,
+      "unresolved_localities": 0,
+      "rows_without_exact_capture_time": 0,
+      "rows_with_match_caveat": [
+        "ул. Социалистическая",
+        "ул. Советская",
+        "ул. Ленинская",
+        "ул. Пушкина",
+        "ул. Кирова",
+        "ул. Фабричная",
+        "ул. Первомайская",
+        "парк культуры и отдыха",
+        "сквер у ДК",
+        "район льнокомбината",
+        "ж/д вокзал"
+      ]
+    },
+    "privolzhsk": {
+      "route_rows_retained": 12,
+      "exact_osm_points": 4,
+      "representative_points": 8,
+      "unresolved_localities": 0,
+      "rows_without_exact_capture_time": 0,
+      "rows_with_match_caveat": [
+        "ул. Советская",
+        "ул. Ленина",
+        "ул. Октябрьская",
+        "ул. Мира",
+        "ул. Набережная Красная",
+        "сквер у администрации",
+        "район льнокомбината",
+        "мкр. Юбилейный"
+      ]
+    }
+  },
+  "limitations": [
+    "OSRM durations are routing-engine estimates and do not include live traffic, dispatch time, stops, or treatment time.",
+    "Each card has its own destination coordinate and route; when a formal house address is unavailable, the selected point and its method are recorded with that row.",
+    "Route duration is rounded to the nearest minute; per-city batch request URL and destination index are recorded for traceability."
+  ],
+  "calculated_on_utc_date": "2026-11-07"
+}

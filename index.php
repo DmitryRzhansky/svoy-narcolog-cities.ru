@@ -36,6 +36,19 @@ try {
         $requestPath = '/';
     }
 
+    if (preg_match('~\A/uslugi/kapelnitsa-ot-zapoya(?:/(.*))?\z~', $requestPath, $legacyKapelnitsaMatch) === 1) {
+        $legacyKapelnitsaSuffix = trim((string) ($legacyKapelnitsaMatch[1] ?? ''), '/');
+        if (in_array($legacyKapelnitsaSuffix, ['shuya', 'kineshma', 'kokhma', 'furmanov', 'privolzhsk'], true)) {
+            $legacyKapelnitsaSuffix = 'oblast/' . $legacyKapelnitsaSuffix;
+        }
+        $targetPath = '/uslugi/kapelnitsa/ot-zapoya/'
+            . ($legacyKapelnitsaSuffix !== '' ? $legacyKapelnitsaSuffix . '/' : '');
+        $queryString = trim((string) ($_SERVER['QUERY_STRING'] ?? ''));
+        if ($queryString !== '') { $targetPath .= '?' . $queryString; }
+        header('Location: ' . $targetPath, true, 301);
+        exit;
+    }
+
     if (preg_match('/(?:^|\/)index\.html\z/i', $requestPath)) {
         $requestPath = substr($requestPath, 0, -strlen('index.html'));
         if ($requestPath === '') {

@@ -19,7 +19,7 @@ if (!empty($isOutreach)) {
                   <a class="hero__breadcrumbs-link" href="/uslugi/">Услуги</a>
                 </li>
                 <li class="hero__breadcrumbs-item">
-                  <a class="hero__breadcrumbs-link" href="/uslugi/kapelnitsa-ot-zapoya/oblast/">Область</a>
+                  <a class="hero__breadcrumbs-link" href="/uslugi/kapelnitsa/ot-zapoya/oblast/">Область</a>
                 </li>
                 <li class="hero__breadcrumbs-item">
                   <span class="hero__breadcrumbs-city">Фурманов</span>

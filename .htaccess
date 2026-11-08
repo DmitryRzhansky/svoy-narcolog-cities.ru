@@ -16,14 +16,19 @@ DirectoryIndex index.php index.html
   # Legacy Laravel URLs -> new static structure
   RewriteRule ^vyvod-iz-zapoya/?$ https://svoy-narcolog.ru/uslugi/vyvod-iz-zapoya/ [R=301,L]
   RewriteRule ^narkolog-na-dom/?$ https://svoy-narcolog.ru/uslugi/vyzov-narkologa/ [R=301,L]
-  RewriteRule ^kapelnica-ot-zapoya-i-pohmelya/?$ https://svoy-narcolog.ru/uslugi/kapelnitsa-ot-zapoya/ [R=301,L]
-  RewriteRule ^kapelnica-na-domu/?$ https://svoy-narcolog.ru/uslugi/kapelnitsa-ot-zapoya/ [R=301,L]
+  RewriteRule ^kapelnica-ot-zapoya-i-pohmelya/?$ https://svoy-narcolog.ru/uslugi/kapelnitsa/ [R=301,L]
+  RewriteRule ^kapelnica-na-domu/?$ https://svoy-narcolog.ru/uslugi/kapelnitsa/ [R=301,L]
   RewriteRule ^kodirovanie-ot-alkogolizma/?$ https://svoy-narcolog.ru/uslugi/kodirovanie-ot-alkogolya/ [R=301,L]
   RewriteRule ^privacy-policy/?$ https://svoy-narcolog.ru/politika-konfidencialnosti/ [R=301,L]
   RewriteRule ^successful/?$ https://svoy-narcolog.ru/ [R=301,L]
 
   # City pages -> under /oblast/
-  RewriteRule ^uslugi/(vyzov-narkologa|kapelnitsa-ot-zapoya|vyvod-iz-zapoya|kodirovanie-ot-alkogolya)/(shuya|kineshma|kokhma|furmanov|privolzhsk)/?$ https://svoy-narcolog.ru/uslugi/$1/oblast/$2/ [R=301,L]
+  RewriteRule ^uslugi/kapelnitsa-ot-zapoya/(shuya|kineshma|kokhma|furmanov|privolzhsk)/?$ https://svoy-narcolog.ru/uslugi/kapelnitsa/ot-zapoya/oblast/$1/ [R=301,L]
+  RewriteRule ^uslugi/(vyzov-narkologa|vyvod-iz-zapoya|kodirovanie-ot-alkogolya)/(shuya|kineshma|kokhma|furmanov|privolzhsk)/?$ https://svoy-narcolog.ru/uslugi/$1/oblast/$2/ [R=301,L]
+
+  # The old drip page now lives under the alcohol-drip hub.
+  RewriteRule ^uslugi/kapelnitsa-ot-zapoya/?$ https://svoy-narcolog.ru/uslugi/kapelnitsa/ot-zapoya/ [R=301,L]
+  RewriteRule ^uslugi/kapelnitsa-ot-zapoya/(.*)$ https://svoy-narcolog.ru/uslugi/kapelnitsa/ot-zapoya/$1 [R=301,L]
 
   # Add trailing slash for existing directories
   RewriteCond %{REQUEST_FILENAME} -d

@@ -31,100 +31,43 @@ CATEGORIES = {
 }
 FAMILY_ROOTS = {key: value[1] for key, value in CATEGORIES.items()}
 ROUTE_SNAPSHOT = {
-    "provider": "OSRM public routing service",
+    "provider": "OSRM public Table API",
     "profile": "driving",
-    "rechecked_on_utc_date": "2026-10-31",
-    "origin": {
-        "label": "ул. Жиделёва, 21, Иваново",
-        "latitude": 57.011084,
-        "longitude": 40.967878,
-        "note": "OSRM привязывает исходную точку к ближайшей дороге; при первом расчёте привязка была 57.011086, 40.967952.",
-    },
-    "planning_range_method": "±15% от расчётной длительности OSRM; это не данные о пробках и не обещание времени приезда специалиста.",
-    "destination_method": "Для городов за пределами Иванова взята первая точка построенного маршрута внутри соответствующего контура населённого пункта OSM.",
-    "boundary_source": "https://nominatim.openstreetmap.org/lookup?format=jsonv2&osm_ids=R389790,R3443011,R3442996,R3443000,R3443018,R3443027&polygon_geojson=1",
-    "cities": {
-        "ivanovo": {
-            "status": "origin_inside_city",
-            "captured_at_utc": "2026-10-31T20:59:11.749Z",
-            "osm_relation": "https://www.openstreetmap.org/relation/389790",
-            "note": "Исходная точка уже внутри контура Иванова; нулевой маршрут не является оценкой времени до адреса клиента.",
-            "request_url": "https://router.project-osrm.org/route/v1/driving/40.967878,57.011084;40.967878,57.011084?overview=false&steps=false&alternatives=true",
-        },
-        "shuya": {
-            "status": "estimated",
-            "latitude": 56.861846, "longitude": 41.322303,
-            "distance_km": 29.30, "duration_minutes": 35.6, "planning_minutes": [30.3, 41.0],
-            "osm_relation": "https://www.openstreetmap.org/relation/3443011",
-            "endpoint_note": "Первая маршрутная точка внутри контура; дорога OSM без названия.",
-            "captured_at_utc": "2026-10-31T20:59:12.145Z",
-            "request_url": "https://router.project-osrm.org/route/v1/driving/40.967878,57.011084;41.322303,56.861846?overview=false&steps=false&alternatives=true",
-        },
-        "kineshma": {
-            "status": "estimated",
-            "latitude": 57.422307, "longitude": 42.083559,
-            "distance_km": 99.83, "duration_minutes": 88.7, "planning_minutes": [75.4, 102.0],
-            "osm_relation": "https://www.openstreetmap.org/relation/3442996",
-            "endpoint_note": "Первая маршрутная точка внутри контура, подъезд по 24К-111.",
-            "captured_at_utc": "2026-10-31T20:59:12.536Z",
-            "request_url": "https://router.project-osrm.org/route/v1/driving/40.967878,57.011084;42.083559,57.422307?overview=false&steps=false&alternatives=true",
-        },
-        "kokhma": {
-            "status": "estimated",
-            "latitude": 56.942363, "longitude": 41.059912,
-            "distance_km": 10.56, "duration_minutes": 14.9, "planning_minutes": [12.6, 17.1],
-            "osm_relation": "https://www.openstreetmap.org/relation/3443000",
-            "endpoint_note": "Первая маршрутная точка внутри контура, подъезд по Ивановской улице.",
-            "captured_at_utc": "2026-10-31T20:59:12.911Z",
-            "request_url": "https://router.project-osrm.org/route/v1/driving/40.967878,57.011084;41.059912,56.942363?overview=false&steps=false&alternatives=true",
-        },
-        "furmanov": {
-            "status": "estimated",
-            "latitude": 57.234548, "longitude": 41.137748,
-            "distance_km": 30.76, "duration_minutes": 30.3, "planning_minutes": [25.8, 34.8],
-            "osm_relation": "https://www.openstreetmap.org/relation/3443018",
-            "endpoint_note": "Первая маршрутная точка внутри контура, подъезд по Большой Фурмановской улице.",
-            "captured_at_utc": "2026-10-31T20:59:13.280Z",
-            "request_url": "https://router.project-osrm.org/route/v1/driving/40.967878,57.011084;41.137748,57.234548?overview=false&steps=false&alternatives=true",
-        },
-        "privolzhsk": {
-            "status": "estimated",
-            "latitude": 57.366205, "longitude": 41.271862,
-            "distance_km": 48.15, "duration_minutes": 44.8, "planning_minutes": [38.1, 51.5],
-            "osm_relation": "https://www.openstreetmap.org/relation/3443027",
-            "endpoint_note": "Первая маршрутная точка внутри контура, подъезд по дороге «Золотое кольцо».",
-            "captured_at_utc": "2026-10-31T20:59:13.635Z",
-            "request_url": "https://router.project-osrm.org/route/v1/driving/40.967878,57.011084;41.271862,57.366205?overview=false&steps=false&alternatives=true",
-        },
-        "oblast": {
-            "status": "address_required",
-            "note": "Для Ивановской области нет единственной точки назначения; оценка зависит от населённого пункта и адреса.",
-        },
-    },
+    "rechecked_on_utc_date": "2026-11-07",
+    "origin": {"label": "ул. Жиделёва, 21, Иваново", "latitude": 57.011084, "longitude": 40.967878},
+    "destination_method": "Отдельный маршрут до каждой из 12 улиц или ориентиров в каждом из пяти городов.",
+    "details_file": "service_area_route_estimates.json",
     "limitations": [
-        "Запросы при повторной проверке вернули HTTP 200 и code=Ok; data_version сервером не предоставлен.",
-        "OSRM не использует текущие дорожные пробки в этом расчёте.",
-        "Граница OSM — ориентир для точки въезда по выбранному маршруту, а не официальный адрес или граница муниципального образования.",
-        "Расчёт не включает время выезда и прибытия врача к конкретному адресу.",
+        "Длительность маршрута округлена до ближайшей минуты.",
+        "Расчёт не включает пробки, остановки, формирование экипажа и фактическое время приезда врача.",
     ],
 }
+_route_snapshot_path = DATA / "route_estimates.json"
+if _route_snapshot_path.is_file():
+    ROUTE_SNAPSHOT = json.loads(_route_snapshot_path.read_text(encoding="utf-8"))
 
 LOCATIONS = [
-    {"key": "ivanovo", "slug": None, "name": "Иваново", "prep": "Иванове", "route_title": "Маршрут по Иванову",
-     "travel": "Клиника находится в Иванове. Расстояние и время поездки до адреса внутри города зависят от конкретного адреса; нулевой маршрут до границы города не используется как оценка времени выезда."},
-    {"key": "shuya", "slug": "shuya", "name": "Шуя", "prep": "Шуе", "route_title": "Расчётный маршрут до Шуи",
-     "travel": "Расчётный маршрут от ул. Жиделёва, 21 до первой точки въезда в город — около 29,3 км и 35,6 минуты; планировочный диапазон ±15%: 30–41 минута. Расчёт OSRM не учитывает текущие пробки и не означает время прибытия врача."},
-    {"key": "kineshma", "slug": "kineshma", "name": "Кинешма", "prep": "Кинешме", "route_title": "Расчётный маршрут до Кинешмы",
-     "travel": "Расчётный маршрут от ул. Жиделёва, 21 до первой точки въезда в город — около 99,8 км и 88,7 минуты; планировочный диапазон ±15%: 75–102 минуты. Расчёт OSRM не учитывает текущие пробки и не означает время прибытия врача."},
-    {"key": "kokhma", "slug": "kokhma", "name": "Кохма", "prep": "Кохме", "route_title": "Расчётный маршрут до Кохмы",
-     "travel": "Расчётный маршрут от ул. Жиделёва, 21 до первой точки въезда в город — около 10,6 км и 14,9 минуты; планировочный диапазон ±15%: 13–17 минут. Расчёт OSRM не учитывает текущие пробки и не означает время прибытия врача."},
-    {"key": "furmanov", "slug": "furmanov", "name": "Фурманов", "prep": "Фурманове", "route_title": "Расчётный маршрут до Фурманова",
-     "travel": "Расчётный маршрут от ул. Жиделёва, 21 до первой точки въезда в город — около 30,8 км и 30,3 минуты; планировочный диапазон ±15%: 26–35 минут. Расчёт OSRM не учитывает текущие пробки и не означает время прибытия врача."},
-    {"key": "privolzhsk", "slug": "privolzhsk", "name": "Приволжск", "prep": "Приволжске", "route_title": "Расчётный маршрут до Приволжска",
-     "travel": "Расчётный маршрут от ул. Жиделёва, 21 до первой точки въезда в город — около 48,2 км и 44,8 минуты; планировочный диапазон ±15%: 38–52 минуты. Расчёт OSRM не учитывает текущие пробки и не означает время прибытия врача."},
-    {"key": "oblast", "slug": None, "name": "Ивановская область", "prep": "Ивановской области", "route_title": "Маршруты по Ивановской области",
-     "travel": "Для Ивановской области нет одной точки въезда: расстояние и время маршрута рассчитываются отдельно по населённому пункту и адресу."},
+    {"key": "ivanovo", "slug": None, "name": "Иваново", "prep": "Иванове", "route_title": "Маршрут по Иванову"},
+    {"key": "shuya", "slug": "shuya", "name": "Шуя", "prep": "Шуе", "route_title": "Расчётный маршрут до Шуи"},
+    {"key": "kineshma", "slug": "kineshma", "name": "Кинешма", "prep": "Кинешме", "route_title": "Расчётный маршрут до Кинешмы"},
+    {"key": "kokhma", "slug": "kokhma", "name": "Кохма", "prep": "Кохме", "route_title": "Расчётный маршрут до Кохмы"},
+    {"key": "furmanov", "slug": "furmanov", "name": "Фурманов", "prep": "Фурманове", "route_title": "Расчётный маршрут до Фурманова"},
+    {"key": "privolzhsk", "slug": "privolzhsk", "name": "Приволжск", "prep": "Приволжске", "route_title": "Расчётный маршрут до Приволжска"},
+    {"key": "oblast", "slug": None, "name": "Ивановская область", "prep": "Ивановской области", "route_title": "Маршруты по Ивановской области"},
 ]
+
+
+def travel_copy_for_location(location: dict[str, Any]) -> str:
+    key = location["key"]
+    if key == "oblast":
+        return "Для городов области приведены отдельные маршруты до выбранных точек внутри каждого города; на страницах городов маршруты рассчитаны отдельно до каждой указанной улицы и ориентира."
+    if key == "ivanovo":
+        return "Клиника находится в Иванове. Время поездки зависит от конкретного адреса, состояния дорог и условий выезда; его подтвердит диспетчер."
+    return (
+        f"Для каждой улицы и каждого ориентира на странице построен отдельный маршрут от клиники в Иванове "
+        f"до выбранной точки в {location['prep']}. Длительность маршрута округлена до ближайшей минуты; "
+        "текущие пробки и время формирования экипажа не учитываются. Это время поездки, а не обещание фактического приезда врача."
+    )
 
 GENERIC_FAQ = {
     "drug_treatment": [
@@ -603,7 +546,7 @@ def clean_html_fragment(value: str) -> str:
 def clinic_reviews(location_key: str) -> list[dict[str, Any]]:
     """Reuse ten distinct original reviews of the clinic for this geography."""
     location = next(item for item in LOCATIONS if item["key"] == location_key)
-    old_services = ("vyzov-narkologa", "kapelnitsa-ot-zapoya", "vyvod-iz-zapoya", "kodirovanie-ot-alkogolya")
+    old_services = ("vyzov-narkologa", "kapelnitsa/ot-zapoya", "vyvod-iz-zapoya", "kodirovanie-ot-alkogolya")
     parsed_groups = []
     for slug in old_services:
         page_url = path_for(slug, location)
@@ -948,7 +891,7 @@ def content_for(service: dict[str, Any], location: dict[str, Any], current_url: 
         "source_slug": service["slug"],
         "service_mode": mode,
         "is_outreach": mode == "outreach",
-        "travel": location["travel"],
+        "travel": travel_copy_for_location(location),
         "service_name": name,
         "location_name": location["name"],
         "location_prepositional": prep,
@@ -1062,7 +1005,7 @@ def write_checklist(rows: list[dict[str, str]], existing: dict[str, Any]) -> Non
         f"Сформировано новых маршрутов: {len(rows)}; дополнительно проверяются 28 существующих маршрутов четырёх направлений. Это локальный предпросмотр; публикация не выполнялась.",
         "",
         "Перед публикацией: подтвердить права на отзывы, условия и цены; перепроверить маршруты и фактическую доступность выезда; вычитать клинические формулировки врачом и владельцем.",
-        "Маршруты рассчитаны профилем driving публичного OSRM по данным дорожного графа OSM; дата повторного запроса — 2026-10-31 UTC. Значения и точные запросы сохранены в app/data/route_estimates.json. Диапазон ±15% — планировочная поправка, не данные о пробках; маршрут до города не является временем приезда врача.",
+        f"Для каждой из 12 улиц и ориентиров в Шуе, Кинешме, Кохме, Фурманове и Приволжске рассчитан отдельный маршрут от ул. Жиделёва, 21 в Иванове сервисом OSRM по дорожному графу OpenStreetMap; длительность округлена до ближайшей минуты. Дата расчёта — {ROUTE_SNAPSHOT.get('rechecked_on_utc_date', '2026-11-07')} UTC. Адреса, координаты и значения сохранены в app/data/service_area_route_estimates.json. Пробки, остановки и формирование экипажа не учитываются.",
         "В FAQ о начале отмены после героина и назначении блокирующего препарата убраны фиксированные сроки; оба ответа всё равно требуют врачебной проверки перед публикацией.",
         "",
         "Отзывы взяты из исходных страниц четырёх направлений «Свого нарколога» и показаны как общие отзывы клиники для соответствующей географии. Сохранены авторы, даты, текст, оценки и изображения исходных карточек.",
@@ -1095,7 +1038,7 @@ def write_checklist(rows: list[dict[str, str]], existing: dict[str, Any]) -> Non
             ])
     legacy_services = [
         ("vyzov-narkologa", "Вызов нарколога на дом"),
-        ("kapelnitsa-ot-zapoya", "Капельница от запоя"),
+        ("kapelnitsa/ot-zapoya", "Капельница от запоя"),
         ("vyvod-iz-zapoya", "Вывод из запоя"),
         ("kodirovanie-ot-alkogolya", "Кодирование от алкоголя"),
     ]

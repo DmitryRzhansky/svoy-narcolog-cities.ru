@@ -56,7 +56,7 @@
           </li>
           <li>
             <article class="service-card">
-              <a class="service-card__link" href="/uslugi/kapelnitsa-ot-zapoya/">
+              <a class="service-card__link" href="/uslugi/kapelnitsa/">
                 <span class="service-card__media">
                   <img
                     class="service-card__image"
@@ -79,7 +79,7 @@
                   <span class="icon icon--arrow-up"></span>
                 </span>
                 <span class="service-card__body">
-                  <span class="service-card__title">Капельница от запоя</span>
+                  <span class="service-card__title">Капельница от алкоголя</span>
                   <p class="service-card__text">Капельница для снятия интоксикации и восстановления состояния после запоя.</p>
                   <span class="service-card__cta">Перейти</span>
                 </span>

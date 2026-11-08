@@ -4,7 +4,7 @@ if (!defined('SITE_RENDERING')) { http_response_code(404); exit; }
 (static function (): void {
     $services = [
         ['Вызов нарколога на дом', 'vyzov-narkologa', 'house'],
-        ['Капельница от запоя', 'kapelnitsa-ot-zapoya', 'drop'],
+        ['Капельница от алкоголя', 'kapelnitsa', 'drop'],
         ['Вывод из запоя', 'vyvod-iz-zapoya', 'aid'],
         ['Кодирование от алкоголя', 'kodirovanie-ot-alkogolya', 'shield'],
         ['Лечение наркомании', 'lechenie-narkomanii', 'heart'],
@@ -76,7 +76,9 @@ if (!defined('SITE_RENDERING')) { http_response_code(404); exit; }
                     <li>
                       <?php $href = $slug === 'other-dependencies'
                           ? '/uslugi/#other-dependencies'
-                          : '/uslugi/' . $slug . '/oblast/' . $citySlug . '/'; ?>
+                          : ($slug === 'kapelnitsa'
+                              ? '/uslugi/kapelnitsa/oblast/' . $citySlug . '/'
+                              : '/uslugi/' . $slug . '/oblast/' . $citySlug . '/'); ?>
                       <a class="nav__dropdown-link" href="<?= $escape($href) ?>">
                         <span class="icon icon--<?= $escape($icon) ?> nav__dropdown-icon" aria-hidden="true"></span>
                         <?= $escape($name) ?>

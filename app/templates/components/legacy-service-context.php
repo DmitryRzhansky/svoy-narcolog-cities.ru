@@ -6,6 +6,7 @@ $legacyPath = parse_url((string) ($page['canonical'] ?? ''), PHP_URL_PATH);
 $legacyServices = [
     'vyzov-narkologa' => ['name' => 'Вызов нарколога', 'category' => 'outreach', 'outreach' => true],
     'kapelnitsa-ot-zapoya' => ['name' => 'Капельница от запоя', 'category' => 'outreach', 'outreach' => true],
+    'kapelnitsa-ot-pohmelya' => ['name' => 'Капельница от похмелья', 'category' => 'outreach', 'outreach' => true],
     'vyvod-iz-zapoya' => ['name' => 'Вывод из запоя', 'category' => 'alcohol_treatment', 'outreach' => true],
     'kodirovanie-ot-alkogolya' => ['name' => 'Кодирование от алкоголя', 'category' => 'alcohol_treatment', 'outreach' => false],
 ];
@@ -19,31 +20,45 @@ $legacyCities = [
     'oblast/' => ['key' => 'oblast', 'name' => 'Ивановская область', 'prep' => 'Ивановской области'],
 ];
 
-if (!is_string($legacyPath) || preg_match('~^/uslugi/([^/]+)/~', $legacyPath, $legacyMatch) !== 1
-    || !isset($legacyServices[$legacyMatch[1]])) {
+if (!is_string($legacyPath)) {
     $legacyLandingContextReady = false;
     return;
 }
 
-$legacyBase = '/uslugi/' . $legacyMatch[1] . '/';
-$legacySuffix = substr($legacyPath, strlen($legacyBase));
+if (preg_match('~^/uslugi/kapelnitsa/(ot-zapoya|ot-pokhmelya)/(.*)$~', $legacyPath, $kapelnitsaMatch) === 1) {
+    $legacyMatch = [0 => $kapelnitsaMatch[0], 1 => $kapelnitsaMatch[1] === 'ot-zapoya' ? 'kapelnitsa-ot-zapoya' : 'kapelnitsa-ot-pohmelya'];
+    $legacySuffix = $kapelnitsaMatch[2];
+} elseif (preg_match('~^/uslugi/([^/]+)/~', $legacyPath, $legacyMatch) === 1) {
+    $legacyBase = '/uslugi/' . $legacyMatch[1] . '/';
+    $legacySuffix = substr($legacyPath, strlen($legacyBase));
+} else {
+    $legacyLandingContextReady = false;
+    return;
+}
+if (!isset($legacyServices[$legacyMatch[1]])) {
+    $legacyLandingContextReady = false;
+    return;
+}
 $legacyService = $legacyServices[$legacyMatch[1]];
 $legacyCity = $legacyCities[$legacySuffix] ?? $legacyCities[''];
 $legacyAllServices = [
     'vyzov-narkologa' => ['title' => 'Вызов врача-нарколога', 'text' => 'Если нужна помощь по адресу, специалист сначала уточнит состояние пациента и возможность выезда.'],
-    'kapelnitsa-ot-zapoya' => ['title' => 'Капельница от запоя', 'text' => 'Необходимость инфузионной терапии и её состав врач определяет после осмотра.'],
+    'kapelnitsa-ot-zapoya' => ['title' => 'Капельница от запоя', 'text' => 'Необходимость инфузионной терапии и её состав врач определяет после осмотра.', 'url' => '/uslugi/kapelnitsa/ot-zapoya/'],
+    'kapelnitsa-ot-pohmelya' => ['title' => 'Капельница от похмелья', 'text' => 'Врач оценит состояние и определит, есть ли показания к инфузионной терапии.', 'url' => '/uslugi/kapelnitsa/ot-pokhmelya/'],
     'vyvod-iz-zapoya' => ['title' => 'Вывод из запоя', 'text' => 'Формат помощи при длительном употреблении зависит от самочувствия, сопутствующих заболеваний и риска осложнений.'],
     'kodirovanie-ot-alkogolya' => ['title' => 'Кодирование от алкоголя', 'text' => 'Метод и возможность кодирования обсуждаются с врачом после оценки состояния и предыдущего лечения.'],
 ];
 $legacyServiceRelations = [
     'vyzov-narkologa' => 'В зависимости от состояния врач может предложить осмотр на дому, медицинскую помощь при запое или дальнейшее лечение алкогольной зависимости.',
     'kapelnitsa-ot-zapoya' => 'После оценки состояния врач объяснит, достаточно ли помощи на дому, нужен ли вывод из запоя под наблюдением и когда можно обсуждать лечение зависимости.',
+    'kapelnitsa-ot-pohmelya' => 'При выраженном ухудшении состояния врач оценит риски и объяснит, безопасна ли помощь на дому или нужна неотложная помощь.',
     'vyvod-iz-zapoya' => 'После стабилизации состояния можно обсудить дальнейшее лечение алкогольной зависимости, включая амбулаторную программу и кодирование при наличии показаний.',
     'kodirovanie-ot-alkogolya' => 'Если требуется помощь до процедуры или после неё, врач может обсудить выезд, медицинскую помощь при запое и последовательное лечение зависимости.',
 ];
 $legacyRelatedTitle = [
     'vyzov-narkologa' => 'Наркологическая помощь в ' . $legacyCity['prep'],
     'kapelnitsa-ot-zapoya' => 'Что может потребоваться после капельницы в ' . $legacyCity['prep'],
+    'kapelnitsa-ot-pohmelya' => 'Как действовать после осмотра в ' . $legacyCity['prep'],
     'vyvod-iz-zapoya' => 'Дальнейшее лечение алкогольной зависимости в ' . $legacyCity['prep'],
     'kodirovanie-ot-alkogolya' => 'Другие этапы помощи при алкогольной зависимости в ' . $legacyCity['prep'],
 ][$legacyMatch[1]];
@@ -58,6 +73,26 @@ $serviceContent = [
     'source_slug' => $legacyMatch[1],
     'service_mode' => $legacyService['outreach'] ? 'outreach' : 'mixed',
 ];
+if ($legacyMatch[1] === 'kapelnitsa-ot-pohmelya') {
+    $hangoverLocation = $legacyCity['key'] === 'ivanovo' ? 'Иванове' : $legacyCity['prep'];
+    $serviceContent = array_merge($serviceContent, [
+        'h1' => 'Капельница от похмелья на дому в ' . $hangoverLocation,
+        'lead' => 'Врач оценит симптомы, уточнит употребление алкоголя, лекарства и сопутствующие заболевания. Инфузионную терапию назначают только после осмотра и при наличии показаний; врач объяснит безопасный план помощи.',
+        'faq_title' => 'Частые вопросы о капельнице от похмелья в ' . $hangoverLocation,
+        'faq' => [
+            ['question' => 'Капельница нужна при любом похмелье?', 'answer' => 'Нет. Врач сначала оценивает состояние и решает, есть ли медицинские показания к инфузионной терапии.'],
+            ['question' => 'Можно ли поставить капельницу без осмотра?', 'answer' => 'Нет. Сначала врач уточняет симптомы, употребление алкоголя, заболевания и лекарства, затем объясняет возможные варианты помощи.'],
+            ['question' => 'Поможет ли капельница при тошноте и слабости?', 'answer' => 'Причину симптомов и безопасную тактику определяет врач после оценки. Самостоятельно подбирать препараты или состав раствора не следует.'],
+            ['question' => 'Можно ли вызвать врача домой?', 'answer' => 'Возможность выезда и формат помощи диспетчер согласует после уточнения адреса и состояния пациента.'],
+            ['question' => 'Сколько длится процедура?', 'answer' => 'Продолжительность зависит от назначенной терапии и самочувствия. Врач объяснит порядок действий до начала процедуры.'],
+            ['question' => 'Что сообщить врачу?', 'answer' => 'Назовите время и примерное количество выпитого, симптомы, хронические заболевания, аллергии и все принятые лекарства.'],
+            ['question' => 'Можно ли принимать лекарства до приезда врача?', 'answer' => 'Сообщите диспетчеру и врачу, что уже принимали. Не сочетайте препараты и алкоголь без медицинской рекомендации.'],
+            ['question' => 'Что делать при потере сознания или судорогах?', 'answer' => 'Немедленно вызывайте скорую помощь по номеру 112 или 103. Домашняя капельница не заменяет экстренную помощь.'],
+            ['question' => 'Когда требуется стационар?', 'answer' => 'При тяжёлых симптомах, нарушении сознания, судорогах, проблемах с дыханием или подозрении на осложнение может потребоваться неотложная помощь и госпитализация.'],
+            ['question' => 'Сколько стоит помощь?', 'answer' => 'Стоимость зависит от осмотра и согласованной помощи. Врач сообщает цену до начала платных процедур.'],
+        ],
+    ]);
+}
 $legacyTemplateId = is_string($page['id'] ?? null) && preg_match('/\A[a-z0-9_-]+\z/', $page['id']) === 1 ? $page['id'] : '';
 $legacyTemplateFile = $legacyTemplateId !== '' ? dirname(__DIR__) . '/pages/' . $legacyTemplateId . '.php' : '';
 $legacyTemplateMarkup = $legacyTemplateFile !== '' && is_file($legacyTemplateFile) ? file_get_contents($legacyTemplateFile) : false;
@@ -286,7 +321,7 @@ foreach ($legacyAllServices as $slug => $item) {
     if ($slug === $legacyMatch[1]) { continue; }
     $related[] = [
         'title' => $item['title'],
-        'url' => '/uslugi/' . $slug . '/' . $legacySuffix,
+        'url' => $item['url'] ?? ('/uslugi/' . $slug . '/' . $legacySuffix),
         'slug' => $slug,
         'category' => $legacyServices[$slug]['category'],
         'description' => $item['text'],

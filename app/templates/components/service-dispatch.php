@@ -10,16 +10,11 @@ if (!$dispatchIsOutreach && !$dispatchCustomSteps) { return; }
 $dispatchLocation = (string) ($dispatchData['location_name'] ?? 'Иваново');
 $dispatchCities = ['Иваново' => 'ivanovo', 'Шуя' => 'shuya', 'Кинешма' => 'kineshma', 'Кохма' => 'kokhma', 'Фурманов' => 'furmanov', 'Приволжск' => 'privolzhsk', 'Ивановская область' => 'oblast'];
 $dispatchLocationKey = $dispatchCities[$dispatchLocation] ?? 'ivanovo';
-$dispatchRoutesPath = dirname(__DIR__, 2) . '/data/route_estimates.json';
-$dispatchRoutes = is_file($dispatchRoutesPath) ? json_decode((string) file_get_contents($dispatchRoutesPath), true) : [];
-$dispatchRoute = $dispatchRoutes['cities'][$dispatchLocationKey] ?? null;
-$dispatchTravel = 'Ориентир по времени до конкретного адреса диспетчер уточнит при согласовании выезда.';
-if (is_array($dispatchRoute) && isset($dispatchRoute['distance_km'], $dispatchRoute['duration_minutes'])) {
-    $dispatchTravel = 'Расчёт автомобильного маршрута от ул. Жиделёва, 21 до въезда в город: около '
-        . number_format((float) $dispatchRoute['distance_km'], 1, ',', ' ') . ' км и '
-        . number_format((float) $dispatchRoute['duration_minutes'], 1, ',', ' ')
-        . ' мин. Дорожная оценка OSRM без текущих пробок; время выезда и прибытия врача согласовывается отдельно.';
-}
+$dispatchTravel = $dispatchLocationKey === 'oblast'
+    ? 'Для каждого города области и каждого указанного адреса рассчитан отдельный маршрут от клиники.'
+    : ($dispatchLocationKey === 'ivanovo'
+        ? 'Клиника находится в Иванове; время маршрута до адреса внутри города зависит от его расположения.'
+        : 'На странице для каждой указанной улицы и каждого ориентира приведено отдельное время маршрута до выбранной точки. Пробки и время формирования экипажа не учитываются; диспетчер подтвердит фактическое время приезда.');
 $dispatchSymptoms = [
     'В сознании ли пациент, отвечает ли на вопросы и ориентируется ли в происходящем?',
     'Когда появилось ухудшение: есть ли рвота, дрожь, бессонница, боль или затруднённое дыхание?',

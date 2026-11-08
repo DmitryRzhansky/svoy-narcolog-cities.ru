@@ -1,6 +1,7 @@
 <?php
 if (!defined('SITE_RENDERING') || !isset($outreachData) || !is_array($outreachData)) { return; }
 $fieldEscape = static fn($value): string => htmlspecialchars(is_scalar($value) ? (string) $value : '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$fieldFormatRouteTime = require __DIR__ . '/route-estimate-format.php';
 $fieldHeading = is_callable($serviceHeadingMarkup ?? null) ? $serviceHeadingMarkup : $fieldEscape;
 $fieldLocation = (string) ($outreachData['location_key'] ?? 'ivanovo');
 $fieldLocationName = (string) ($outreachData['location_name'] ?? 'Иваново');
@@ -10,9 +11,15 @@ $fieldReference = is_array($fieldReferences[$fieldLocation] ?? null) ? $fieldRef
 $fieldIncludeReference = $outreachData['include_reference'] ?? true;
 $fieldDistricts = $fieldIncludeReference ? ($fieldReference['districts'] ?? []) : [];
 $fieldStats = $fieldIncludeReference ? ($fieldReference['stats'] ?? []) : [];
-$fieldRoutesPath = dirname(__DIR__, 2) . '/data/route_estimates.json';
-$fieldRoutes = is_file($fieldRoutesPath) ? json_decode((string) file_get_contents($fieldRoutesPath), true) : [];
-$fieldCities = ['shuya' => 'Шуя', 'kineshma' => 'Кинешма', 'kokhma' => 'Кохма', 'furmanov' => 'Фурманов', 'privolzhsk' => 'Приволжск'];
+$fieldAreaRoutesPath = dirname(__DIR__, 2) . '/data/service_area_route_estimates.json';
+$fieldAreaRoutes = is_file($fieldAreaRoutesPath) ? json_decode((string) file_get_contents($fieldAreaRoutesPath), true) : [];
+$fieldCities = [
+    'shuya' => ['name' => 'Шуя', 'target' => 'пл. Ленина', 'target_label' => 'пл. Ленина'],
+    'kineshma' => ['name' => 'Кинешма', 'target' => 'Волжский бульвар', 'target_label' => 'Волжский бульвар'],
+    'kokhma' => ['name' => 'Кохма', 'target' => 'пл. Октябрьская', 'target_label' => 'пл. Октябрьская'],
+    'furmanov' => ['name' => 'Фурманов', 'target' => 'сквер у ДК', 'target_label' => 'ул. Советская, 7'],
+    'privolzhsk' => ['name' => 'Приволжск', 'target' => 'сквер у администрации', 'target_label' => 'ул. Революционная, 63'],
+];
 $fieldEquipment = [
     [
         'name' => 'Реанимационный набор',
@@ -279,8 +286,8 @@ $fieldVehicles = [
   <div class="service-field-rich__panel" id="field-panel-geography" role="tabpanel" aria-labelledby="field-tab-geography" data-outreach-panel="geography">
     <div class="service-field-rich__geo">
       <div class="service-field-rich__districts" data-outreach-geography-target></div>
-      <div><p class="service-field-rich__panel-title">Иваново и города области</p><p>Принимаем обращения из Иванова, Шуи, Кинешмы, Кохмы, Фурманова и Приволжска. Выезд по конкретному адресу согласовывается диспетчером после уточнения состояния пациента.</p><p><?= $fieldEscape($outreachData['travel'] ?? 'Время пути зависит от конкретного адреса и дорожной обстановки.') ?></p></div>
-      <div class="service-field-rich__route-list"><span>Ориентиры по дорогам от клиники</span><ul><?php foreach ($fieldCities as $key => $name): $route = $fieldRoutes['cities'][$key] ?? []; ?><li><span><?= $fieldEscape($name) ?></span><strong><?= isset($route['duration_minutes']) ? $fieldEscape(number_format((float) $route['duration_minutes'], 0, ',', ' ') . ' мин') : 'Уточните' ?></strong></li><?php endforeach; ?></ul></div>
+      <div><p class="service-field-rich__panel-title">Иваново и города области</p><p>Принимаем обращения из Иванова, Шуи, Кинешмы, Кохмы, Фурманова и Приволжска. Для каждого района и ориентира на странице время маршрута рассчитано отдельно от ул. Жиделёва, 21 по автомобильной дорожной сети OpenStreetMap сервисом OSRM.</p><p><?= $fieldEscape($outreachData['travel'] ?? 'Расчёт показывает длительность поездки до выбранной точки и округлён до ближайшей минуты. Текущие пробки и время формирования экипажа не учтены, поэтому это не фактическое время приезда врача.') ?></p></div>
+      <div class="service-field-rich__route-list"><span>Маршрут до выбранного ориентира в каждом городе</span><ul><?php foreach ($fieldCities as $key => $city): $route = $fieldAreaRoutes['service_areas'][$key][$city['target']] ?? []; ?><li><span><?= $fieldEscape($city['name'] . ' — ' . $city['target_label']) ?></span><strong><?= $fieldEscape($fieldFormatRouteTime($route) ?? '') ?></strong></li><?php endforeach; ?></ul></div>
     </div>
   </div>
 

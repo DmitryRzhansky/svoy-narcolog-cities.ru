@@ -29,7 +29,7 @@ $serviceSlug = is_scalar($serviceContent['source_slug'] ?? null)
     ? trim((string) $serviceContent['source_slug'])
     : (is_array($legacyMatch ?? null) && is_scalar($legacyMatch[1] ?? null) ? (string) $legacyMatch[1] : '');
 $isCodingPage = $serviceSlug === 'kodirovanie-ot-alkogolya';
-$isReferenceOutreach = $isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-ot-zapoya', 'vyvod-iz-zapoya'), true);
+$isReferenceOutreach = $isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya', 'vyvod-iz-zapoya'), true);
 $priceItems = is_array($serviceContent['prices'] ?? null) ? array_values($serviceContent['prices']) : array();
 $heroPrice = is_scalar($serviceContent['hero_price'] ?? null) ? trim((string) $serviceContent['hero_price']) : '';
 $faqItems = is_array($serviceContent['faq'] ?? null) ? array_slice(array_values($serviceContent['faq']), 0, 10) : array();
@@ -134,16 +134,19 @@ if ($locationKey !== 'ivanovo') {
 if ($serviceHeading === '') {
     $serviceHeading = $serviceName . ' в ' . $locationPrepositional;
 }
-if ($isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-ot-zapoya', 'vyvod-iz-zapoya'), true)) {
+if ($isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya', 'vyvod-iz-zapoya'), true)) {
     $locationInPhrase = $locationKey === 'ivanovo' ? $location['nominative'] : $location['prepositional'];
     $outreachTitles = array(
         'vyzov-narkologa' => 'Нарколог на дом в ' . $locationInPhrase,
         'kapelnitsa-ot-zapoya' => 'Капельница от запоя на дому в ' . $locationInPhrase,
+        'kapelnitsa-ot-pohmelya' => 'Капельница от похмелья на дому в ' . $locationInPhrase,
         'vyvod-iz-zapoya' => 'Вывод из запоя на дому в ' . $locationInPhrase,
     );
     $serviceHeading = $outreachTitles[$serviceSlug];
     if ($serviceSlug === 'kapelnitsa-ot-zapoya') {
         $serviceLead = 'Врач приедет на адрес, оценит состояние пациента и определит, безопасна ли помощь дома. Инфузионную терапию назначают только после осмотра и при наличии показаний; врач объяснит план дальнейшей помощи бесплатно.';
+    } elseif ($serviceSlug === 'kapelnitsa-ot-pohmelya' && $serviceLead === '') {
+        $serviceLead = 'Врач оценит симптомы, уточнит употребление алкоголя, лекарства и сопутствующие заболевания. Инфузионную терапию назначают только после осмотра и при наличии показаний.';
     } elseif ($serviceSlug === 'vyvod-iz-zapoya') {
         $serviceLead = 'Нарколог приедет на адрес, оценит состояние пациента и признаки осложнений. Если помощь дома безопасна, врач подберёт лечение абстинентного синдрома и объяснит дальнейший план бесплатно.';
     }
@@ -158,6 +161,25 @@ if ($serviceSlug !== '' && $serviceSlug !== 'vyzov-narkologa') {
 if ($serviceLead !== '') {
     $heroLead = '<p class="hero__lead">' . $referenceText($serviceLead) . '</p>';
     $referenceMarkup = preg_replace('~<p\b[^>]*class="[^"]*\bhero__lead\b[^"]*"[^>]*>.*?</p>~si', $heroLead, $referenceMarkup, 1) ?? $referenceMarkup;
+}
+
+if ($isOutreach && $locationKey !== 'ivanovo') {
+    $heroRouteLabel = 'РАСЧЁТ МАРШРУТОВ';
+    $heroRouteDescription = $locationKey === 'oblast'
+        ? 'до ориентира в каждом городе — ниже'
+        : 'до каждой улицы и ориентира — ниже';
+    $referenceMarkup = preg_replace_callback(
+        '~(<strong\b(?=[^>]*class="[^"]*\bhero__feature-title\b[^"]*")[^>]*>).*?(</strong>)~si',
+        static fn($match) => $match[1] . $heroRouteLabel . $match[2],
+        $referenceMarkup,
+        1
+    ) ?? $referenceMarkup;
+    $referenceMarkup = preg_replace_callback(
+        '~(<span\b(?=[^>]*class="[^"]*\bhero__feature-description\b[^"]*")[^>]*>).*?(</span>)~si',
+        static fn($match) => $match[1] . $referenceEscape($heroRouteDescription) . $match[2],
+        $referenceMarkup,
+        1
+    ) ?? $referenceMarkup;
 }
 
 // Keep the reference hero benefits and doctor's profile intact across service pages.
@@ -189,11 +211,12 @@ if ($heroPrice !== '' && (!$isOutreach || !empty($serviceContent['hero_price']))
 }
 
 $priceTitle = is_scalar($serviceContent['prices_title'] ?? null) ? trim((string) $serviceContent['prices_title']) : '';
-if ($isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-ot-zapoya', 'vyvod-iz-zapoya'), true)) {
+if ($isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya', 'vyvod-iz-zapoya'), true)) {
     $locationInPhrase = $locationKey === 'ivanovo' ? $location['nominative'] : $location['prepositional'];
     $outreachPriceTitles = array(
         'vyzov-narkologa' => 'Стоимость помощи нарколога на дому в ' . $locationInPhrase,
         'kapelnitsa-ot-zapoya' => 'Стоимость капельницы от запоя на дому в ' . $locationInPhrase,
+        'kapelnitsa-ot-pohmelya' => 'Стоимость капельницы от похмелья на дому в ' . $locationInPhrase,
         'vyvod-iz-zapoya' => 'Стоимость вывода из запоя на дому в ' . $locationInPhrase,
     );
     $priceTitle = $outreachPriceTitles[$serviceSlug];
@@ -202,6 +225,17 @@ if ($priceTitle === '') {
     $priceTitle = 'Стоимость ' . mb_strtolower($serviceName, 'UTF-8') . ' в ' . $locationPrepositional;
 }
 $referenceMarkup = $replaceSectionHeading($referenceMarkup, 'home-help-pricing', $priceTitle);
+
+if ($isOutreach && in_array($serviceSlug, array('kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya'), true)) {
+    $dripPriceCard = '<article class="home-help-card"><div class="home-help-card__heading"><h3 class="home-help-card__title">Осмотр и подбор помощи</h3><p class="home-help-card__price">По согласованию</p></div><dl class="home-help-card__details"><div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Как определяется стоимость</dt><dd>Врач оценит состояние и объяснит подходящий вариант помощи. Стоимость сообщат и согласуют до начала процедур.</dd></div></dl><a class="home-help-card__order" href="tel:+79936021432">Уточнить стоимость<i aria-hidden="true" class="icon ph ph-arrow-right"></i></a></article>';
+    $referenceMarkup = $replaceDivContentByClass($referenceMarkup, 'home-help-pricing__cards', $dripPriceCard);
+    $referenceMarkup = preg_replace(
+        '~<p\\b[^>]*class="[^"]*\\bhome-help-pricing__verified\\b[^"]*"[^>]*>.*?</p>~si',
+        '<p class="home-help-pricing__verified"><i aria-hidden="true" class="icon ph ph-info"></i><span>Стоимость зависит от состояния и согласованного объёма помощи; её сообщат до начала процедур.</span></p>',
+        $referenceMarkup,
+        1
+    ) ?? $referenceMarkup;
+}
 
 if (!$isOutreach) {
     if (!$priceItems) {
@@ -243,7 +277,7 @@ if (!$isOutreach) {
 $stepsTitle = is_scalar($serviceContent['steps_title'] ?? null) ? trim((string) $serviceContent['steps_title']) : '';
 if (!$isReferenceOutreach) {
     $stepsTitle = 'Как вызвать врача-нарколога в ' . $locationPrepositional;
-} elseif ($isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-ot-zapoya', 'vyvod-iz-zapoya'), true)) {
+} elseif ($isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya', 'vyvod-iz-zapoya'), true)) {
     $stepsTitle = $serviceSlug === 'vyzov-narkologa'
         ? 'Как вызвать врача-нарколога в ' . $locationPrepositional
         : 'Как проходит ' . mb_strtolower($serviceName, 'UTF-8') . ' на дому в ' . $locationPrepositional;
@@ -263,6 +297,8 @@ if ($faqItems) {
     $faqTitle = is_scalar($serviceContent['faq_title'] ?? null) ? trim((string) $serviceContent['faq_title']) : 'Ответы на частые вопросы о ' . mb_strtolower($serviceName, 'UTF-8') . ' в ' . $locationPrepositional;
     if ($isOutreach && $serviceSlug === 'kapelnitsa-ot-zapoya') {
         $faqTitle = 'Частые вопросы о капельнице от запоя на дому в ' . $locationPrepositional;
+    } elseif ($isOutreach && $serviceSlug === 'kapelnitsa-ot-pohmelya') {
+        $faqTitle = 'Частые вопросы о капельнице от похмелья на дому в ' . $locationPrepositional;
     } elseif ($isOutreach && $serviceSlug === 'vyvod-iz-zapoya') {
         $faqTitle = 'Частые вопросы о выводе из запоя на дому в ' . $locationPrepositional;
     }
@@ -458,35 +494,107 @@ if (!$isReferenceOutreach) {
 
 [$referenceMarkup, $unusedCasesMarkup] = $extractSectionByClass($referenceMarkup, 'cases', '');
 
-if (!$isReferenceOutreach) {
-    $statsLead = 'Сводные данные относятся к выездной службе клиники в целом за последние 12 месяцев; это не отдельная статистика по услуге «' . $serviceName . '».';
-    $referenceMarkup = preg_replace_callback('~(<p\b(?=[^>]*\bclass="[^\"]*\bstats__lead\b[^\"]*")[^>]*>).*?(</p>)~si', static fn($match) => $match[1] . $referenceEscape($statsLead) . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
+$statisticsFile = $referenceRoot . '/app/data/outreach_reference.json';
+$statisticsData = is_file($statisticsFile) ? json_decode((string) file_get_contents($statisticsFile), true) : array();
+$statisticsIcons = array('ph-clock', 'ph-drop', 'ph-moon-stars', 'ph-shield-check');
+$statisticsCard = static function (array $stat, string $icon) use ($referenceEscape): string {
+    $value = is_scalar($stat['value'] ?? null) ? (string) $stat['value'] : '';
+    $label = is_scalar($stat['label'] ?? null) ? (string) $stat['label'] : '';
+    $note = is_scalar($stat['note'] ?? null) ? (string) $stat['note'] : '';
+    return '<li class="stats__item"><span aria-hidden="true" class="stats__icon"><i class="icon ' . $referenceEscape($icon) . '" aria-hidden="true"></i></span><p class="stats__value">' . $referenceEscape($value) . '</p><p class="stats__label">' . $referenceEscape($label) . '</p><p class="stats__note">' . $referenceEscape($note) . '</p></li>';
+};
+$statisticsCards = '';
+if ($locationKey === 'oblast') {
+    $statisticsCities = array('shuya' => 'Шуя', 'kineshma' => 'Кинешма', 'kokhma' => 'Кохма', 'furmanov' => 'Фурманов', 'privolzhsk' => 'Приволжск');
+    foreach ($statisticsCities as $cityKey => $cityName) {
+        $cityStats = is_array($statisticsData[$cityKey]['stats'] ?? null) ? array_values($statisticsData[$cityKey]['stats']) : array();
+        if (count($cityStats) < 4) { continue; }
+        $calls = is_scalar($cityStats[1]['value'] ?? null) ? (string) $cityStats[1]['value'] : '';
+        $night = is_scalar($cityStats[2]['value'] ?? null) ? (string) $cityStats[2]['value'] : '';
+        $onSite = is_scalar($cityStats[3]['value'] ?? null) ? (string) $cityStats[3]['value'] : '';
+        $cityCard = array(
+            'value' => is_scalar($cityStats[0]['value'] ?? null) ? (string) $cityStats[0]['value'] : '',
+            'label' => $cityName . ' — среднее время приезда',
+            'note' => $calls . ' вызовов за год; ночные обращения — ' . $night . '; помощь оказана на месте — ' . $onSite . '.',
+        );
+        $statisticsCards .= $statisticsCard($cityCard, 'ph-map-pin');
+    }
+    $statsLead = 'Городские показатели выездной службы за последние 12 месяцев приведены отдельно. Методика сбора и проверки одинакова для всех городов.';
+} else {
+    $locationStats = is_array($statisticsData[$locationKey]['stats'] ?? null) ? array_values($statisticsData[$locationKey]['stats']) : array();
+    foreach ($locationStats as $index => $stat) {
+        if (!is_array($stat)) { continue; }
+        $statisticsCards .= $statisticsCard($stat, $statisticsIcons[$index] ?? 'ph-chart-line-up');
+    }
+    $statsLead = 'Показатели выездной службы за последние 12 месяцев в ' . $locationPrepositional . '. Они общие для выездных услуг; методика сбора и проверки одинакова для всех городов.';
 }
+if ($statisticsCards !== '') {
+    $referenceMarkup = preg_replace('~<ul\b(?=[^>]*\bclass="[^"]*\bstats__panel\b[^"]*")[^>]*>.*?</ul>~si', '<ul class="stats__panel">' . $statisticsCards . '</ul>', $referenceMarkup, 1) ?? $referenceMarkup;
+}
+$referenceMarkup = preg_replace_callback('~(<p\b(?=[^>]*\bclass="[^"]*\bstats__lead\b[^"]*")[^>]*>).*?(</p>)~si', static fn($match) => $match[1] . $referenceEscape($statsLead) . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
 
 if ($locationKey !== 'ivanovo' && preg_match('~<ul\b[^>]*class="geography__cities"[^>]*>.*?</ul>~si', $referenceMarkup, $districtListMatch) === 1) {
     $geographyFile = $referenceRoot . '/app/data/outreach_reference.json';
     $geographyData = is_file($geographyFile) ? json_decode((string) file_get_contents($geographyFile), true) : array();
     $districts = is_array($geographyData[$locationKey]['districts'] ?? null) ? $geographyData[$locationKey]['districts'] : array();
-    $routeFile = $referenceRoot . '/app/data/route_estimates.json';
-    $routeData = is_file($routeFile) ? json_decode((string) file_get_contents($routeFile), true) : array();
+    $areaRouteFile = $referenceRoot . '/app/data/service_area_route_estimates.json';
+    $areaRouteData = is_file($areaRouteFile) ? json_decode((string) file_get_contents($areaRouteFile), true) : array();
+    $referenceFormatRouteTime = require __DIR__ . '/route-estimate-format.php';
     $districtRows = array();
+    $usedRepresentativePoints = false;
     if ($locationKey === 'oblast') {
         $cityNames = array('ivanovo' => 'Иваново', 'shuya' => 'Шуя', 'kineshma' => 'Кинешма', 'kokhma' => 'Кохма', 'furmanov' => 'Фурманов', 'privolzhsk' => 'Приволжск');
+        $cityTargets = array(
+            'shuya' => array('route' => 'пл. Ленина', 'label' => 'пл. Ленина'),
+            'kineshma' => array('route' => 'Волжский бульвар', 'label' => 'Волжский бульвар'),
+            'kokhma' => array('route' => 'пл. Октябрьская', 'label' => 'пл. Октябрьская'),
+            'furmanov' => array('route' => 'сквер у ДК', 'label' => 'ул. Советская, 7'),
+            'privolzhsk' => array('route' => 'сквер у администрации', 'label' => 'ул. Революционная, 63'),
+        );
         foreach ($cityNames as $key => $name) {
-            $duration = $routeData['cities'][$key]['duration_minutes'] ?? null;
-            $districtRows[] = array($name, is_numeric($duration) ? '≈ ' . (int) round((float) $duration) . ' мин' : ($key === 'ivanovo' ? 'городская зона' : 'уточнит диспетчер'));
+            if ($key === 'ivanovo') {
+                $districtRows[] = array($name, 'клиника в городе');
+                continue;
+            }
+            $cityTarget = $cityTargets[$key];
+            $route = $areaRouteData['service_areas'][$key][$cityTarget['route']] ?? array();
+            $districtRows[] = array($name . ' — ' . $cityTarget['label'], $referenceFormatRouteTime($route) ?? '');
         }
     } else {
-        foreach ($districts as $district) { $districtRows[] = array((string) $district, 'уточнит диспетчер'); }
+        $areaRoutes = is_array($areaRouteData['service_areas'][$locationKey] ?? null)
+            ? $areaRouteData['service_areas'][$locationKey]
+            : (is_array($areaRouteData['cities'][$locationKey] ?? null) ? $areaRouteData['cities'][$locationKey] : array());
+        $districtRoutes = is_array($areaRoutes['destinations'] ?? null) ? $areaRoutes['destinations'] : $areaRoutes;
+        foreach ($districts as $district) {
+            $district = (string) $district;
+            $route = $districtRoutes[$district] ?? null;
+            $routeTime = $referenceFormatRouteTime($route) ?? '';
+            if (is_array($route)) {
+                $pointMethod = strtolower((string) ($route['point_method'] ?? $route['status'] ?? ''));
+                if (strpos($pointMethod, 'representative') !== false || strpos($pointMethod, 'fallback') !== false) {
+                    $usedRepresentativePoints = true;
+                }
+            }
+            $districtRows[] = array($district, $routeTime);
+        }
     }
-    if (!$districtRows) { $districtRows[] = array($locationName, 'уточнит диспетчер'); }
     $districtMarkup = '<ul class="geography__cities">';
     foreach ($districtRows as $row) {
         $districtMarkup .= '<li><span class="geography__place"><span class="geography__city-icon"><i aria-hidden="true" class="icon icon--pin ph ph-map-pin"></i></span><span class="geography__city-name">' . $referenceEscape($row[0]) . '</span><span class="geography__city-time">' . $referenceEscape($row[1]) . '</span></span></li>';
     }
     $districtMarkup .= '</ul>';
     $referenceMarkup = str_replace($districtListMatch[0], $districtMarkup, $referenceMarkup);
-    $districtNote = '<div class="service-field-rich__districts-note"><p><strong>Зоны выезда:</strong> перечислены районы и ориентиры внутри направления. Время прибытия зависит от точного адреса, дорожной обстановки и доступности экипажа; диспетчер уточнит ориентир при оформлении обращения.</p><p>Средние значения и статистика за последние 12 месяцев приведены во вкладке «Статистика».</p></div>';
+    $routeDateValue = $areaRouteData['calculated_on_utc_date'] ?? $areaRouteData['captured_on_utc_date'] ?? $areaRouteData['captured_date'] ?? null;
+    $routeDate = is_scalar($routeDateValue) && trim((string) $routeDateValue) !== ''
+        ? ' Дата расчёта: ' . $referenceEscape($routeDateValue) . ' UTC.'
+        : '';
+    if ($locationKey === 'oblast') {
+        $destinationMethod = 'Для каждого города области рассчитан отдельный маршрут до выбранного ориентира: пл. Ленина в Шуе, Волжского бульвара в Кинешме, пл. Октябрьской в Кохме, ул. Советской, 7 в Фурманове и ул. Революционной, 63 в Приволжске. В Иванове находится сама клиника.';
+    } else {
+        $destinationMethod = 'Для каждой из 12 карточек в ' . $location['prepositional'] . ' рассчитан отдельный маршрут до координат выбранной улицы или объекта. Координаты взяты из OpenStreetMap и адресных картографических источников.';
+        if ($usedRepresentativePoints) { $destinationMethod .= ' Для районов без отдельного адресного ориентира выбрана точка на улице или у объекта внутри района.'; }
+    }
+    $districtNote = '<div class="service-field-rich__districts-note"><p><strong>Как рассчитано:</strong> маршрут построен от ул. Жиделёва, 21 в Иванове сервисом OSRM по автомобильной дорожной сети OpenStreetMap. ' . $destinationMethod . ' Длительность из OSRM округлена до ближайшей минуты.' . $routeDate . '</p><p>Это оценка времени поездки до выбранной точки без учёта текущих пробок, остановок и времени на сбор экипажа.</p></div>';
     $referenceMarkup = preg_replace('~<div\b[^>]*class="[^"]*\bservice-field-rich__districts-note\b[^"]*">.*?</div>~si', $districtNote, $referenceMarkup, 1) ?? $referenceMarkup;
 }
 
