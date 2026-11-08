@@ -19,6 +19,22 @@ $referenceText = static function ($value) use ($referenceEscape): string {
 $referenceMarkup = $referenceMatch[1];
 $referenceOriginalMarkup = $referenceMarkup;
 $isOutreach = !empty($serviceContent['is_outreach']) || !empty($isOutreach ?? false);
+$serviceMode = is_scalar($serviceContent['service_mode'] ?? null) ? trim((string) $serviceContent['service_mode']) : '';
+$isInpatient = $serviceMode === 'inpatient';
+if ($isInpatient) {
+    $inpatientHeroFeatures = array(
+        array('icon' => 'icon--eye ph ph-eye', 'title' => 'КРУГЛОСУТОЧНОЕ НАБЛЮДЕНИЕ', 'description' => 'медицинского персонала'),
+        array('icon' => 'icon--stethoscope ph ph-stethoscope', 'title' => 'ЛЕЧЕНИЕ ПО СОСТОЯНИЮ', 'description' => 'назначения после осмотра врача'),
+        array('icon' => 'icon--notes ph ph-notes', 'title' => 'ПЛАН ПОСЛЕ ВЫПИСКИ', 'description' => 'следующий этап обсуждают заранее'),
+    );
+    $referenceMarkup = preg_replace_callback('~<li\b(?=[^>]*\bclass="[^"]*\bhero__feature\b[^"]*")[^>]*>.*?</li>~si', static function ($match) use (&$inpatientHeroFeatures, $referenceEscape) {
+        $feature = array_shift($inpatientHeroFeatures);
+        if (!is_array($feature)) { return ''; }
+        $item = preg_replace_callback('~(<i\b[^>]*\bclass=")[^"]*("[^>]*>)~si', static fn($iconMatch) => $iconMatch[1] . $feature['icon'] . $iconMatch[2], $match[0], 1) ?? $match[0];
+        $item = preg_replace_callback('~(<strong\b(?=[^>]*\bclass="[^"]*\bhero__feature-title\b[^"]*")[^>]*>).*?(</strong>)~si', static fn($titleMatch) => $titleMatch[1] . $referenceEscape($feature['title']) . $titleMatch[2], $item, 1) ?? $item;
+        return preg_replace_callback('~(<span\b(?=[^>]*\bclass="[^"]*\bhero__feature-description\b[^"]*")[^>]*>).*?(</span>)~si', static fn($descriptionMatch) => $descriptionMatch[1] . $referenceEscape($feature['description']) . $descriptionMatch[2], $item, 1) ?? $item;
+    }, $referenceMarkup, 3) ?? $referenceMarkup;
+}
 if (!$isOutreach
     && preg_match('~<section\b(?=[^>]*\bclass="[^"]*\bservice-field-rich\b[^"]*")[^>]*>~si', $referenceMarkup, $fieldSectionMatch, PREG_OFFSET_CAPTURE) === 1) {
     $fieldSectionStart = $fieldSectionMatch[0][1];
@@ -295,7 +311,9 @@ if (!$isOutreach) {
 }
 
 $stepsTitle = is_scalar($serviceContent['steps_title'] ?? null) ? trim((string) $serviceContent['steps_title']) : '';
-if (!$isReferenceOutreach) {
+if ($isInpatient) {
+    $stepsTitle = 'Как проходит поступление в стационар в ' . $locationPrepositional;
+} elseif (!$isReferenceOutreach) {
     $stepsTitle = 'Как вызвать врача-нарколога в ' . $locationPrepositional;
 } elseif ($isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya', 'vyvod-iz-zapoya'), true)) {
     $stepsTitle = $serviceSlug === 'vyzov-narkologa'
@@ -404,7 +422,7 @@ if (!empty($serviceContent['sections']) && is_array($serviceContent['sections'])
 }
 
 $serviceSpecificInfoMarkup = $extraSections ?? '';
-if (!$isOutreach) {
+if (!$isOutreach && !$isInpatient) {
     if ($serviceSpecificInfoMarkup === '') {
         $infoSteps = array_values(array_filter(is_array($serviceContent['steps'] ?? null) ? $serviceContent['steps'] : array(), 'is_array'));
         $infoCards = '';
@@ -620,11 +638,90 @@ if ($locationKey !== 'ivanovo' && preg_match('~<ul\b[^>]*class="geography__citie
     $referenceMarkup = preg_replace('~<div\b[^>]*class="[^"]*\bservice-field-rich__districts-note\b[^"]*">.*?</div>~si', $districtNote, $referenceMarkup, 1) ?? $referenceMarkup;
 }
 
+if ($isInpatient) {
+    $inpatientIntro = 'Стационарный формат даёт возможность наблюдать за состоянием пациента круглосуточно, повторно оценивать изменения и корректировать помощь по решению врача. Ни один этап не назначается автоматически: тактику определяют после осмотра и обсуждения медицинской истории.';
+    $inpatientCards = array(
+        array('ph-eye', 'Наблюдение в динамике', 'Медицинский персонал наблюдает за состоянием пациента круглосуточно. Сообщайте о новых симптомах и изменениях самочувствия: они важны для повторной оценки врачом.'),
+        array('ph-clipboard-text', 'Назначения после осмотра', 'Врач учитывает симптомы, сопутствующие заболевания, принимаемые лекарства и предыдущий опыт лечения. Схему не выбирают заранее по одному шаблону.'),
+        array('ph-arrows-clockwise', 'Повторная оценка состояния', 'Тактику можно пересмотреть с учётом реакции пациента на лечение. При зависимости от наркотических веществ отдельно оценивают динамику физического и психического состояния, сна и поведения.'),
+        array('ph-sign-out', 'План после стационара', 'До выписки обсуждают продолжение помощи: амбулаторные консультации или реабилитационную поддержку. Купирование острых симптомов само по себе не заменяет дальнейшее лечение зависимости.'),
+    );
+    if (str_starts_with($serviceSlug, 'lechenie-alkogolizma/')) {
+        $inpatientIntro = 'Лечение алкогольной зависимости в стационаре проходит под круглосуточным медицинским наблюдением. Врач оценивает состояние до назначений, следит за динамикой и перед выпиской помогает определить следующий этап; кодирование не является обязательным шагом.';
+        $inpatientCards[2][2] = 'Врач наблюдает за самочувствием и реакцией на назначенную терапию и при необходимости пересматривает план. Кодирование обсуждают отдельно: оно не является обязательным условием лечения в стационаре.';
+        $inpatientCards[3][2] = 'Перед выпиской уточните, к кому и когда обращаться дальше, какие рекомендации соблюдать и что делать при ухудшении самочувствия. План продолжения лечения обсуждается отдельно от стационарного этапа.';
+    } elseif (str_starts_with($serviceSlug, 'snyatie-lomki/')) {
+        $inpatientIntro = 'Симптомы наркотической отмены в стационаре купируют под круглосуточным наблюдением. Врач подбирает и корректирует терапию по состоянию пациента, отдельно оценивает осложнения и обсуждает переход к дальнейшему лечению зависимости.';
+        $inpatientCards[0][2] = 'Персонал наблюдает за состоянием круглосуточно, а врач оценивает симптомы отмены и возможные осложнения. Сразу сообщайте об изменениях самочувствия — это помогает своевременно пересмотреть тактику.';
+        $inpatientCards[2][2] = 'Назначения выбирает врач после осмотра и корректирует по самочувствию и реакции пациента. Команда повторно оценивает динамику и решает, можно ли завершить стационарный этап или требуется продолжить наблюдение.';
+        $inpatientCards[3][2] = 'Снятие симптомов отмены — отдельный этап, а не всё лечение зависимости. Перед выпиской обсуждают дальнейший план, включая амбулаторные консультации или реабилитационную поддержку.';
+    } elseif (str_starts_with($serviceSlug, 'lechenie-narkomanii/')) {
+        $inpatientIntro = 'При лечении наркотической зависимости стационар обеспечивает круглосуточное наблюдение за физическим и психическим состоянием, сном и поведением пациента. Врач определяет лечение после осмотра, а дальнейший маршрут обсуждают до выписки.';
+        $inpatientCards[0][2] = 'Персонал круглосуточно наблюдает за самочувствием, сном и поведением пациента. Это позволяет врачу повторно оценивать динамику и решать, завершать ли стационарный этап или продолжать наблюдение.';
+        $inpatientCards[2][2] = 'Медицинские назначения выбирает врач после осмотра и корректирует по реакции пациента. На повторной оценке команда решает, можно ли завершить стационарный этап или нужно продолжить наблюдение.';
+    }
+
+    $inpatientInfoMarkup = '<section aria-labelledby="service-inpatient-info-title" class="service-related service-related--inpatient">'
+        . '<header class="service-related__header"><div><h2 class="service-page__title" id="service-inpatient-info-title">'
+        . $highlightLocation('Что включает стационарная помощь в ' . $locationPrepositional)
+        . '</h2><p class="service-related__intro">' . $referenceEscape($inpatientIntro) . '</p></div></header>'
+        . '<div class="service-related__layout"><div class="service-related__panel"><ul class="service-related__list">';
+    foreach ($inpatientCards as $inpatientCard) {
+        $inpatientInfoMarkup .= '<li class="service-related__item"><article class="service-related__card">'
+            . '<span aria-hidden="true" class="service-related__icon-box"><i class="icon ph ' . $referenceEscape($inpatientCard[0]) . '"></i></span>'
+            . '<div class="service-related__copy"><span class="service-related__name" data-heading-level="3">' . $referenceEscape($inpatientCard[1]) . '</span>'
+            . '<p class="service-related__description">' . $referenceEscape($inpatientCard[2]) . '</p></div></article></li>';
+    }
+    $inpatientInfoMarkup .= '</ul></div></div></section>';
+
+    $admissionTitle = 'Как проходит поступление в стационар в ' . $locationPrepositional;
+    $admissionIntro = 'Заранее подготовленные сведения помогают врачу точнее оценить ситуацию. Ниже — что сообщить при обращении и какие решения принимаются на каждом этапе.';
+    $admissionSteps = array(
+        array('Подготовьте сведения о пациенте', 'Назовите вещество и время последнего употребления, опишите симптомы и когда они начались. Перечислите хронические заболевания, аллергии, принимаемые лекарства и прежние осложнения или госпитализации.'),
+        array('Пройдите осмотр при поступлении', 'Врач оценивает физическое и психическое состояние, симптомы отмены, сопутствующие заболевания и возможные риски. По результатам осмотра специалист объясняет условия и задачи наблюдения.'),
+        array('Согласуйте план лечения и наблюдения', 'Медицинские назначения определяет врач после осмотра. Состояние оценивают повторно, а план при необходимости корректируют с учётом самочувствия и реакции пациента.'),
+        array('Обсудите следующий этап до выписки', 'Команда оценивает динамику и решает, можно ли завершить стационарный этап или наблюдение следует продолжить. Перед выпиской обсуждают дальнейшее лечение, амбулаторные консультации или реабилитационную поддержку.'),
+    );
+    if (str_starts_with($serviceSlug, 'lechenie-alkogolizma/')) {
+        $admissionIntro = 'При обращении полезно заранее сообщить, как долго продолжается употребление, когда оно было в последний раз и какие симптомы беспокоят. Решение о тактике и необходимости стационарного наблюдения принимают после оценки состояния.';
+        $admissionSteps[0][1] = 'Сообщите длительность употребления, время последнего приёма алкоголя, текущие симптомы, хронические заболевания и принимаемые лекарства. Если раньше были судороги, тяжёлая отмена или госпитализация, обязательно скажите об этом.';
+        $admissionSteps[2][1] = 'Врач объясняет предложенный вариант терапии, ограничения и ожидаемые задачи стационарного этапа. Кодирование не является обязательным шагом; назначения зависят от осмотра и медицинских показаний.';
+    } elseif (str_starts_with($serviceSlug, 'snyatie-lomki/')) {
+        $admissionIntro = 'При симптомах отмены важно не подбирать лекарства самостоятельно. Сообщите врачу, что и когда употреблял пациент, какие симптомы появились и какие препараты он уже принял.';
+        $admissionSteps[0][1] = 'Запишите название вещества, время последнего употребления, начало и характер симптомов, а также лекарства, которые пациент уже принял. Сообщите об аллергиях, хронических заболеваниях и прежних осложнениях.';
+        $admissionSteps[2][1] = 'Врач назначает лечение после осмотра и корректирует его по состоянию пациента. Команда повторно оценивает симптомы отмены и возможные осложнения, чтобы определить дальнейший объём наблюдения.';
+        $admissionSteps[3][1] = 'Перед выпиской обсуждают не только завершение этапа снятия ломки, но и продолжение лечения зависимости. Варианты дальнейшей помощи — амбулаторные консультации или реабилитационная поддержка.';
+    } elseif (str_starts_with($serviceSlug, 'lechenie-narkomanii/')) {
+        $admissionIntro = 'Для первичной оценки особенно важны вид вещества, время последнего употребления, текущие симптомы и принятые лекарства. Если точные сведения неизвестны, так и скажите врачу.';
+        $admissionSteps[0][1] = 'Уточните, какое вещество и когда употреблялось, опишите симптомы и изменения сна или поведения. Перечислите лекарства, хронические заболевания, аллергии и прежний опыт лечения.';
+        $admissionSteps[2][1] = 'Врач определяет назначения после осмотра; их корректируют по самочувствию и реакции пациента. На повторной оценке учитывают физическое и психическое состояние, сон, поведение и риск осложнений.';
+    }
+
+    $admissionMarkup = '<section aria-labelledby="service-inpatient-admission-title" class="service-page__section service-dispatch service-dispatch--inpatient">'
+        . '<div class="service-dispatch__heading"><div><h2 class="service-page__title" id="service-inpatient-admission-title">'
+        . $highlightLocation($admissionTitle)
+        . '</h2><p class="service-dispatch__intro">' . $referenceEscape($admissionIntro) . '</p></div></div>'
+        . '<div class="service-dispatch__carousel"><div class="service-dispatch__slides">';
+    foreach ($admissionSteps as $stepIndex => $admissionStep) {
+        $number = str_pad((string) ($stepIndex + 1), 2, '0', STR_PAD_LEFT);
+        $admissionMarkup .= '<article class="service-dispatch__slide"><div class="service-dispatch__slide-content">'
+            . '<p class="service-dispatch__number">Этап ' . $number . ' <span>из 04</span></p>'
+            . '<p class="service-dispatch__slide-title">' . $referenceEscape($admissionStep[0]) . '</p>'
+            . '<p>' . $referenceEscape($admissionStep[1]) . '</p></div></article>';
+    }
+    $admissionMarkup .= '</div></div></section>';
+
+    [$referenceMarkup] = $extractSectionByClass($referenceMarkup, 'service-dispatch', '___INPATIENT_ADMISSION_SECTION___');
+    [$referenceMarkup] = $extractSectionByClass($referenceMarkup, 'service-related', '___INPATIENT_INFO_SECTION___');
+    $referenceMarkup = str_replace('___INPATIENT_ADMISSION_SECTION___', $admissionMarkup, $referenceMarkup);
+    $referenceMarkup = str_replace('___INPATIENT_INFO_SECTION___', $inpatientInfoMarkup, $referenceMarkup);
+}
+
 if ($clinicLocationMarkup !== '') {
     $referenceMarkup = str_replace($clinicLocationToken, $clinicLocationMarkup, $referenceMarkup);
 }
 
-echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1&v=site-icons-20261108-2">' . "\n";
+echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1&v=inpatient-sections-20261108-1">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/styles.css?v=service-reviews-restored-20261107-1">' . "\n";
 $mainClass = $isOutreach ? 'service-page service-page--outreach' : 'service-page service-page--adapted';
