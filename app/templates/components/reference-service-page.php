@@ -81,6 +81,28 @@ if ($isAlcoholTreatmentOverview) {
         return preg_replace_callback('~(<span\b(?=[^>]*\bclass="[^"]*\bhero__feature-description\b[^"]*")[^>]*>).*?(</span>)~si', static fn($descriptionMatch) => $descriptionMatch[1] . $referenceEscape($feature['description']) . $descriptionMatch[2], $item, 1) ?? $item;
     }, $referenceMarkup, 3) ?? $referenceMarkup;
 }
+if (!$isOutreach && !$isInpatient && !$isAlcoholTreatmentOverview) {
+    $clinicHeroFeatures = array(
+        array('icon' => 'icon ph ph-stethoscope', 'title' => 'ОСМОТР ВРАЧА', 'description' => 'перед выбором медицинской тактики'),
+        array('icon' => 'icon ph ph-clipboard-text', 'title' => 'ИНДИВИДУАЛЬНЫЙ ПЛАН', 'description' => 'с учётом состояния пациента'),
+        array('icon' => 'icon ph ph-arrow-right', 'title' => 'ПРОДОЛЖЕНИЕ ЛЕЧЕНИЯ', 'description' => 'следующий этап согласуют заранее'),
+    );
+    $referenceMarkup = preg_replace_callback('~<li\b(?=[^>]*\bclass="[^"]*\bhero__feature\b[^"]*")[^>]*>.*?</li>~si', static function ($match) use (&$clinicHeroFeatures, $referenceEscape) {
+        $feature = array_shift($clinicHeroFeatures);
+        if (!is_array($feature)) { return ''; }
+        $item = preg_replace_callback('~(<i\b[^>]*\bclass=")[^"]*("[^>]*>)~si', static fn($iconMatch) => $iconMatch[1] . $feature['icon'] . $iconMatch[2], $match[0], 1) ?? $match[0];
+        $item = preg_replace_callback('~(<strong\b(?=[^>]*\bclass="[^"]*\bhero__feature-title\b[^"]*")[^>]*>).*?(</strong>)~si', static fn($titleMatch) => $titleMatch[1] . $referenceEscape($feature['title']) . $titleMatch[2], $item, 1) ?? $item;
+        return preg_replace_callback('~(<span\b(?=[^>]*\bclass="[^"]*\bhero__feature-description\b[^"]*")[^>]*>).*?(</span>)~si', static fn($descriptionMatch) => $descriptionMatch[1] . $referenceEscape($feature['description']) . $descriptionMatch[2], $item, 1) ?? $item;
+    }, $referenceMarkup, 3) ?? $referenceMarkup;
+}
+if (!$isOutreach) {
+    $referenceMarkup = preg_replace_callback('~(<p\b(?=[^>]*\bclass="[^"]*\bdoctor-card__statement\b[^"]*")[^>]*>).*?(</p>)~si', static fn($match) => $match[1] . '«Каждый план лечения начинается с оценки состояния пациента»' . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
+    $referenceMarkup = preg_replace_callback('~<div\b(?=[^>]*\bclass="[^"]*\bdoctor-card__stat\b[^"]*")[^>]*>.*?</div>~si', static function ($match) {
+        if (stripos($match[0], 'выездов лично') === false) { return $match[0]; }
+        $stat = preg_replace('~<strong\b[^>]*>.*?</strong>~si', '<strong>ПЛАН</strong>', $match[0], 1) ?? $match[0];
+        return preg_replace('~<span\b[^>]*>.*?</span>~si', '<span>лечения пациента</span>', $stat, 1) ?? $stat;
+    }, $referenceMarkup) ?? $referenceMarkup;
+}
 $priceItems = is_array($serviceContent['prices'] ?? null) ? array_values($serviceContent['prices']) : array();
 $heroPrice = is_scalar($serviceContent['hero_price'] ?? null) ? trim((string) $serviceContent['hero_price']) : '';
 $faqItems = is_array($serviceContent['faq'] ?? null) ? array_slice(array_values($serviceContent['faq']), 0, 10) : array();
@@ -438,33 +460,7 @@ if (!empty($serviceContent['sections']) && is_array($serviceContent['sections'])
     }
 }
 
-$serviceSpecificInfoMarkup = $extraSections ?? '';
-if (!$isOutreach && !$isInpatient && !$isAlcoholTreatmentOverview) {
-    if ($serviceSpecificInfoMarkup === '') {
-        $infoSteps = array_values(array_filter(is_array($serviceContent['steps'] ?? null) ? $serviceContent['steps'] : array(), 'is_array'));
-        $infoCards = '';
-        foreach ($infoSteps as $stepIndex => $step) {
-            $infoTitle = is_scalar($step['title'] ?? null) ? trim((string) $step['title']) : '';
-            $infoCopy = is_scalar($step['text'] ?? null) ? trim((string) $step['text']) : '';
-            if ($infoTitle === '' && $infoCopy === '') { continue; }
-            $icon = array('ph-phone-incoming', 'ph-clipboard-text', 'ph-stethoscope', 'ph-shield-check', 'ph-list-checks', 'ph-arrow-right')[min($stepIndex, 5)];
-            $infoCards .= '<li class="service-content-section__card"><span class="service-content-section__icon"><i aria-hidden="true" class="icon ph ' . $referenceEscape($icon) . '"></i></span><span class="service-content-section__index">' . str_pad((string) ($stepIndex + 1), 2, '0', STR_PAD_LEFT) . '</span><span data-heading-level="3">' . $referenceEscape($infoTitle) . '</span><p>' . $referenceEscape($infoCopy) . '</p></li>';
-        }
-        if ($infoCards !== '') {
-            $infoIntro = $serviceLead !== '' ? $serviceLead : 'Порядок помощи определяется после обсуждения состояния и запроса пациента.';
-            $serviceSpecificInfoMarkup = '<section class="service-content-section"><div class="service-content-section__heading"><span class="service-content-section__eyebrow"><i aria-hidden="true" class="icon ph ph-notes"></i>Подробно об услуге</span><h2 class="service-page__title">Основные этапы помощи</h2><p class="service-content-section__intro">' . $referenceEscape($infoIntro) . '</p></div><ul class="service-content-section__grid">' . $infoCards . '</ul></section>';
-        }
-    }
-
-    if ($serviceSpecificInfoMarkup !== '') {
-        $referenceMarkup = preg_replace(
-            '~(<section\b(?=[^>]*\bclass="[^"]*\bservice-field-rich\b[^"]*")[^>]*>)~si',
-            $serviceSpecificInfoMarkup . '$1',
-            $referenceMarkup,
-            1
-        ) ?? $referenceMarkup;
-    }
-}
+$serviceSpecificInfoMarkup = '';
 
 $relatedItems = array();
 $relatedMarkup = '';
@@ -550,6 +546,10 @@ if (!$isReferenceOutreach) {
 }
 
 [$referenceMarkup, $unusedCasesMarkup] = $extractSectionByClass($referenceMarkup, 'cases', '');
+
+if (!$isOutreach) {
+    [$referenceMarkup, $unusedClinicStatisticsMarkup] = $extractSectionByClass($referenceMarkup, 'stats', '');
+}
 
 $statisticsFile = $referenceRoot . '/app/data/outreach_reference.json';
 $statisticsData = is_file($statisticsFile) ? json_decode((string) file_get_contents($statisticsFile), true) : array();
@@ -655,7 +655,7 @@ if ($locationKey !== 'ivanovo' && preg_match('~<ul\b[^>]*class="geography__citie
     $referenceMarkup = preg_replace('~<div\b[^>]*class="[^"]*\bservice-field-rich__districts-note\b[^"]*">.*?</div>~si', $districtNote, $referenceMarkup, 1) ?? $referenceMarkup;
 }
 
-if ($isInpatient || $isAlcoholTreatmentOverview) {
+if (!$isOutreach) {
     $careTitle = '';
     $careIntro = '';
     $careSubheading = '';
@@ -670,7 +670,7 @@ if ($isInpatient || $isAlcoholTreatmentOverview) {
     $pathImage = '/assets/images/clinic-care-generated/alcohol-inpatient-stages-photo.webp';
     $pathImageAlt = 'Врач обсуждает план лечения с пациентом в стационаре';
     $pathImageCaption = 'Обсуждение медицинского плана в стационаре';
-    $relatedTitle = 'Что почитать и обсудить дальше';
+    $relatedTitle = 'Связанные услуги клиники';
     $relatedLinks = array();
 
     if ($isAlcoholTreatmentOverview) {
@@ -707,7 +707,7 @@ if ($isInpatient || $isAlcoholTreatmentOverview) {
             array('/uslugi/reabilitaciya/alkogolizm/', 'Реабилитация при алкогольной зависимости', 'Продолжение работы после медицинского этапа.'),
             array('/uslugi/kodirovanie-ot-alkogolya/', 'Кодирование от алкоголя', 'Отдельная процедура, которую обсуждают после консультации.'),
         );
-    } elseif (str_starts_with($serviceSlug, 'lechenie-alkogolizma/')) {
+    } elseif ($isInpatient && str_starts_with($serviceSlug, 'lechenie-alkogolizma/')) {
         $careTitle = 'Что происходит в стационаре при лечении алкоголизма в ' . $locationPrepositional;
         $careIntro = 'Стационарный этап предполагает круглосуточное медицинское наблюдение. Врач назначает терапию после оценки состояния и повторно обсуждает план по мере изменения самочувствия.';
         $careSubheading = 'До поступления сообщите врачу';
@@ -740,7 +740,7 @@ if ($isInpatient || $isAlcoholTreatmentOverview) {
             array('/uslugi/lechenie-alkogolizma/ambulatorno/', 'Амбулаторный этап', 'Консультации и наблюдение после выписки.'),
             array('/uslugi/reabilitaciya/alkogolizm/', 'Реабилитация', 'Дальнейшая поддержка после медицинского этапа.'),
         );
-    } elseif (str_starts_with($serviceSlug, 'snyatie-lomki/')) {
+    } elseif ($isInpatient && str_starts_with($serviceSlug, 'snyatie-lomki/')) {
         $careTitle = 'Что происходит при снятии ломки в стационаре в ' . $locationPrepositional;
         $careIntro = 'Симптомы наркотической отмены оценивает врач. В стационаре состояние наблюдают круглосуточно, а назначения корректируют по самочувствию и реакции пациента.';
         $careSubheading = 'Какие сведения подготовить';
@@ -773,7 +773,7 @@ if ($isInpatient || $isAlcoholTreatmentOverview) {
             array('/uslugi/lechenie-narkomanii/ambulatorno/', 'Амбулаторное лечение', 'Консультации и наблюдение после стационарного этапа.'),
             array('/uslugi/reabilitaciya/narkomaniya/', 'Реабилитация', 'Поддержка на следующем этапе лечения.'),
         );
-    } else {
+    } elseif ($isInpatient) {
         $careTitle = 'Что происходит при лечении наркомании в стационаре в ' . $locationPrepositional;
         $careIntro = 'Стационар помогает организовать круглосуточное наблюдение, когда врачу важно оценивать физическое и психическое состояние, сон и поведение пациента.';
         $careSubheading = 'Что сообщить при поступлении';
@@ -806,14 +806,93 @@ if ($isInpatient || $isAlcoholTreatmentOverview) {
             array('/uslugi/lechenie-narkomanii/ambulatorno/', 'Амбулаторный этап', 'Продолжение консультаций и наблюдения после выписки.'),
             array('/uslugi/reabilitaciya/narkomaniya/', 'Реабилитация', 'Поддержка после медицинского этапа.'),
         );
+    } else {
+        $category = is_scalar($serviceContent['category'] ?? null) ? (string) $serviceContent['category'] : '';
+        if ($category === 'rehabilitation') {
+            $careTitle = 'Что согласовать до начала программы «' . $serviceName . '» в ' . $locationPrepositional;
+        } elseif ($category === 'medication_dependence') {
+            $careTitle = 'Что оценит врач при услуге «' . $serviceName . '» в ' . $locationPrepositional;
+        } elseif ($category === 'withdrawal' || str_starts_with($serviceSlug, 'snyatie-lomki/')) {
+            $careTitle = 'Как врач оценивает состояние при услуге «' . $serviceName . '» в ' . $locationPrepositional;
+        } elseif ($category === 'alcohol_treatment' || str_contains($serviceSlug, 'kodirovanie')) {
+            $careTitle = 'Что врач учитывает перед услугой «' . $serviceName . '» в ' . $locationPrepositional;
+        } else {
+            $careTitle = 'Как подбирают медицинскую помощь при услуге «' . $serviceName . '» в ' . $locationPrepositional;
+        }
+        $careIntro = $serviceLead !== ''
+            ? $serviceLead
+            : 'Содержание помощи и условия её проведения врач определяет после оценки состояния пациента и обсуждения запроса.';
+        $careSubheading = '';
+        $careParagraphs = array();
+        $careFacts = array();
+        $careContext = is_scalar($serviceContent['related_intro'] ?? null) ? trim((string) $serviceContent['related_intro']) : '';
+        if ($careContext !== '' && $careContext !== $careIntro) { $careParagraphs[] = $careContext; }
+
+        $pathTitle = is_scalar($serviceContent['steps_title'] ?? null) ? trim((string) $serviceContent['steps_title']) : '';
+        if ($pathTitle === '' || preg_match('~вызвать врача|на дому|домашн~ui', $pathTitle) === 1) {
+            $pathTitle = 'Как устроена услуга «' . $serviceName . '» в ' . $locationPrepositional;
+        }
+        $pathIntro = '';
+        $pathParagraphs = array();
+        foreach (array_slice(array_values(array_filter(is_array($serviceContent['steps'] ?? null) ? $serviceContent['steps'] : array(), 'is_array')), 0, 6) as $step) {
+            $stepTitle = is_scalar($step['title'] ?? null) ? trim((string) $step['title']) : '';
+            $stepCopy = is_scalar($step['text'] ?? null) ? trim((string) $step['text']) : '';
+            if ($stepTitle !== '' && $stepCopy !== '') { $pathParagraphs[] = array($stepTitle, $stepCopy); }
+        }
+
+        if (str_starts_with($serviceSlug, 'snyatie-lomki/') || str_contains($serviceSlug, 'detoksikaciya')) {
+            $careImage = '/assets/images/clinic-care-generated/withdrawal-observation-3d.webp';
+            $careImageAlt = 'Стилизованная 3D-иллюстрация кабинета медицинского наблюдения';
+            $careImageCaption = 'Оценка состояния перед выбором формата помощи';
+            $pathImage = '/assets/images/clinic-care-generated/withdrawal-stages-photo.webp';
+            $pathImageAlt = 'Врач-мужчина обсуждает медицинскую помощь с пациентом-мужчиной';
+            $pathImageCaption = 'Обсуждение последовательности медицинской помощи';
+        } elseif ($category === 'alcohol_treatment' || str_contains($serviceSlug, 'kodirovanie')) {
+            $careImage = '/assets/images/clinic-care-generated/alcohol-consultation-3d.webp';
+            $careImageAlt = 'Стилизованная 3D-иллюстрация консультации врача и пациента';
+            $careImageCaption = 'Разбор запроса и медицинских ограничений';
+            $pathImage = '/assets/images/clinic-care-generated/alcohol-treatment-stages-photo.webp';
+            $pathImageAlt = 'Врач-мужчина обсуждает лечение с пациентом-мужчиной';
+            $pathImageCaption = 'Обсуждение этапов и дальнейшего наблюдения';
+        } else {
+            $careImage = '/assets/images/clinic-care-generated/addiction-clinic-consultation-3d.webp';
+            $careImageAlt = 'Стилизованная 3D-иллюстрация консультации врача и пациента';
+            $careImageCaption = 'Обсуждение индивидуального плана помощи';
+            $pathImage = '/assets/images/clinic-care-generated/addiction-clinic-treatment-photo.webp';
+            $pathImageAlt = 'Врач-мужчина консультирует пациента-мужчину в клинике';
+            $pathImageCaption = 'Врач уточняет детали плана лечения';
+        }
+    }
+
+    // Pull related links from this service's data, then require an actual, non-outreach service route.
+    $relatedTitle = 'Связанные услуги клиники';
+    $relatedLinks = array();
+    $serviceRelatedItems = is_array($serviceContent['related'] ?? null) ? $serviceContent['related'] : array();
+    $validServiceRoutes = is_array($servicePageCatalog ?? null) ? $servicePageCatalog : array();
+    foreach ($serviceRelatedItems as $relatedItem) {
+        if (!is_array($relatedItem)) { continue; }
+        $url = is_string($relatedItem['url'] ?? null) ? trim($relatedItem['url']) : '';
+        if ($url === '' || $url === ($currentRoute ?? '') || !isset($validServiceRoutes[$url])
+            || !empty($validServiceRoutes[$url]['is_outreach']) || ($relatedItem['category'] ?? '') === 'outreach') {
+            continue;
+        }
+        $relatedLinks[] = array(
+            $url,
+            is_scalar($relatedItem['title'] ?? null) ? trim((string) $relatedItem['title']) : (string) ($validServiceRoutes[$url]['service_name'] ?? ''),
+            is_scalar($relatedItem['description'] ?? null) ? trim((string) $relatedItem['description']) : '',
+        );
+        if (count($relatedLinks) >= 4) { break; }
     }
 
     $careInfoTitle = '<h2 class="service-page__title" id="service-clinic-care-title">' . $highlightLocation($careTitle) . '</h2>';
-    $careFactsMarkup = '<ul class="clinic-care-overview__facts">';
-    foreach ($careFacts as $careFact) {
-        $careFactsMarkup .= '<li><strong>' . $referenceEscape($careFact[0]) . '</strong><span>' . $referenceEscape($careFact[1]) . '</span></li>';
+    $careFactsMarkup = '';
+    if ($careFacts) {
+        $careFactsMarkup = '<ul class="clinic-care-overview__facts">';
+        foreach ($careFacts as $careFact) {
+            $careFactsMarkup .= '<li><strong>' . $referenceEscape($careFact[0]) . '</strong><span>' . $referenceEscape($careFact[1]) . '</span></li>';
+        }
+        $careFactsMarkup .= '</ul>';
     }
-    $careFactsMarkup .= '</ul>';
     $careParagraphMarkup = '';
     foreach ($careParagraphs as $careParagraph) {
         $careParagraphMarkup .= '<p>' . $referenceEscape($careParagraph) . '</p>';
@@ -824,7 +903,8 @@ if ($isInpatient || $isAlcoholTreatmentOverview) {
         . '<span class="clinic-care-overview__eyebrow">' . ($isInpatient ? 'СТАЦИОНАРНЫЙ ЭТАП' : 'ЛЕЧЕНИЕ В КЛИНИКЕ') . '</span>'
         . $careInfoTitle
         . '<p class="clinic-care-overview__lead">' . $referenceEscape($careIntro) . '</p>'
-        . '<div class="clinic-care-overview__body">' . $careParagraphMarkup . '<span class="clinic-care-overview__subheading" data-heading-level="3">' . $referenceEscape($careSubheading) . '</span>'
+        . '<div class="clinic-care-overview__body">' . $careParagraphMarkup
+        . ($careSubheading !== '' ? '<span class="clinic-care-overview__subheading" data-heading-level="3">' . $referenceEscape($careSubheading) . '</span>' : '')
         . $careFactsMarkup . '</div></div>'
         . '<figure class="clinic-care-overview__figure"><img src="' . $referenceEscape($careImagePath) . '" alt="' . $referenceEscape($careImageAlt) . '" width="1280" height="960" loading="lazy" decoding="async"><figcaption>' . $referenceEscape($careImageCaption) . '</figcaption></figure></div>'
         . '</section>';
@@ -838,12 +918,14 @@ if ($isInpatient || $isAlcoholTreatmentOverview) {
     $relatedMarkup = '<nav class="clinic-care-path__related" aria-label="Связанные этапы лечения"><span class="clinic-care-path__related-title" data-heading-level="3">' . $referenceEscape($relatedTitle) . '</span><ul>';
     foreach ($relatedLinks as $relatedLink) {
         $url = is_string($relatedLink[0] ?? null) ? $relatedLink[0] : '';
-        if ($url === '' || preg_match('~\A/(?!/)[^\s<>"\']*\z~u', $url) !== 1) { continue; }
+        if ($url === '' || !isset($validServiceRoutes[$url]) || !empty($validServiceRoutes[$url]['is_outreach'])
+            || preg_match('~\A/uslugi/(?!/)[^\s<>"\']*\z~u', $url) !== 1) { continue; }
         $relatedMarkup .= '<li><a href="' . $referenceEscape($url) . '"><span class="clinic-care-path__link-name">' . $referenceEscape($relatedLink[1] ?? '') . '</span><span class="clinic-care-path__link-description">' . $referenceEscape($relatedLink[2] ?? '') . '</span><i class="icon ph ph-arrow-up-right" aria-hidden="true"></i></a></li>';
     }
     $relatedMarkup .= '</ul></nav>';
     $pathImageMarkup = '<figure class="clinic-care-path__figure"><img src="' . $referenceEscape($pathImage) . '" alt="' . $referenceEscape($pathImageAlt) . '" width="1280" height="960" loading="lazy" decoding="async"><figcaption>' . $referenceEscape($pathImageCaption) . '</figcaption></figure>';
-    $pathInfoMarkup = '<section aria-labelledby="service-clinic-path-title" class="clinic-care-path"><header class="clinic-care-path__header"><span class="clinic-care-overview__eyebrow">ПОРЯДОК ПОМОЩИ</span><h2 class="service-page__title" id="service-clinic-path-title">' . $highlightLocation($pathTitle) . '</h2><p>' . $referenceEscape($pathIntro) . '</p></header><div class="clinic-care-path__layout">'
+    $pathInfoMarkup = '<section aria-labelledby="service-clinic-path-title" class="clinic-care-path"><header class="clinic-care-path__header"><span class="clinic-care-overview__eyebrow">ПОРЯДОК ПОМОЩИ</span><h2 class="service-page__title" id="service-clinic-path-title">' . $highlightLocation($pathTitle) . '</h2>'
+        . ($pathIntro !== '' ? '<p>' . $referenceEscape($pathIntro) . '</p>' : '') . '</header><div class="clinic-care-path__layout">'
         . '<div class="clinic-care-path__content">' . $pathStepsMarkup . $relatedMarkup . '</div>'
         . $pathImageMarkup . '</div></section>';
 
@@ -857,9 +939,9 @@ if ($clinicLocationMarkup !== '') {
     $referenceMarkup = str_replace($clinicLocationToken, $clinicLocationMarkup, $referenceMarkup);
 }
 
-echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1&v=clinic-care-blocks-20261108-2">' . "\n";
+echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1&v=clinic-care-blocks-20261108-2&v=global-h2-20261109-1">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css">' . "\n";
-echo '<link rel="stylesheet" href="/assets/outreach-reference/styles.css?v=service-reviews-restored-20261107-1">' . "\n";
+echo '<link rel="stylesheet" href="/assets/outreach-reference/styles.css?v=service-reviews-restored-20261107-1&v=global-h2-20261109-1">' . "\n";
 $mainClass = $isOutreach ? 'service-page service-page--outreach' : 'service-page service-page--adapted';
 echo '<main id="content" class="' . $referenceEscape($mainClass) . '">' . "\n" . $referenceMarkup . "\n</main>\n";
 echo "\n<script type=\"module\" src=\"/assets/js/modules/service-outreach-rich.js?v=reference-service-copy-20261106-1\"></script>\n";

@@ -168,3 +168,6 @@ body.lightbox-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+h2 { text-transform: uppercase !important; }
+h2 .title-accent { color: var(--color-accent, #e7061a) !important; }

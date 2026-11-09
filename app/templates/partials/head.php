@@ -9,8 +9,11 @@ $headEscape = static function ($value): string {
 $headPath = parse_url((string) ($page['canonical'] ?? ''), PHP_URL_PATH);
 $headIsServiceRoute = is_string($headPath) && str_starts_with($headPath, '/uslugi/');
 $headStylesheet = is_scalar($page['stylesheet_href'] ?? null) ? (string) $page['stylesheet_href'] : '';
-if ($headIsServiceRoute && $headStylesheet !== '') {
-    $headStylesheet .= (str_contains($headStylesheet, '?') ? '&' : '?') . 'v=site-icons-20261108-2';
+if ($headStylesheet !== '') {
+    $headStylesheet .= (str_contains($headStylesheet, '?') ? '&' : '?') . 'v=global-h2-20261109-1';
+    if ($headIsServiceRoute) {
+        $headStylesheet .= '&v=site-icons-20261108-2';
+    }
 }
 ?>
     <meta charset="utf-8">

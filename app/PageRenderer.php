@@ -6,6 +6,7 @@ final class PageRenderer
 {
     private $root;
     private $pages;
+    private $servicePageCatalog = array();
 
     public function __construct(string $root)
     {
@@ -22,6 +23,35 @@ final class PageRenderer
         }
 
         $this->pages = $pages;
+
+        $contentRoot = $this->root . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR
+            . 'data' . DIRECTORY_SEPARATOR . 'service_pages' . DIRECTORY_SEPARATOR;
+        $contentCache = array();
+        foreach ($this->pages as $route => $record) {
+            if (!is_array($record) || ($record['template_key'] ?? null) !== 'service') {
+                continue;
+            }
+            $contentFile = $record['content_file'] ?? '';
+            $contentLocation = $record['content_location'] ?? '';
+            if (!is_string($contentFile) || !is_string($contentLocation)) {
+                continue;
+            }
+            if (!array_key_exists($contentFile, $contentCache)) {
+                $contentJson = @file_get_contents($contentRoot . $contentFile);
+                $contentCache[$contentFile] = $contentJson === false ? array() : json_decode($contentJson, true);
+            }
+            $locationContent = is_array($contentCache[$contentFile])
+                ? ($contentCache[$contentFile][$contentLocation] ?? null)
+                : null;
+            if (!is_array($locationContent)) {
+                continue;
+            }
+            $this->servicePageCatalog[$route] = array(
+                'is_outreach' => !empty($locationContent['is_outreach']),
+                'category' => is_scalar($locationContent['category'] ?? null) ? (string) $locationContent['category'] : '',
+                'service_name' => is_scalar($locationContent['service_name'] ?? null) ? (string) $locationContent['service_name'] : '',
+            );
+        }
     }
 
     public function render(string $requestPath)
@@ -128,8 +158,42 @@ final class PageRenderer
             throw new RuntimeException('JSON-LD data is missing.');
         }
 
+        $currentRoute = $requestPath;
+        $servicePageCatalog = $this->servicePageCatalog;
+        ob_start();
         require $this->root . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR
             . 'templates' . DIRECTORY_SEPARATOR . 'layout.php';
+        $renderedHtml = ob_get_clean();
+        echo $this->normalizeH2Headings(is_string($renderedHtml) ? $renderedHtml : '');
+    }
+
+    private function normalizeH2Headings(string $html): string
+    {
+        $normalized = preg_replace_callback('~(<h2\b[^>]*>)(.*?)(</h2>)~si', static function ($match) {
+            $inner = $match[2];
+            if (preg_match('~class\s*=\s*["\'][^"\']*\btitle-accent\b~i', $inner) === 1) {
+                return $match[0];
+            }
+
+            if (preg_match_all('~[^<>]+~u', $inner, $textNodes, PREG_OFFSET_CAPTURE) < 1) {
+                return $match[0];
+            }
+            for ($index = count($textNodes[0]) - 1; $index >= 0; $index--) {
+                $textNode = $textNodes[0][$index][0];
+                $offset = $textNodes[0][$index][1];
+                if (preg_match('~\S~u', $textNode) !== 1
+                    || preg_match('~\A(.*?)(\S+)(\s*)\z~us', $textNode, $wordParts) !== 1) {
+                    continue;
+                }
+                $replacement = $wordParts[1] . '<span class="title-accent">' . $wordParts[2] . '</span>' . $wordParts[3];
+                $inner = substr($inner, 0, $offset) . $replacement . substr($inner, $offset + strlen($textNode));
+                return $match[1] . $inner . $match[3];
+            }
+
+            return $match[0];
+        }, $html);
+
+        return is_string($normalized) ? $normalized : $html;
     }
 
     private function renderNotFound()
