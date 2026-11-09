@@ -12,7 +12,7 @@ $headStylesheet = is_scalar($page['stylesheet_href'] ?? null) ? (string) $page['
 if ($headStylesheet !== '') {
     $headStylesheet .= (str_contains($headStylesheet, '?') ? '&' : '?') . 'v=global-h2-20261109-1';
     if ($headIsServiceRoute) {
-        $headStylesheet .= '&v=site-icons-20261108-2';
+        $headStylesheet .= '&v=site-icons-20261108-2&v=clinic-slider-20261109-3';
     }
 }
 ?>

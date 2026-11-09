@@ -29,7 +29,7 @@
 .service-dispatch__urgent-icon { width: 1.4rem; height: 1.4rem; color: #e7061a; font-size: 1.4rem; }
 .service-dispatch__urgent p { margin: .35rem 0 0; }
 .service-dispatch__urgent a { color: inherit; font-weight: 700; }
-.service-dispatch__controls { position: absolute; top: 50%; right: 0; left: 0; z-index: 3; height: 0; pointer-events: none; }
+.service-dispatch__controls { position: absolute; top: 50%; right: 0; left: 0; z-index: 60; height: 0; pointer-events: auto; }
 .service-dispatch__arrow { position: absolute; top: 0; display: inline-flex; width: 3rem; height: 3rem; align-items: center; justify-content: center; padding: 0; border: 1px solid #b9d3de; border-radius: 50%; background: #fff; color: #20445a; font: inherit; cursor: pointer; pointer-events: auto; box-shadow: 0 .25rem .75rem rgba(23, 58, 81, .12); transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
 .service-dispatch__arrow[data-dispatch-prev] { left: 0; transform: translate(-50%, -50%); }
 .service-dispatch__arrow[data-dispatch-next] { right: 0; transform: translate(50%, -50%); }

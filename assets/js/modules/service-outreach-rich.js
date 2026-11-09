@@ -5,7 +5,7 @@ function initDispatchSliders() {
     const previous = carousel.querySelector("[data-dispatch-prev]");
     const next = carousel.querySelector("[data-dispatch-next]");
     const status = carousel.querySelector("[data-dispatch-status]");
-    if (slides.length < 2 || !controls || !previous || !next) return;
+    if (slides.length < 2 || !controls || !previous || !next || carousel.dataset.dispatchInitialized === "true") return;
 
     let current = 0;
     const show = (index) => {
@@ -17,8 +17,9 @@ function initDispatchSliders() {
       });
       if (status) status.textContent = `${current + 1} / ${slides.length}`;
     };
-    previous.addEventListener("click", () => show(current - 1));
-    next.addEventListener("click", () => show(current + 1));
+    carousel.dataset.dispatchInitialized = "true";
+    previous.addEventListener("click", (event) => { event.preventDefault(); show(current - 1); });
+    next.addEventListener("click", (event) => { event.preventDefault(); show(current + 1); });
     carousel.addEventListener("keydown", (event) => {
       if (event.key === "ArrowLeft") { event.preventDefault(); show(current - 1); }
       if (event.key === "ArrowRight") { event.preventDefault(); show(current + 1); }

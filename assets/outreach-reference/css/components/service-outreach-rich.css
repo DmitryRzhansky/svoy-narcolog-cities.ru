@@ -29,24 +29,13 @@
 .service-dispatch__urgent-icon { width: 1.4rem; height: 1.4rem; color: #e7061a; font-size: 1.4rem; }
 .service-dispatch__urgent p { margin: .35rem 0 0; }
 .service-dispatch__urgent a { color: inherit; font-weight: 700; }
-.service-dispatch__controls { position: absolute; top: 50%; right: 0; left: 0; z-index: 3; height: 0; pointer-events: none; }
+.service-dispatch__controls { position: absolute; top: 50%; right: 0; left: 0; z-index: 60; height: 0; pointer-events: auto; }
 .service-dispatch__arrow { position: absolute; top: 0; display: inline-flex; width: 3rem; height: 3rem; align-items: center; justify-content: center; padding: 0; border: 1px solid #b9d3de; border-radius: 50%; background: #fff; color: #20445a; font: inherit; cursor: pointer; pointer-events: auto; box-shadow: 0 .25rem .75rem rgba(23, 58, 81, .12); transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
 .service-dispatch__arrow[data-dispatch-prev] { left: 0; transform: translate(-50%, -50%); }
 .service-dispatch__arrow[data-dispatch-next] { right: 0; transform: translate(50%, -50%); }
 .service-dispatch__arrow[hidden] { display: none; }
 .service-dispatch__arrow .icon { width: 1.25rem; height: 1.25rem; font-size: 1.25rem; }
 .service-dispatch__arrow:hover { border-color: #287fa5; background: #287fa5; color: #fff; }
-
-:is(.service-dispatch--inpatient, .service-dispatch--clinic) .service-dispatch__heading { align-items: start; }
-:is(.service-dispatch--inpatient, .service-dispatch--clinic) .service-dispatch__heading .service-page__title { text-align: left; }
-:is(.service-dispatch--inpatient, .service-dispatch--clinic) .service-dispatch__intro { max-width: 58rem; margin: .8rem 0 0; color: rgba(23, 58, 81, .78); line-height: 1.6; }
-:is(.service-dispatch--inpatient, .service-dispatch--clinic) .service-dispatch__slides { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
-:is(.service-dispatch--inpatient, .service-dispatch--clinic) .service-dispatch__slide { min-height: 0; border: 1px solid #cbdfe7; background: linear-gradient(145deg, #fff 0%, #f3f9fb 100%); }
-:is(.service-dispatch--inpatient, .service-dispatch--clinic) .service-dispatch__slide::after { display: none; }
-:is(.service-dispatch--inpatient, .service-dispatch--clinic) .service-dispatch__slide-content { width: auto; padding: clamp(1.2rem, 2.4vw, 2rem); }
-:is(.service-dispatch--inpatient, .service-dispatch--clinic) .service-dispatch__number { margin-bottom: .8rem; }
-:is(.service-dispatch--inpatient, .service-dispatch--clinic) .service-dispatch__slide-title { font-size: clamp(1.2rem, 2.1vw, 1.6rem); }
-:is(.service-dispatch--inpatient, .service-dispatch--clinic) .service-dispatch__slide-content > p:last-child { max-width: 42rem; margin-bottom: 0; line-height: 1.6; }
 
 .service-field-rich { width: min(calc(100% - .75rem), 90rem); margin: var(--section-space) auto; padding: clamp(1.1rem, 2.4vw, 2.4rem); border-radius: 1.75rem; background: #eff7fa; color: var(--color-text); }
 .service-field-rich__header { margin-bottom: 1.4rem; }
@@ -132,6 +121,4 @@
   .service-dispatch__arrow { width: 2.5rem; height: 2.5rem; }
   .service-dispatch__arrow .icon { width: 1.1rem; height: 1.1rem; font-size: 1.1rem; }
   .service-dispatch__details { font-size: .95rem; }
-  :is(.service-dispatch--inpatient, .service-dispatch--clinic) .service-dispatch__slides { grid-template-columns: minmax(0, 1fr); }
-  :is(.service-dispatch--inpatient, .service-dispatch--clinic) .service-dispatch__slide-content { padding: 1.15rem; }
 }
