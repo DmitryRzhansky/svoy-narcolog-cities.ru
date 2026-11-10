@@ -1,0 +1,104 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://svoy-narcolog.ru/uslugi/drugie-zavisimosti/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://svoy-narcolog.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Услуги",
+          "item": "https://svoy-narcolog.ru/uslugi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Лечение химических зависимостей",
+          "item": "https://svoy-narcolog.ru/uslugi/drugie-zavisimosti/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://svoy-narcolog.ru/uslugi/drugie-zavisimosti/#webpage",
+      "url": "https://svoy-narcolog.ru/uslugi/drugie-zavisimosti/",
+      "name": "Лечение химических зависимостей в Иванове | Свой нарколог",
+      "description": "В Иванове: консультация по токсикомании и лекарственной зависимости — 4 000 ₽. Врач определит формат помощи после оценки состояния.",
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@id": "https://svoy-narcolog.ru/#website"
+      },
+      "about": {
+        "@id": "https://svoy-narcolog.ru/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://svoy-narcolog.ru/uslugi/drugie-zavisimosti/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://svoy-narcolog.ru/uslugi/drugie-zavisimosti/#service-list"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://svoy-narcolog.ru/uslugi/drugie-zavisimosti/#service-list",
+      "name": "Лечение химических зависимостей в Иванове",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Лечение токсикомании",
+          "url": "https://svoy-narcolog.ru/uslugi/drugie-zavisimosti/toksikomaniya/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Лечение лекарственной зависимости",
+          "url": "https://svoy-narcolog.ru/uslugi/drugie-zavisimosti/lekarstvennaya/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Зависимость от бензодиазепинов",
+          "url": "https://svoy-narcolog.ru/uslugi/drugie-zavisimosti/lekarstvennaya/benzodiazepiny/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Зависимость от феназепама",
+          "url": "https://svoy-narcolog.ru/uslugi/drugie-zavisimosti/lekarstvennaya/fenazepam/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Зависимость от габапентина",
+          "url": "https://svoy-narcolog.ru/uslugi/drugie-zavisimosti/lekarstvennaya/gabapentin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Зависимость от кодеина",
+          "url": "https://svoy-narcolog.ru/uslugi/drugie-zavisimosti/lekarstvennaya/kodein/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Зависимость от прегабалина",
+          "url": "https://svoy-narcolog.ru/uslugi/drugie-zavisimosti/lekarstvennaya/pregabalin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Зависимость от трамадола",
+          "url": "https://svoy-narcolog.ru/uslugi/drugie-zavisimosti/lekarstvennaya/tramadol/"
+        }
+      ]
+    }
+  ]
+}

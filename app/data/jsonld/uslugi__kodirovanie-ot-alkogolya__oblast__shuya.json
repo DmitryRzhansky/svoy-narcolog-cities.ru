@@ -131,8 +131,8 @@
       "@type": "WebPage",
       "@id": "https://svoy-narcolog.ru/uslugi/kodirovanie-ot-alkogolya/oblast/shuya/#webpage",
       "url": "https://svoy-narcolog.ru/uslugi/kodirovanie-ot-alkogolya/oblast/shuya/",
-      "name": "Кодирование от алкоголя в Шуе — от 6 000 ₽ — Свой нарколог",
-      "description": "Кодирование при алкогольной зависимости в Шуе. Врач-нарколог на дом или приём в клинике. Конфиденциально, стоимость от 6 000 ₽.",
+      "name": "Кодирование от алкоголизма в Шуе — от 6 000 ₽",
+      "description": "Для жителей Шуи: метод кодирования подбирают после осмотра и консультации, с согласия пациента. Процедура не снимает запой и не заменяет наблюдение.",
       "inLanguage": "ru-RU",
       "isPartOf": {
         "@id": "https://svoy-narcolog.ru/#website"
@@ -161,7 +161,7 @@
       ],
       "@id": "https://svoy-narcolog.ru/uslugi/kodirovanie-ot-alkogolya/oblast/shuya/#service",
       "name": "Кодирование от алкоголя в городе Шуя",
-      "description": "Кодирование при алкогольной зависимости в Шуе. Врач-нарколог на дом или приём в клинике. Конфиденциально, стоимость от 6 000 ₽.",
+      "description": "Для жителей Шуи: метод кодирования подбирают после осмотра и консультации, с согласия пациента. Процедура не снимает запой и не заменяет наблюдение.",
       "url": "https://svoy-narcolog.ru/uslugi/kodirovanie-ot-alkogolya/oblast/shuya/",
       "serviceType": "Кодирование от алкоголя",
       "provider": {

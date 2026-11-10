@@ -22,6 +22,7 @@ $kapelnitsaChildSuffix = $kapelnitsaLocation['suffix'];
             <li class="hero__breadcrumbs-item"><a class="hero__breadcrumbs-link" href="/">Главная</a></li>
             <li class="hero__breadcrumbs-item"><a class="hero__breadcrumbs-link" href="/uslugi/">Услуги</a></li>
             <li class="hero__breadcrumbs-item"><?php if ($kapelnitsaIsCityPage): ?><a class="hero__breadcrumbs-link" href="/uslugi/kapelnitsa/">Капельница от алкоголя</a><?php else: ?><span class="hero__breadcrumbs-current">Капельница от алкоголя</span><?php endif; ?></li>
+            <?php if ($kapelnitsaIsCityPage): ?><li class="hero__breadcrumbs-item"><a class="hero__breadcrumbs-link" href="/uslugi/kapelnitsa/oblast/">Ивановская область</a></li><?php endif; ?>
             <?php if ($kapelnitsaIsCityPage): ?><li class="hero__breadcrumbs-item"><span class="hero__breadcrumbs-current"><?= htmlspecialchars($kapelnitsaLocation['nominative'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span></li><?php endif; ?>
           </ol>
         </nav>

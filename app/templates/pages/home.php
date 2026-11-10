@@ -715,6 +715,7 @@
                   <span class="service-card__dot"></span>
                   <span class="service-card__dot"></span>
                   <span class="service-card__dot"></span>
+                  <span class="service-card__dot"></span>
                 </span>
                 <span class="service-card__corner" aria-hidden="true">
                   <span class="icon icon--arrow-up"></span>
@@ -745,6 +746,7 @@
                 <span class="service-card__dots" aria-hidden="true">
                   <span class="service-card__dot service-card__dot--active"></span>
                   <span class="service-card__dot service-card__dot--active"></span>
+                  <span class="service-card__dot"></span>
                   <span class="service-card__dot"></span>
                   <span class="service-card__dot"></span>
                 </span>
@@ -779,6 +781,7 @@
                   <span class="service-card__dot service-card__dot--active"></span>
                   <span class="service-card__dot service-card__dot--active"></span>
                   <span class="service-card__dot"></span>
+                  <span class="service-card__dot"></span>
                 </span>
                 <span class="service-card__corner" aria-hidden="true">
                   <span class="icon icon--arrow-up"></span>
@@ -811,6 +814,7 @@
                   <span class="service-card__dot service-card__dot--active"></span>
                   <span class="service-card__dot service-card__dot--active"></span>
                   <span class="service-card__dot service-card__dot--active"></span>
+                  <span class="service-card__dot"></span>
                 </span>
                 <span class="service-card__corner" aria-hidden="true">
                   <span class="icon icon--arrow-up"></span>
@@ -818,6 +822,39 @@
                 <span class="service-card__body">
                   <span class="service-card__title">Кодирование от алкоголя</span>
                   <p class="service-card__text">Кодирование медикаментозными и психотерапевтическими методами, конфиденциально.</p>
+                  <span class="service-card__cta">Перейти</span>
+                </span>
+              </a>
+            </article>
+          </li>
+          <li>
+            <article class="service-card">
+              <a class="service-card__link" href="/uslugi/drugie-zavisimosti/">
+                <span class="service-card__media">
+                  <img
+                    class="service-card__image"
+                    src="assets/images/service-illustrations/drug.webp"
+                    alt=""
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="service-card__shade"></span>
+                </span>
+                <span class="service-card__dots" aria-hidden="true">
+                  <span class="service-card__dot service-card__dot--active"></span>
+                  <span class="service-card__dot service-card__dot--active"></span>
+                  <span class="service-card__dot service-card__dot--active"></span>
+                  <span class="service-card__dot service-card__dot--active"></span>
+                  <span class="service-card__dot service-card__dot--active"></span>
+                </span>
+                <span class="service-card__corner" aria-hidden="true">
+                  <span class="icon icon--arrow-up"></span>
+                </span>
+                <span class="service-card__body">
+                  <span class="service-card__title">Лечение химических зависимостей</span>
+                  <p class="service-card__text">Помощь при токсикомании и зависимости от лекарств.</p>
                   <span class="service-card__cta">Перейти</span>
                 </span>
               </a>

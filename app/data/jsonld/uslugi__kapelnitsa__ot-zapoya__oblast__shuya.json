@@ -131,8 +131,8 @@
       "@type": "WebPage",
       "@id": "https://svoy-narcolog.ru/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/#webpage",
       "url": "https://svoy-narcolog.ru/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/",
-      "name": "Капельница от запоя в Шуе — от 5 000 ₽ — Свой нарколог",
-      "description": "Капельница после запоя на дому в Шуе. Нарколог оценит состояние и проведёт инфузионную терапию по показаниям. Круглосуточно, от 5 000 ₽.",
+      "name": "Капельница от запоя в Шуе — от 5 000 ₽",
+      "description": "Для жителей Шуи: при запое врач оценивает состояние и решает, нужна ли капельница. Состав подбирают по показаниям; процедура не заменяет лечение зависимости.",
       "inLanguage": "ru-RU",
       "isPartOf": {
         "@id": "https://svoy-narcolog.ru/#website"
@@ -161,7 +161,7 @@
       ],
       "@id": "https://svoy-narcolog.ru/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/#service",
       "name": "Капельница от запоя в городе Шуя",
-      "description": "Капельница после запоя на дому в Шуе. Нарколог оценит состояние и проведёт инфузионную терапию по показаниям. Круглосуточно, от 5 000 ₽.",
+      "description": "Для жителей Шуи: при запое врач оценивает состояние и решает, нужна ли капельница. Состав подбирают по показаниям; процедура не заменяет лечение зависимости.",
       "url": "https://svoy-narcolog.ru/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/",
       "serviceType": "Капельница от запоя",
       "provider": {

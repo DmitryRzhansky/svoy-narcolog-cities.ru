@@ -25,7 +25,7 @@ $serviceCatalogEscape = static function ($value): string {
         <?php $groupId = 'service-catalog-group-' . (int) $groupIndex; ?>
         <?php $groupAnchor = ($group['category'] ?? '') === 'other_dependencies' ? 'other-dependencies' : ''; ?>
         <section class="service-catalog__group"<?= $groupAnchor !== '' ? ' id="' . $groupAnchor . '"' : '' ?> aria-labelledby="<?= $groupId ?>">
-          <span data-heading-level="3" class="service-catalog__group-title" id="<?= $groupId ?>"><?= $serviceCatalogEscape($group['title'] ?? '') ?></span>
+          <span data-heading-level="3" class="service-catalog__group-title" id="<?= $groupId ?>"><?php if (($group['category'] ?? '') === 'other_dependencies'): ?><a href="/uslugi/drugie-zavisimosti/"><?= $serviceCatalogEscape($group['title'] ?? '') ?></a><?php else: ?><?= $serviceCatalogEscape($group['title'] ?? '') ?><?php endif; ?></span>
           <ul class="service-catalog__list">
             <?php foreach ($group['services'] as $service): ?>
               <?php

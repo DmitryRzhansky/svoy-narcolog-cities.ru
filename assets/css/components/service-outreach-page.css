@@ -203,20 +203,34 @@
 .service-page--adapted > .hero .doctor-card { border: 1px solid rgba(255,255,255,.55); box-shadow: 0 1rem 2.5rem rgba(8,28,42,.2); }
 .service-page--adapted > .hero .doctor-card__statement {
   position: absolute;
-  z-index: 1;
-  top: 10%;
-  left: 0;
-  width: min(15rem, 52%);
+  z-index: 2;
+  top: 6rem;
+  right: -1rem;
+  left: auto;
+  width: min(16rem, 42%);
   margin: 0;
   padding: .9rem 1rem;
   border: 1px solid rgba(255,255,255,.55);
-  border-radius: 1rem 1rem 1rem .25rem;
+  border-radius: 2.4rem;
   background: rgba(255,255,255,.94);
   box-shadow: 0 .75rem 2rem rgba(8,28,42,.12);
   color: #173a51;
   font-size: .9rem;
   font-weight: 650;
   line-height: 1.45;
+  text-align: center;
+}
+.service-page--adapted > .hero .doctor-card__statement::after {
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: -.7rem;
+  width: 1rem;
+  height: .85rem;
+  border: 0;
+  background: rgba(255,255,255,.94);
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+  transform: translateY(-50%);
 }
 .service-page--adapted > .hero .doctor-card__stats { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: .5rem; margin-top: .85rem; }
 .service-page--adapted > .hero .doctor-card__stat {

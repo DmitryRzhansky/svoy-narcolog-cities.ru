@@ -43,17 +43,17 @@ $legacyService = $legacyServices[$legacyMatch[1]];
 $legacyCity = $legacyCities[$legacySuffix] ?? $legacyCities[''];
 $legacyAllServices = [
     'vyzov-narkologa' => ['title' => 'Вызов врача-нарколога', 'text' => 'Если нужна помощь по адресу, специалист сначала уточнит состояние пациента и возможность выезда.'],
-    'kapelnitsa-ot-zapoya' => ['title' => 'Капельница от запоя', 'text' => 'Необходимость инфузионной терапии и её состав врач определяет после осмотра.', 'url' => '/uslugi/kapelnitsa/ot-zapoya/'],
-    'kapelnitsa-ot-pohmelya' => ['title' => 'Капельница от похмелья', 'text' => 'Врач оценит состояние и определит, есть ли показания к инфузионной терапии.', 'url' => '/uslugi/kapelnitsa/ot-pokhmelya/'],
+    'kapelnitsa-ot-zapoya' => ['title' => 'Капельница от запоя', 'text' => 'Инфузионную терапию назначают после оценки состояния и медицинских показаний. Врач учитывает симптомы, сопутствующие заболевания и возможные риски.', 'url' => '/uslugi/kapelnitsa/ot-zapoya/' . $legacySuffix],
+    'kapelnitsa-ot-pohmelya' => ['title' => 'Капельница от похмелья', 'text' => 'Врач оценивает симптомы и решает, показана ли инфузионная терапия. Если состояние требует другого формата помощи, это обсуждают после осмотра.', 'url' => '/uslugi/kapelnitsa/ot-pokhmelya/' . $legacySuffix],
     'vyvod-iz-zapoya' => ['title' => 'Вывод из запоя', 'text' => 'Формат помощи при длительном употреблении зависит от самочувствия, сопутствующих заболеваний и риска осложнений.'],
     'kodirovanie-ot-alkogolya' => ['title' => 'Кодирование от алкоголя', 'text' => 'Метод и возможность кодирования обсуждаются с врачом после оценки состояния и предыдущего лечения.'],
 ];
 $legacyServiceRelations = [
-    'vyzov-narkologa' => 'В зависимости от состояния врач может предложить осмотр на дому, медицинскую помощь при запое или дальнейшее лечение алкогольной зависимости.',
-    'kapelnitsa-ot-zapoya' => 'После оценки состояния врач объяснит, достаточно ли помощи на дому, нужен ли вывод из запоя под наблюдением и когда можно обсуждать лечение зависимости.',
-    'kapelnitsa-ot-pohmelya' => 'При выраженном ухудшении состояния врач оценит риски и объяснит, безопасна ли помощь на дому или нужна неотложная помощь.',
-    'vyvod-iz-zapoya' => 'После стабилизации состояния можно обсудить дальнейшее лечение алкогольной зависимости, включая амбулаторную программу и кодирование при наличии показаний.',
-    'kodirovanie-ot-alkogolya' => 'Если требуется помощь до процедуры или после неё, врач может обсудить выезд, медицинскую помощь при запое и последовательное лечение зависимости.',
+    'vyzov-narkologa' => 'Врач сначала оценивает состояние, симптомы и возможные осложнения, затем объясняет подходящий формат помощи. После острого эпизода можно отдельно обсудить лечение зависимости и дальнейшее наблюдение.',
+    'kapelnitsa-ot-zapoya' => 'Капельница помогает решать отдельные медицинские задачи, но не заменяет оценку причин и последствий запоя. После осмотра врач объяснит, когда достаточно помощи на дому, а когда безопаснее стационар и последующее лечение.',
+    'kapelnitsa-ot-pohmelya' => 'Похмелье и состояние после длительного употребления требуют разной оценки. Если симптомы выражены или повторяются, врач проверит риски и подскажет, какие дальнейшие шаги уместны.',
+    'vyvod-iz-zapoya' => 'После стабилизации можно обсудить лечение алкогольной зависимости и поддержку, которая помогает снизить риск повторного запоя. Подходящий формат врач определяет с учётом состояния и согласия пациента.',
+    'kodirovanie-ot-alkogolya' => 'Кодирование — один из возможных этапов помощи, оно не заменяет лечение зависимости и поддержку после процедуры. Если требуется продолжить лечение, ниже собраны амбулаторные, стационарные и реабилитационные форматы.',
 ];
 $legacyRelatedTitle = [
     'vyzov-narkologa' => 'Наркологическая помощь в ' . $legacyCity['prep'],
@@ -99,6 +99,33 @@ $legacyTemplateMarkup = $legacyTemplateFile !== '' && is_file($legacyTemplateFil
 if (is_string($legacyTemplateMarkup)
     && preg_match('~<section\b(?=[^>]*\bclass="[^"]*\breviews\b[^"]*")[^>]*>.*?</section>~si', $legacyTemplateMarkup, $legacyReviewsMatch) === 1) {
     $serviceContent['reviews_markup'] = preg_replace('~((?:src|href)=")(?:(?:\.\./)+)assets/~i', '$1/assets/', $legacyReviewsMatch[0]) ?? $legacyReviewsMatch[0];
+}
+
+if ($legacyMatch[1] === 'kapelnitsa-ot-zapoya' && is_string($legacyTemplateMarkup)
+    && preg_match_all('~<table\b[^>]*class="[^"]*\bprices-table\b[^"]*"[^>]*>(.*?)</table>~si', $legacyTemplateMarkup, $dripPriceTables) > 0) {
+    $sourceDripPrices = [];
+    $dripPriceText = static function ($markup): string {
+        $text = html_entity_decode(strip_tags((string) $markup), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = str_replace("\xC2\xA0", ' ', $text);
+        return trim(preg_replace('/\s+/u', ' ', $text) ?? $text);
+    };
+    foreach ($dripPriceTables[1] as $dripPriceTable) {
+        if (preg_match_all('~<tr\b[^>]*>(.*?)</tr>~si', $dripPriceTable, $dripPriceRows) === false) { continue; }
+        foreach ($dripPriceRows[1] as $dripPriceRow) {
+            if (preg_match_all('~<t[dh]\b[^>]*>(.*?)</t[dh]>~si', $dripPriceRow, $dripPriceCells) < 3) { continue; }
+            $cells = array_map($dripPriceText, $dripPriceCells[1]);
+            $priceName = $cells[0] ?? '';
+            if (preg_match('/\A(?:Вывод из запоя \((?:стандартная|двойная) капельница\)|Вывод из запоя [—-] усиленная капельница)\z/iu', $priceName) !== 1) { continue; }
+            $priceDescription = $cells[1] ?? '';
+            $priceAmount = $cells[2] ?? '';
+            if ($priceAmount === '') { continue; }
+            $sourceDripPrices[] = ['name' => $priceName, 'price' => $priceAmount, 'description' => $priceDescription];
+        }
+    }
+    if ($sourceDripPrices) {
+        $serviceContent['prices_title'] = 'Стоимость капельницы от запоя в ' . $legacyCity['prep'];
+        $serviceContent['prices'] = $sourceDripPrices;
+    }
 }
 
 if ($legacyMatch[1] === 'kodirovanie-ot-alkogolya') {
@@ -328,12 +355,50 @@ foreach ($legacyAllServices as $slug => $item) {
     ];
 }
 
+if ($legacyMatch[1] === 'kodirovanie-ot-alkogolya') {
+    // Suppress legacy rich/SEO sections for these routes; core page content is retained.
+    $serviceContent['sections'] = [];
+
+    $relatedServices = [
+        [
+            'slug' => 'lechenie-alkogolizma',
+            'title' => 'Лечение алкоголизма',
+            'description' => 'Врач оценивает длительность употребления, самочувствие и сопутствующие заболевания. На консультации обсуждают, какие этапы нужны дальше: медицинское наблюдение, амбулаторное лечение или стационар.',
+        ],
+        [
+            'slug' => 'lechenie-alkogolizma__ambulatorno',
+            'title' => 'Амбулаторное лечение алкоголизма',
+            'description' => 'Если состояние позволяет обходиться без круглосуточного наблюдения, пациент приезжает на консультации и продолжает лечение амбулаторно. Врач согласует план встреч и оценивает изменения самочувствия.',
+        ],
+        [
+            'slug' => 'lechenie-alkogolizma__v-stacionare',
+            'title' => 'Лечение алкоголизма в стационаре',
+            'description' => 'Стационар рассматривают, если состояние или риск осложнений требуют круглосуточного наблюдения. Перед госпитализацией врач оценивает симптомы и сопутствующие заболевания, затем объясняет задачи лечения в палате.',
+        ],
+        [
+            'slug' => 'reabilitaciya__alkogolizm',
+            'title' => 'Реабилитация при алкоголизме',
+            'description' => 'После медицинской стабилизации можно обсудить программу реабилитации и поддержку в повседневной жизни. Содержание программы подбирают с учётом потребностей человека и согласованного плана лечения.',
+        ],
+    ];
+    $serviceContent['related'] = array_map(static function (array $item) use ($legacySuffix): array {
+        return [
+            'title' => $item['title'],
+            'url' => '/uslugi/' . str_replace('__', '/', $item['slug']) . '/' . $legacySuffix,
+            'slug' => $item['slug'],
+            'category' => 'alcohol_treatment',
+            'description' => $item['description'],
+        ];
+    }, $relatedServices);
+}
+
 $serviceEscape = static fn($value): string => htmlspecialchars(is_scalar($value) ? (string) $value : '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $serviceHrefIsSafe = static fn($value): bool => is_string($value) && preg_match('~\A/(?!/)[^\s<>"\']*\z~u', $value) === 1;
 $serviceBreadcrumbHrefIsSafe = static function ($value) use ($legacySuffix): bool {
     if (!is_string($value) || preg_match('~\A/(?!/)[^\s<>"\']*\z~u', $value) !== 1) { return false; }
-    if (preg_match('~^/uslugi/[^/]+/(.*)$~', $value, $match) !== 1) { return false; }
-    return $match[1] === $legacySuffix;
+    if (preg_match('~\A/uslugi/[^/]+/.+\z~u', $value) !== 1) { return false; }
+    if ($legacySuffix === '') { return !str_contains($value, '/oblast/'); }
+    return str_ends_with($value, $legacySuffix);
 };
 $serviceHeadingMarkup = static function ($value) use ($serviceEscape, $legacyCity): string {
     if (!is_scalar($value)) { return ''; }

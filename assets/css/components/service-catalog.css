@@ -43,6 +43,23 @@
   line-height: 1.3;
 }
 
+.service-catalog__group-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.service-catalog__group-title a:hover,
+.service-catalog__group-title a:focus-visible {
+  color: var(--color-primary, #e10613);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.service-catalog__group-title a:focus-visible {
+  outline: 2px solid var(--color-primary, #e10613);
+  outline-offset: 3px;
+}
+
 .service-catalog__list {
   display: grid;
   gap: 8px;

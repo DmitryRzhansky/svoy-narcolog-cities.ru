@@ -33,9 +33,9 @@
     "prices_title": "Стоимость лечения алкоголизма на дому в Иванове",
     "prices": [
       {
-        "name": "Выезд врача",
-        "price": "от 2 000 ₽",
-        "description": "Предварительная стоимость выезда; итоговые условия согласуют до приезда."
+        "name": "Выезд нарколога на дом",
+        "price": "1 500 ₽",
+        "description": "Срочный выезд нарколога на дом по Иванову и области — по прайс-листу клиники. Это стоимость приезда врача; осмотр, назначения, препараты и лечение обсуждают отдельно, до оказания услуг."
       },
       {
         "name": "Лечение алкоголизма на дому",
@@ -63,7 +63,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/"
       },
       {
         "author": "Сергей М.",
@@ -103,7 +103,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/"
       },
       {
         "author": "Олег Т.",
@@ -143,7 +143,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про лечение алкоголизма на дому в Иванове",
@@ -208,7 +208,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -262,7 +262,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -331,9 +331,9 @@
     "prices_title": "Стоимость лечения алкоголизма на дому в Шуе",
     "prices": [
       {
-        "name": "Выезд врача",
-        "price": "от 2 000 ₽",
-        "description": "Предварительная стоимость выезда; итоговые условия согласуют до приезда."
+        "name": "Выезд нарколога на дом",
+        "price": "1 500 ₽",
+        "description": "Срочный выезд нарколога на дом по Иванову и области — по прайс-листу клиники. Это стоимость приезда врача; осмотр, назначения, препараты и лечение обсуждают отдельно, до оказания услуг."
       },
       {
         "name": "Лечение алкоголизма на дому",
@@ -361,7 +361,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-shuya-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/shuya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/"
       },
       {
         "author": "Игорь В.",
@@ -401,7 +401,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-shuya-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/shuya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/"
       },
       {
         "author": "Костя Л.",
@@ -441,7 +441,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-shuya-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/shuya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про лечение алкоголизма на дому в Шуе",
@@ -506,7 +506,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/shuya/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -560,7 +560,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/shuya/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -629,9 +629,9 @@
     "prices_title": "Стоимость лечения алкоголизма на дому в Кинешме",
     "prices": [
       {
-        "name": "Выезд врача",
-        "price": "от 2 000 ₽",
-        "description": "Предварительная стоимость выезда; итоговые условия согласуют до приезда."
+        "name": "Выезд нарколога на дом",
+        "price": "1 500 ₽",
+        "description": "Срочный выезд нарколога на дом по Иванову и области — по прайс-листу клиники. Это стоимость приезда врача; осмотр, назначения, препараты и лечение обсуждают отдельно, до оказания услуг."
       },
       {
         "name": "Лечение алкоголизма на дому",
@@ -659,7 +659,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kineshma-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kineshma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kineshma/"
       },
       {
         "author": "Андрей Н.",
@@ -699,7 +699,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kineshma-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kineshma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kineshma/"
       },
       {
         "author": "Пётр А.",
@@ -739,7 +739,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kineshma-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kineshma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kineshma/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про лечение алкоголизма на дому в Кинешме",
@@ -804,7 +804,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/kineshma/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/kineshma/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -858,7 +858,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/kineshma/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/kineshma/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -927,9 +927,9 @@
     "prices_title": "Стоимость лечения алкоголизма на дому в Кохме",
     "prices": [
       {
-        "name": "Выезд врача",
-        "price": "от 2 000 ₽",
-        "description": "Предварительная стоимость выезда; итоговые условия согласуют до приезда."
+        "name": "Выезд нарколога на дом",
+        "price": "1 500 ₽",
+        "description": "Срочный выезд нарколога на дом по Иванову и области — по прайс-листу клиники. Это стоимость приезда врача; осмотр, назначения, препараты и лечение обсуждают отдельно, до оказания услуг."
       },
       {
         "name": "Лечение алкоголизма на дому",
@@ -957,7 +957,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kokhma-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kokhma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kokhma/"
       },
       {
         "author": "Леонид",
@@ -997,7 +997,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kokhma-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kokhma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kokhma/"
       },
       {
         "author": "Борис Г.",
@@ -1037,7 +1037,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kokhma-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kokhma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kokhma/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про лечение алкоголизма на дому в Кохме",
@@ -1102,7 +1102,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/kokhma/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/kokhma/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -1156,7 +1156,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/kokhma/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/kokhma/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -1225,9 +1225,9 @@
     "prices_title": "Стоимость лечения алкоголизма на дому в Фурманове",
     "prices": [
       {
-        "name": "Выезд врача",
-        "price": "от 2 000 ₽",
-        "description": "Предварительная стоимость выезда; итоговые условия согласуют до приезда."
+        "name": "Выезд нарколога на дом",
+        "price": "1 500 ₽",
+        "description": "Срочный выезд нарколога на дом по Иванову и области — по прайс-листу клиники. Это стоимость приезда врача; осмотр, назначения, препараты и лечение обсуждают отдельно, до оказания услуг."
       },
       {
         "name": "Лечение алкоголизма на дому",
@@ -1255,7 +1255,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-furmanov-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/furmanov/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/furmanov/"
       },
       {
         "author": "Алексей В.",
@@ -1295,7 +1295,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-furmanov-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/furmanov/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/furmanov/"
       },
       {
         "author": "Семён О.",
@@ -1335,7 +1335,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-furmanov-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/furmanov/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/furmanov/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про лечение алкоголизма на дому в Фурманове",
@@ -1400,7 +1400,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/furmanov/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/furmanov/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -1454,7 +1454,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/furmanov/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/furmanov/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -1523,9 +1523,9 @@
     "prices_title": "Стоимость лечения алкоголизма на дому в Приволжске",
     "prices": [
       {
-        "name": "Выезд врача",
-        "price": "от 2 000 ₽",
-        "description": "Предварительная стоимость выезда; итоговые условия согласуют до приезда."
+        "name": "Выезд нарколога на дом",
+        "price": "1 500 ₽",
+        "description": "Срочный выезд нарколога на дом по Иванову и области — по прайс-листу клиники. Это стоимость приезда врача; осмотр, назначения, препараты и лечение обсуждают отдельно, до оказания услуг."
       },
       {
         "name": "Лечение алкоголизма на дому",
@@ -1553,7 +1553,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-privolzhsk-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/privolzhsk/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/"
       },
       {
         "author": "Григорий",
@@ -1593,7 +1593,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-privolzhsk-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/privolzhsk/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/"
       },
       {
         "author": "Данил Р.",
@@ -1633,7 +1633,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-privolzhsk-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/privolzhsk/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про лечение алкоголизма на дому в Приволжске",
@@ -1698,7 +1698,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/privolzhsk/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -1752,7 +1752,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/privolzhsk/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -1821,9 +1821,9 @@
     "prices_title": "Стоимость лечения алкоголизма на дому в Ивановской области",
     "prices": [
       {
-        "name": "Выезд врача",
-        "price": "от 2 000 ₽",
-        "description": "Предварительная стоимость выезда; итоговые условия согласуют до приезда."
+        "name": "Выезд нарколога на дом",
+        "price": "1 500 ₽",
+        "description": "Срочный выезд нарколога на дом по Иванову и области — по прайс-листу клиники. Это стоимость приезда врача; осмотр, назначения, препараты и лечение обсуждают отдельно, до оказания услуг."
       },
       {
         "name": "Лечение алкоголизма на дому",
@@ -1851,7 +1851,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/"
       },
       {
         "author": "Сергей М.",
@@ -1891,7 +1891,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/"
       },
       {
         "author": "Олег Т.",
@@ -1931,7 +1931,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про лечение алкоголизма на дому в Ивановской области",
@@ -1996,7 +1996,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -2050,7 +2050,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."

@@ -283,7 +283,8 @@
   },
   {
     "category": "other_dependencies",
-    "title": "Другие зависимости",
+    "title": "Лечение химических зависимостей",
+    "url": "/uslugi/drugie-zavisimosti/",
     "services": [
       {
         "service_name": "Лечение токсикомании",

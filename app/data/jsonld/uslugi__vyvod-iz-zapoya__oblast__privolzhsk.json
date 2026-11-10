@@ -131,8 +131,8 @@
       "@type": "WebPage",
       "@id": "https://svoy-narcolog.ru/uslugi/vyvod-iz-zapoya/oblast/privolzhsk/#webpage",
       "url": "https://svoy-narcolog.ru/uslugi/vyvod-iz-zapoya/oblast/privolzhsk/",
-      "name": "Вывод из запоя в Приволжске — от 5 000 ₽ — Свой нарколог",
-      "description": "Вывод из запоя в Приволжске с участием врача-нарколога. Помощь на дому или в стационаре по состоянию. Круглосуточно, от 5 000 ₽.",
+      "name": "Вывод из запоя в Приволжске — от 5 000 ₽",
+      "description": "Для жителей Приволжска: при запое врач сначала оценивает состояние и только потом решает, хватит ли помощи дома. Выезд не означает, что лечение зависимости уже закончено.",
       "inLanguage": "ru-RU",
       "isPartOf": {
         "@id": "https://svoy-narcolog.ru/#website"
@@ -161,7 +161,7 @@
       ],
       "@id": "https://svoy-narcolog.ru/uslugi/vyvod-iz-zapoya/oblast/privolzhsk/#service",
       "name": "Вывод из запоя в городе Приволжск",
-      "description": "Вывод из запоя в Приволжске с участием врача-нарколога. Помощь на дому или в стационаре по состоянию. Круглосуточно, от 5 000 ₽.",
+      "description": "Для жителей Приволжска: при запое врач сначала оценивает состояние и только потом решает, хватит ли помощи дома. Выезд не означает, что лечение зависимости уже закончено.",
       "url": "https://svoy-narcolog.ru/uslugi/vyvod-iz-zapoya/oblast/privolzhsk/",
       "serviceType": "Вывод из запоя",
       "provider": {

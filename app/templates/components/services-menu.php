@@ -11,7 +11,7 @@ if (!defined('SITE_RENDERING')) { http_response_code(404); exit; }
         ['Лечение алкоголизма', 'lechenie-alkogolizma', 'stethoscope'],
         ['Снятие ломки', 'snyatie-lomki', 'aid'],
         ['Раскодирование', 'kodirovanie/raskodirovanie', 'shield'],
-        ['Другие зависимости', 'other-dependencies', 'hospital'],
+        ['Лечение химических зависимостей', 'other-dependencies', 'hospital'],
         ['Реабилитация', 'reabilitaciya', 'target'],
     ];
     $cities = [
@@ -31,7 +31,7 @@ if (!defined('SITE_RENDERING')) { http_response_code(404); exit; }
             <ul class="nav__mega-service-list">
               <?php foreach ($services as [$name, $slug, $icon]): ?>
                 <li>
-                  <?php $href = $slug === 'other-dependencies' ? '/uslugi/#other-dependencies' : '/uslugi/' . $slug . '/'; ?>
+                  <?php $href = $slug === 'other-dependencies' ? '/uslugi/drugie-zavisimosti/' : '/uslugi/' . $slug . '/'; ?>
                   <a class="nav__dropdown-link" href="<?= $escape($href) ?>">
                     <span class="icon icon--<?= $escape($icon) ?> nav__dropdown-icon" aria-hidden="true"></span>
                     <?= $escape($name) ?>
@@ -75,7 +75,7 @@ if (!defined('SITE_RENDERING')) { http_response_code(404); exit; }
                   <?php foreach ($services as [$name, $slug, $icon]): ?>
                     <li>
                       <?php $href = $slug === 'other-dependencies'
-                          ? '/uslugi/#other-dependencies'
+                          ? '/uslugi/drugie-zavisimosti/oblast/' . $citySlug . '/'
                           : ($slug === 'kapelnitsa'
                               ? '/uslugi/kapelnitsa/oblast/' . $citySlug . '/'
                               : '/uslugi/' . $slug . '/oblast/' . $citySlug . '/'); ?>

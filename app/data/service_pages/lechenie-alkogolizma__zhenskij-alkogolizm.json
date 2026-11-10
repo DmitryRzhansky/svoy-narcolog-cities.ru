@@ -41,19 +41,19 @@
     "prices_title": "Стоимость лечения женского алкоголизма в Иванове",
     "prices": [
       {
-        "name": "Консультация врача-нарколога",
-        "price": "3 500 ₽",
-        "description": "Консультацию и последующие услуги согласуют отдельно."
+        "name": "Очный приём психиатра-нарколога",
+        "price": "4 000 ₽",
+        "description": "Очный приём психиатра-нарколога с рекомендациями по лечению — по действующему прайс-листу клиники. Дальнейшие назначения и процедуры оплачиваются отдельно; их состав и стоимость согласуют до начала."
       },
       {
-        "name": "Пребывание в общей палате с лечением алкоголизма, 1 сутки",
-        "price": "от 8 500 ₽",
-        "description": "Категорию палаты и состав лечения уточните при согласовании."
+        "name": "Стационарное лечение алкоголизма: общая / комфорт / VIP",
+        "price": "7 500 / 10 000 / 15 000 ₽",
+        "description": "Прайс клиники: общая палата — 7 500 ₽, комфорт — 10 000 ₽, VIP — 15 000 ₽. Тарифы относятся к стационарному формату; состав медицинской помощи и дополнительные услуги согласуют до госпитализации."
       },
       {
         "name": "Лечение женского алкоголизма",
         "price": "По согласованию",
-        "description": "Итоговую стоимость и состав услуги уточняют до её оказания."
+        "description": "Отдельного фиксированного тарифа на лечение женского алкоголизма нет. После оценки врач обсуждает формат и необходимые услуги; пациентке сообщают состав лечения и итоговую цену до начала."
       }
     ],
     "stats": [],
@@ -76,7 +76,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/"
       },
       {
         "author": "Сергей М.",
@@ -116,7 +116,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/"
       },
       {
         "author": "Олег Т.",
@@ -156,7 +156,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про лечение женского алкоголизма в Иванове",
@@ -221,7 +221,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -275,7 +275,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -352,19 +352,19 @@
     "prices_title": "Стоимость лечения женского алкоголизма в Шуе",
     "prices": [
       {
-        "name": "Консультация врача-нарколога",
-        "price": "3 500 ₽",
-        "description": "Консультацию и последующие услуги согласуют отдельно."
+        "name": "Очный приём психиатра-нарколога",
+        "price": "4 000 ₽",
+        "description": "Очный приём психиатра-нарколога с рекомендациями по лечению — по действующему прайс-листу клиники. Дальнейшие назначения и процедуры оплачиваются отдельно; их состав и стоимость согласуют до начала."
       },
       {
-        "name": "Пребывание в общей палате с лечением алкоголизма, 1 сутки",
-        "price": "от 8 500 ₽",
-        "description": "Категорию палаты и состав лечения уточните при согласовании."
+        "name": "Стационарное лечение алкоголизма: общая / комфорт / VIP",
+        "price": "7 500 / 10 000 / 15 000 ₽",
+        "description": "Прайс клиники: общая палата — 7 500 ₽, комфорт — 10 000 ₽, VIP — 15 000 ₽. Тарифы относятся к стационарному формату; состав медицинской помощи и дополнительные услуги согласуют до госпитализации."
       },
       {
         "name": "Лечение женского алкоголизма",
         "price": "По согласованию",
-        "description": "Итоговую стоимость и состав услуги уточняют до её оказания."
+        "description": "Отдельного фиксированного тарифа на лечение женского алкоголизма нет. После оценки врач обсуждает формат и необходимые услуги; пациентке сообщают состав лечения и итоговую цену до начала."
       }
     ],
     "stats": [],
@@ -387,7 +387,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-shuya-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/shuya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/"
       },
       {
         "author": "Игорь В.",
@@ -427,7 +427,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-shuya-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/shuya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/"
       },
       {
         "author": "Костя Л.",
@@ -467,7 +467,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-shuya-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/shuya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про лечение женского алкоголизма в Шуе",
@@ -532,7 +532,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/shuya/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -586,7 +586,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/shuya/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -663,19 +663,19 @@
     "prices_title": "Стоимость лечения женского алкоголизма в Кинешме",
     "prices": [
       {
-        "name": "Консультация врача-нарколога",
-        "price": "3 500 ₽",
-        "description": "Консультацию и последующие услуги согласуют отдельно."
+        "name": "Очный приём психиатра-нарколога",
+        "price": "4 000 ₽",
+        "description": "Очный приём психиатра-нарколога с рекомендациями по лечению — по действующему прайс-листу клиники. Дальнейшие назначения и процедуры оплачиваются отдельно; их состав и стоимость согласуют до начала."
       },
       {
-        "name": "Пребывание в общей палате с лечением алкоголизма, 1 сутки",
-        "price": "от 8 500 ₽",
-        "description": "Категорию палаты и состав лечения уточните при согласовании."
+        "name": "Стационарное лечение алкоголизма: общая / комфорт / VIP",
+        "price": "7 500 / 10 000 / 15 000 ₽",
+        "description": "Прайс клиники: общая палата — 7 500 ₽, комфорт — 10 000 ₽, VIP — 15 000 ₽. Тарифы относятся к стационарному формату; состав медицинской помощи и дополнительные услуги согласуют до госпитализации."
       },
       {
         "name": "Лечение женского алкоголизма",
         "price": "По согласованию",
-        "description": "Итоговую стоимость и состав услуги уточняют до её оказания."
+        "description": "Отдельного фиксированного тарифа на лечение женского алкоголизма нет. После оценки врач обсуждает формат и необходимые услуги; пациентке сообщают состав лечения и итоговую цену до начала."
       }
     ],
     "stats": [],
@@ -698,7 +698,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kineshma-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kineshma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kineshma/"
       },
       {
         "author": "Андрей Н.",
@@ -738,7 +738,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kineshma-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kineshma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kineshma/"
       },
       {
         "author": "Пётр А.",
@@ -778,7 +778,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kineshma-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kineshma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kineshma/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про лечение женского алкоголизма в Кинешме",
@@ -843,7 +843,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/kineshma/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/kineshma/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -897,7 +897,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/kineshma/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/kineshma/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -974,19 +974,19 @@
     "prices_title": "Стоимость лечения женского алкоголизма в Кохме",
     "prices": [
       {
-        "name": "Консультация врача-нарколога",
-        "price": "3 500 ₽",
-        "description": "Консультацию и последующие услуги согласуют отдельно."
+        "name": "Очный приём психиатра-нарколога",
+        "price": "4 000 ₽",
+        "description": "Очный приём психиатра-нарколога с рекомендациями по лечению — по действующему прайс-листу клиники. Дальнейшие назначения и процедуры оплачиваются отдельно; их состав и стоимость согласуют до начала."
       },
       {
-        "name": "Пребывание в общей палате с лечением алкоголизма, 1 сутки",
-        "price": "от 8 500 ₽",
-        "description": "Категорию палаты и состав лечения уточните при согласовании."
+        "name": "Стационарное лечение алкоголизма: общая / комфорт / VIP",
+        "price": "7 500 / 10 000 / 15 000 ₽",
+        "description": "Прайс клиники: общая палата — 7 500 ₽, комфорт — 10 000 ₽, VIP — 15 000 ₽. Тарифы относятся к стационарному формату; состав медицинской помощи и дополнительные услуги согласуют до госпитализации."
       },
       {
         "name": "Лечение женского алкоголизма",
         "price": "По согласованию",
-        "description": "Итоговую стоимость и состав услуги уточняют до её оказания."
+        "description": "Отдельного фиксированного тарифа на лечение женского алкоголизма нет. После оценки врач обсуждает формат и необходимые услуги; пациентке сообщают состав лечения и итоговую цену до начала."
       }
     ],
     "stats": [],
@@ -1009,7 +1009,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kokhma-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kokhma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kokhma/"
       },
       {
         "author": "Леонид",
@@ -1049,7 +1049,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kokhma-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kokhma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kokhma/"
       },
       {
         "author": "Борис Г.",
@@ -1089,7 +1089,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kokhma-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kokhma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kokhma/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про лечение женского алкоголизма в Кохме",
@@ -1154,7 +1154,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/kokhma/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/kokhma/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -1208,7 +1208,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/kokhma/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/kokhma/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -1285,19 +1285,19 @@
     "prices_title": "Стоимость лечения женского алкоголизма в Фурманове",
     "prices": [
       {
-        "name": "Консультация врача-нарколога",
-        "price": "3 500 ₽",
-        "description": "Консультацию и последующие услуги согласуют отдельно."
+        "name": "Очный приём психиатра-нарколога",
+        "price": "4 000 ₽",
+        "description": "Очный приём психиатра-нарколога с рекомендациями по лечению — по действующему прайс-листу клиники. Дальнейшие назначения и процедуры оплачиваются отдельно; их состав и стоимость согласуют до начала."
       },
       {
-        "name": "Пребывание в общей палате с лечением алкоголизма, 1 сутки",
-        "price": "от 8 500 ₽",
-        "description": "Категорию палаты и состав лечения уточните при согласовании."
+        "name": "Стационарное лечение алкоголизма: общая / комфорт / VIP",
+        "price": "7 500 / 10 000 / 15 000 ₽",
+        "description": "Прайс клиники: общая палата — 7 500 ₽, комфорт — 10 000 ₽, VIP — 15 000 ₽. Тарифы относятся к стационарному формату; состав медицинской помощи и дополнительные услуги согласуют до госпитализации."
       },
       {
         "name": "Лечение женского алкоголизма",
         "price": "По согласованию",
-        "description": "Итоговую стоимость и состав услуги уточняют до её оказания."
+        "description": "Отдельного фиксированного тарифа на лечение женского алкоголизма нет. После оценки врач обсуждает формат и необходимые услуги; пациентке сообщают состав лечения и итоговую цену до начала."
       }
     ],
     "stats": [],
@@ -1320,7 +1320,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-furmanov-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/furmanov/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/furmanov/"
       },
       {
         "author": "Алексей В.",
@@ -1360,7 +1360,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-furmanov-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/furmanov/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/furmanov/"
       },
       {
         "author": "Семён О.",
@@ -1400,7 +1400,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-furmanov-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/furmanov/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/furmanov/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про лечение женского алкоголизма в Фурманове",
@@ -1465,7 +1465,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/furmanov/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/furmanov/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -1519,7 +1519,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/furmanov/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/furmanov/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -1596,19 +1596,19 @@
     "prices_title": "Стоимость лечения женского алкоголизма в Приволжске",
     "prices": [
       {
-        "name": "Консультация врача-нарколога",
-        "price": "3 500 ₽",
-        "description": "Консультацию и последующие услуги согласуют отдельно."
+        "name": "Очный приём психиатра-нарколога",
+        "price": "4 000 ₽",
+        "description": "Очный приём психиатра-нарколога с рекомендациями по лечению — по действующему прайс-листу клиники. Дальнейшие назначения и процедуры оплачиваются отдельно; их состав и стоимость согласуют до начала."
       },
       {
-        "name": "Пребывание в общей палате с лечением алкоголизма, 1 сутки",
-        "price": "от 8 500 ₽",
-        "description": "Категорию палаты и состав лечения уточните при согласовании."
+        "name": "Стационарное лечение алкоголизма: общая / комфорт / VIP",
+        "price": "7 500 / 10 000 / 15 000 ₽",
+        "description": "Прайс клиники: общая палата — 7 500 ₽, комфорт — 10 000 ₽, VIP — 15 000 ₽. Тарифы относятся к стационарному формату; состав медицинской помощи и дополнительные услуги согласуют до госпитализации."
       },
       {
         "name": "Лечение женского алкоголизма",
         "price": "По согласованию",
-        "description": "Итоговую стоимость и состав услуги уточняют до её оказания."
+        "description": "Отдельного фиксированного тарифа на лечение женского алкоголизма нет. После оценки врач обсуждает формат и необходимые услуги; пациентке сообщают состав лечения и итоговую цену до начала."
       }
     ],
     "stats": [],
@@ -1631,7 +1631,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-privolzhsk-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/privolzhsk/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/"
       },
       {
         "author": "Григорий",
@@ -1671,7 +1671,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-privolzhsk-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/privolzhsk/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/"
       },
       {
         "author": "Данил Р.",
@@ -1711,7 +1711,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-privolzhsk-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/privolzhsk/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про лечение женского алкоголизма в Приволжске",
@@ -1776,7 +1776,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/privolzhsk/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -1830,7 +1830,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/privolzhsk/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -1907,19 +1907,19 @@
     "prices_title": "Стоимость лечения женского алкоголизма в Ивановской области",
     "prices": [
       {
-        "name": "Консультация врача-нарколога",
-        "price": "3 500 ₽",
-        "description": "Консультацию и последующие услуги согласуют отдельно."
+        "name": "Очный приём психиатра-нарколога",
+        "price": "4 000 ₽",
+        "description": "Очный приём психиатра-нарколога с рекомендациями по лечению — по действующему прайс-листу клиники. Дальнейшие назначения и процедуры оплачиваются отдельно; их состав и стоимость согласуют до начала."
       },
       {
-        "name": "Пребывание в общей палате с лечением алкоголизма, 1 сутки",
-        "price": "от 8 500 ₽",
-        "description": "Категорию палаты и состав лечения уточните при согласовании."
+        "name": "Стационарное лечение алкоголизма: общая / комфорт / VIP",
+        "price": "7 500 / 10 000 / 15 000 ₽",
+        "description": "Прайс клиники: общая палата — 7 500 ₽, комфорт — 10 000 ₽, VIP — 15 000 ₽. Тарифы относятся к стационарному формату; состав медицинской помощи и дополнительные услуги согласуют до госпитализации."
       },
       {
         "name": "Лечение женского алкоголизма",
         "price": "По согласованию",
-        "description": "Итоговую стоимость и состав услуги уточняют до её оказания."
+        "description": "Отдельного фиксированного тарифа на лечение женского алкоголизма нет. После оценки врач обсуждает формат и необходимые услуги; пациентке сообщают состав лечения и итоговую цену до начала."
       }
     ],
     "stats": [],
@@ -1942,7 +1942,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/"
       },
       {
         "author": "Сергей М.",
@@ -1982,7 +1982,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/"
       },
       {
         "author": "Олег Т.",
@@ -2022,7 +2022,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про лечение женского алкоголизма в Ивановской области",
@@ -2087,7 +2087,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."
@@ -2141,7 +2141,7 @@
       },
       {
         "title": "Капельница от запоя",
-        "url": "/uslugi/kapelnitsa-ot-zapoya/oblast/",
+        "url": "/uslugi/kapelnitsa/ot-zapoya/oblast/",
         "slug": "kapelnitsa-ot-zapoya",
         "category": "outreach",
         "description": "При наличии показаний врач подбирает инфузионную терапию с учётом состояния пациента и сопутствующих заболеваний. Состав капельницы и возможность проведения дома определяются после осмотра."

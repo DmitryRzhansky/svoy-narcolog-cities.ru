@@ -160,6 +160,7 @@ final class PageRenderer
 
         $currentRoute = $requestPath;
         $servicePageCatalog = $this->servicePageCatalog;
+        $pageRegistry = $this->pages;
         ob_start();
         require $this->root . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR
             . 'templates' . DIRECTORY_SEPARATOR . 'layout.php';

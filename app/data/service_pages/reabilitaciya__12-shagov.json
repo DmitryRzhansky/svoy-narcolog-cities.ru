@@ -41,19 +41,14 @@
     "prices_title": "Стоимость реабилитации по программе «12 шагов» в Иванове",
     "prices": [
       {
-        "name": "Консультация врача-нарколога",
-        "price": "3 500 ₽",
-        "description": "Консультацию и последующие услуги согласуют отдельно."
-      },
-      {
-        "name": "Программа реабилитации",
-        "price": "от 70 000 ₽",
-        "description": "Формат и продолжительность программы согласуют индивидуально."
+        "name": "Очный приём психиатра-нарколога",
+        "price": "4 000 ₽",
+        "description": "Очный приём психиатра-нарколога с рекомендациями по лечению — по действующему прайс-листу клиники. Дальнейшие назначения и процедуры оплачиваются отдельно; их состав и стоимость согласуют до начала."
       },
       {
         "name": "Реабилитация по программе «12 шагов»",
         "price": "По согласованию",
-        "description": "Итоговую стоимость и состав услуги уточняют до её оказания."
+        "description": "Отдельная цена участия в программе «12 шагов» в прайс-листе не указана. До старта уточните, какие встречи и услуги входят в программу, её формат и длительность; стоимость сообщат до согласия на участие."
       }
     ],
     "stats": [],
@@ -76,7 +71,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/"
       },
       {
         "author": "Сергей М.",
@@ -116,7 +111,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/"
       },
       {
         "author": "Олег Т.",
@@ -156,7 +151,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про реабилитацию по программе «12 шагов» в Иванове",
@@ -338,19 +333,14 @@
     "prices_title": "Стоимость реабилитации по программе «12 шагов» в Шуе",
     "prices": [
       {
-        "name": "Консультация врача-нарколога",
-        "price": "3 500 ₽",
-        "description": "Консультацию и последующие услуги согласуют отдельно."
-      },
-      {
-        "name": "Программа реабилитации",
-        "price": "от 70 000 ₽",
-        "description": "Формат и продолжительность программы согласуют индивидуально."
+        "name": "Очный приём психиатра-нарколога",
+        "price": "4 000 ₽",
+        "description": "Очный приём психиатра-нарколога с рекомендациями по лечению — по действующему прайс-листу клиники. Дальнейшие назначения и процедуры оплачиваются отдельно; их состав и стоимость согласуют до начала."
       },
       {
         "name": "Реабилитация по программе «12 шагов»",
         "price": "По согласованию",
-        "description": "Итоговую стоимость и состав услуги уточняют до её оказания."
+        "description": "Отдельная цена участия в программе «12 шагов» в прайс-листе не указана. До старта уточните, какие встречи и услуги входят в программу, её формат и длительность; стоимость сообщат до согласия на участие."
       }
     ],
     "stats": [],
@@ -373,7 +363,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-shuya-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/shuya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/"
       },
       {
         "author": "Игорь В.",
@@ -413,7 +403,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-shuya-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/shuya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/"
       },
       {
         "author": "Костя Л.",
@@ -453,7 +443,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-shuya-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/shuya/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про реабилитацию по программе «12 шагов» в Шуе",
@@ -635,19 +625,14 @@
     "prices_title": "Стоимость реабилитации по программе «12 шагов» в Кинешме",
     "prices": [
       {
-        "name": "Консультация врача-нарколога",
-        "price": "3 500 ₽",
-        "description": "Консультацию и последующие услуги согласуют отдельно."
-      },
-      {
-        "name": "Программа реабилитации",
-        "price": "от 70 000 ₽",
-        "description": "Формат и продолжительность программы согласуют индивидуально."
+        "name": "Очный приём психиатра-нарколога",
+        "price": "4 000 ₽",
+        "description": "Очный приём психиатра-нарколога с рекомендациями по лечению — по действующему прайс-листу клиники. Дальнейшие назначения и процедуры оплачиваются отдельно; их состав и стоимость согласуют до начала."
       },
       {
         "name": "Реабилитация по программе «12 шагов»",
         "price": "По согласованию",
-        "description": "Итоговую стоимость и состав услуги уточняют до её оказания."
+        "description": "Отдельная цена участия в программе «12 шагов» в прайс-листе не указана. До старта уточните, какие встречи и услуги входят в программу, её формат и длительность; стоимость сообщат до согласия на участие."
       }
     ],
     "stats": [],
@@ -670,7 +655,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kineshma-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kineshma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kineshma/"
       },
       {
         "author": "Андрей Н.",
@@ -710,7 +695,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kineshma-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kineshma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kineshma/"
       },
       {
         "author": "Пётр А.",
@@ -750,7 +735,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kineshma-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kineshma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kineshma/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про реабилитацию по программе «12 шагов» в Кинешме",
@@ -932,19 +917,14 @@
     "prices_title": "Стоимость реабилитации по программе «12 шагов» в Кохме",
     "prices": [
       {
-        "name": "Консультация врача-нарколога",
-        "price": "3 500 ₽",
-        "description": "Консультацию и последующие услуги согласуют отдельно."
-      },
-      {
-        "name": "Программа реабилитации",
-        "price": "от 70 000 ₽",
-        "description": "Формат и продолжительность программы согласуют индивидуально."
+        "name": "Очный приём психиатра-нарколога",
+        "price": "4 000 ₽",
+        "description": "Очный приём психиатра-нарколога с рекомендациями по лечению — по действующему прайс-листу клиники. Дальнейшие назначения и процедуры оплачиваются отдельно; их состав и стоимость согласуют до начала."
       },
       {
         "name": "Реабилитация по программе «12 шагов»",
         "price": "По согласованию",
-        "description": "Итоговую стоимость и состав услуги уточняют до её оказания."
+        "description": "Отдельная цена участия в программе «12 шагов» в прайс-листе не указана. До старта уточните, какие встречи и услуги входят в программу, её формат и длительность; стоимость сообщат до согласия на участие."
       }
     ],
     "stats": [],
@@ -967,7 +947,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kokhma-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kokhma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kokhma/"
       },
       {
         "author": "Леонид",
@@ -1007,7 +987,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kokhma-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kokhma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kokhma/"
       },
       {
         "author": "Борис Г.",
@@ -1047,7 +1027,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-kokhma-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/kokhma/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/kokhma/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про реабилитацию по программе «12 шагов» в Кохме",
@@ -1229,19 +1209,14 @@
     "prices_title": "Стоимость реабилитации по программе «12 шагов» в Фурманове",
     "prices": [
       {
-        "name": "Консультация врача-нарколога",
-        "price": "3 500 ₽",
-        "description": "Консультацию и последующие услуги согласуют отдельно."
-      },
-      {
-        "name": "Программа реабилитации",
-        "price": "от 70 000 ₽",
-        "description": "Формат и продолжительность программы согласуют индивидуально."
+        "name": "Очный приём психиатра-нарколога",
+        "price": "4 000 ₽",
+        "description": "Очный приём психиатра-нарколога с рекомендациями по лечению — по действующему прайс-листу клиники. Дальнейшие назначения и процедуры оплачиваются отдельно; их состав и стоимость согласуют до начала."
       },
       {
         "name": "Реабилитация по программе «12 шагов»",
         "price": "По согласованию",
-        "description": "Итоговую стоимость и состав услуги уточняют до её оказания."
+        "description": "Отдельная цена участия в программе «12 шагов» в прайс-листе не указана. До старта уточните, какие встречи и услуги входят в программу, её формат и длительность; стоимость сообщат до согласия на участие."
       }
     ],
     "stats": [],
@@ -1264,7 +1239,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-furmanov-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/furmanov/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/furmanov/"
       },
       {
         "author": "Алексей В.",
@@ -1304,7 +1279,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-furmanov-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/furmanov/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/furmanov/"
       },
       {
         "author": "Семён О.",
@@ -1344,7 +1319,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-furmanov-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/furmanov/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/furmanov/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про реабилитацию по программе «12 шагов» в Фурманове",
@@ -1526,19 +1501,14 @@
     "prices_title": "Стоимость реабилитации по программе «12 шагов» в Приволжске",
     "prices": [
       {
-        "name": "Консультация врача-нарколога",
-        "price": "3 500 ₽",
-        "description": "Консультацию и последующие услуги согласуют отдельно."
-      },
-      {
-        "name": "Программа реабилитации",
-        "price": "от 70 000 ₽",
-        "description": "Формат и продолжительность программы согласуют индивидуально."
+        "name": "Очный приём психиатра-нарколога",
+        "price": "4 000 ₽",
+        "description": "Очный приём психиатра-нарколога с рекомендациями по лечению — по действующему прайс-листу клиники. Дальнейшие назначения и процедуры оплачиваются отдельно; их состав и стоимость согласуют до начала."
       },
       {
         "name": "Реабилитация по программе «12 шагов»",
         "price": "По согласованию",
-        "description": "Итоговую стоимость и состав услуги уточняют до её оказания."
+        "description": "Отдельная цена участия в программе «12 шагов» в прайс-листе не указана. До старта уточните, какие встречи и услуги входят в программу, её формат и длительность; стоимость сообщат до согласия на участие."
       }
     ],
     "stats": [],
@@ -1561,7 +1531,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-privolzhsk-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/privolzhsk/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/"
       },
       {
         "author": "Григорий",
@@ -1601,7 +1571,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-privolzhsk-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/privolzhsk/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/"
       },
       {
         "author": "Данил Р.",
@@ -1641,7 +1611,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-privolzhsk-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/privolzhsk/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про реабилитацию по программе «12 шагов» в Приволжске",
@@ -1823,19 +1793,14 @@
     "prices_title": "Стоимость реабилитации по программе «12 шагов» в Ивановской области",
     "prices": [
       {
-        "name": "Консультация врача-нарколога",
-        "price": "3 500 ₽",
-        "description": "Консультацию и последующие услуги согласуют отдельно."
-      },
-      {
-        "name": "Программа реабилитации",
-        "price": "от 70 000 ₽",
-        "description": "Формат и продолжительность программы согласуют индивидуально."
+        "name": "Очный приём психиатра-нарколога",
+        "price": "4 000 ₽",
+        "description": "Очный приём психиатра-нарколога с рекомендациями по лечению — по действующему прайс-листу клиники. Дальнейшие назначения и процедуры оплачиваются отдельно; их состав и стоимость согласуют до начала."
       },
       {
         "name": "Реабилитация по программе «12 шагов»",
         "price": "По согласованию",
-        "description": "Итоговую стоимость и состав услуги уточняют до её оказания."
+        "description": "Отдельная цена участия в программе «12 шагов» в прайс-листе не указана. До старта уточните, какие встречи и услуги входят в программу, её формат и длительность; стоимость сообщат до согласия на участие."
       }
     ],
     "stats": [],
@@ -1858,7 +1823,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-01.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/"
       },
       {
         "author": "Сергей М.",
@@ -1898,7 +1863,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-02.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/"
       },
       {
         "author": "Олег Т.",
@@ -1938,7 +1903,7 @@
         "avatar": "/assets/images/reviews/kapelnitsa/kap-ivanovo-03.webp",
         "source_icon": "/assets/icons/yandex-maps.svg",
         "rating": 5,
-        "original_page": "/uslugi/kapelnitsa-ot-zapoya/oblast/"
+        "original_page": "/uslugi/kapelnitsa/ot-zapoya/oblast/"
       }
     ],
     "faq_title": "Ответы на частые вопросы про реабилитацию по программе «12 шагов» в Ивановской области",

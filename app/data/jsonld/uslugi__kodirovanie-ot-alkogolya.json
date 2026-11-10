@@ -125,8 +125,8 @@
       "@type": "WebPage",
       "@id": "https://svoy-narcolog.ru/uslugi/kodirovanie-ot-alkogolya/#webpage",
       "url": "https://svoy-narcolog.ru/uslugi/kodirovanie-ot-alkogolya/",
-      "name": "Кодирование от алкоголя в Иваново — от 6 000 ₽ — Свой нарколог",
-      "description": "Кодирование при алкогольной зависимости в Иваново и области. На дому или в клинике, с участием врача-нарколога. Конфиденциально, от 6 000 ₽.",
+      "name": "Кодирование от алкоголизма в Иванове — от 6 000 ₽",
+      "description": "В Иванове: метод кодирования подбирают после осмотра и консультации, с согласия пациента. Процедура не снимает запой и не заменяет наблюдение.",
       "inLanguage": "ru-RU",
       "isPartOf": {
         "@id": "https://svoy-narcolog.ru/#website"
@@ -155,7 +155,7 @@
       ],
       "@id": "https://svoy-narcolog.ru/uslugi/kodirovanie-ot-alkogolya/#service",
       "name": "Кодирование от алкоголя",
-      "description": "Кодирование при алкогольной зависимости в Иваново и области. На дому или в клинике, с участием врача-нарколога. Конфиденциально, от 6 000 ₽.",
+      "description": "В Иванове: метод кодирования подбирают после осмотра и консультации, с согласия пациента. Процедура не снимает запой и не заменяет наблюдение.",
       "url": "https://svoy-narcolog.ru/uslugi/kodirovanie-ot-alkogolya/",
       "serviceType": "Кодирование от алкоголя",
       "provider": {
