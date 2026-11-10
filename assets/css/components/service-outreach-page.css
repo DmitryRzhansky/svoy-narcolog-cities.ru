@@ -281,7 +281,7 @@
   box-shadow: var(--service-page-shadow);
   color: var(--color-text);
 }
-.service-page--adapted > section:not(.hero):not(.consult-banner) > h2,
+.service-page--adapted > section:not(.hero):not(.consult-banner):not(.doctors) > h2,
 .service-page--adapted .prices__title,
 .service-page--adapted .stages__title,
 .service-page--adapted .service-page__title,

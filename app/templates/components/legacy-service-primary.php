@@ -13,5 +13,3 @@ if ($isOutreach) {
 } else {
     require __DIR__ . '/service-payment.php';
 }
-$serviceClustersTitle = 'Другие направления помощи';
-require __DIR__ . '/service-clusters.php';

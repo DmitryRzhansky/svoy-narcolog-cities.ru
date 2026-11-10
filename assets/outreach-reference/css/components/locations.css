@@ -202,7 +202,11 @@
   font-weight: 700;
   flex-wrap: nowrap;
   white-space: nowrap;
+  text-decoration: none;
 }
+
+.locations__pdf:hover { background: #f5fbfd; border-color: var(--color-brand); }
+.locations__pdf:focus-visible { outline: .1875rem solid var(--color-accent); outline-offset: .15rem; }
 
 .locations__pdf:disabled {
   cursor: not-allowed;

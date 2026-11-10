@@ -21,11 +21,10 @@ if (!defined('SITE_RENDERING')) {
         <dd>Бесплатная, до 15 мест. Ориентировочный размер одного места — 2,5 × 5 м.</dd>
       </div>
     </dl>
-    <button aria-label="Посмотреть видеоинструкцию — видео пока не подключено" class="locations__video" disabled type="button"><i aria-hidden="true" class="icon icon--video"></i>Посмотреть видеоинструкцию</button>
   </section>
   <aside aria-labelledby="locations-payment-title" class="locations__payment">
     <span data-heading-level="3" class="locations__details-title" id="locations-payment-title"><i aria-hidden="true" class="icon icon--receipt"></i>Реквизиты для оплаты</span>
-    <button aria-label="Скачать реквизиты, кнопка временно недоступна" class="locations__pdf" disabled type="button"><i aria-hidden="true" class="icon icon--download"></i>Скачать</button>
+    <a aria-label="Скачать реквизиты в формате Word" class="locations__pdf" href="/assets/docs/requisites.docx" download><i aria-hidden="true" class="icon icon--download"></i>Скачать</a>
   </aside>
 </div>
 <section aria-labelledby="locations-accessibility-title" class="locations__accessibility">

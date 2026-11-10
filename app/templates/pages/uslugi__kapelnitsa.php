@@ -68,5 +68,4 @@ $kapelnitsaChildSuffix = $kapelnitsaLocation['suffix'];
       </li>
     </ul>
   </section>
-  <?php $serviceClustersTitle = 'Другие направления помощи'; require __DIR__ . '/../components/service-clusters.php'; ?>
 </main>

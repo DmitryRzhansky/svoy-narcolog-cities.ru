@@ -8,7 +8,7 @@ $requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 if (is_string($requestPath) && str_starts_with($requestPath, '/assets/')) {
     $assetRoot = realpath(__DIR__ . DIRECTORY_SEPARATOR . 'assets');
     $assetPath = realpath(__DIR__ . DIRECTORY_SEPARATOR . ltrim(rawurldecode($requestPath), '/\\'));
-    $publicExtensions = '/\.(?:css|js|mjs|map|svg|png|jpe?g|webp|gif|ico|woff2?|ttf|eot)$/i';
+    $publicExtensions = '/\.(?:css|js|mjs|map|svg|png|jpe?g|webp|gif|ico|woff2?|ttf|eot|docx)$/i';
 
     if (
         $assetRoot !== false

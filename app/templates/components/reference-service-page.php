@@ -17,6 +17,11 @@ $referenceText = static function ($value) use ($referenceEscape): string {
     return nl2br($referenceEscape($value), false);
 };
 $referenceMarkup = $referenceMatch[1];
+$referenceToday = new DateTimeImmutable('now', new DateTimeZone('Europe/Moscow'));
+$referenceMonthNames = array('января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря');
+$referenceUpdateDate = $referenceToday->format('j') . ' ' . $referenceMonthNames[(int) $referenceToday->format('n') - 1] . ' ' . $referenceToday->format('Y');
+$referenceUpdateTime = '<time class="landing-reviewer__value" datetime="' . $referenceToday->format('Y-m-d') . '">' . $referenceEscape($referenceUpdateDate) . '</time>';
+$referenceMarkup = preg_replace('~<time\b(?=[^>]*\bclass="[^"]*\blanding-reviewer__value\b[^"]*")[^>]*>.*?</time>~si', $referenceUpdateTime, $referenceMarkup, 1) ?? $referenceMarkup;
 $referenceOriginalMarkup = $referenceMarkup;
 $clinicServiceFieldToken = '<!--clinic-service-field-slot-->';
 $isOutreach = !empty($serviceContent['is_outreach']) || !empty($isOutreach ?? false);
@@ -199,6 +204,7 @@ $extractSectionByClass = static function (string $markup, string $className, str
     }
     return array($markup, '');
 };
+[$referenceMarkup] = $extractSectionByClass($referenceMarkup, 'landing-updates', '');
 if ($locationKey !== 'ivanovo') {
     [$referenceMarkup, $unusedClinicLocationMarkup] = $extractSectionByClass($referenceMarkup, 'locations', $clinicLocationToken);
     [, $clinicLocationMarkup] = $extractSectionByClass($referenceOriginalMarkup, 'locations', '');
@@ -1148,16 +1154,10 @@ if ($clinicLocationMarkup !== '') {
     $referenceMarkup = str_replace($clinicLocationToken, $clinicLocationMarkup, $referenceMarkup);
 }
 
-$serviceClustersTitle = 'Другие направления помощи';
-ob_start();
-require __DIR__ . '/service-clusters.php';
-$serviceClustersMarkup = ob_get_clean();
-$serviceClustersMarkup = is_string($serviceClustersMarkup) ? $serviceClustersMarkup : '';
-
-echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1&v=global-h2-20261109-1&v=clinic-slider-20261109-3">' . "\n";
+echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1&v=global-h2-20261109-1&v=clinic-slider-20261109-3&v=requisites-download-20261110-1">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/styles.css?v=service-reviews-restored-20261107-1&v=global-h2-20261109-1">' . "\n";
 $mainClass = $isOutreach ? 'service-page service-page--outreach' : 'service-page service-page--adapted';
-echo '<main id="content" class="' . $referenceEscape($mainClass) . '">' . "\n" . $referenceMarkup . "\n" . $serviceClustersMarkup . "\n</main>\n";
+echo '<main id="content" class="' . $referenceEscape($mainClass) . '">' . "\n" . $referenceMarkup . "\n</main>\n";
 echo "\n<script type=\"module\" src=\"/assets/js/modules/service-outreach-rich.js?v=clinic-slider-20261109-3\"></script>\n";
 echo "<script type=\"module\" src=\"/assets/js/modules/outreach-reference-review-tabs.js?v=reference-service-copy-20261106-1\"></script>\n";
