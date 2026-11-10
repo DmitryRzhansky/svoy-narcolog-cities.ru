@@ -21,7 +21,7 @@
             <a class="services__lead-phone" href="tel:+79936021432">+7&nbsp;(993)&nbsp;602-14-32</a>
           </span>
         </p>
-        <?php $serviceClustersTitle = 'Наши услуги'; require __DIR__ . '/../components/service-clusters.php'; ?>
+        <?php $serviceClustersTitle = 'Каталог услуг'; $serviceClustersShowTitle = false; require __DIR__ . '/../components/service-clusters.php'; ?>
       </section>
 
       <section class="consult-banner" aria-labelledby="consult-banner-title">
@@ -77,7 +77,7 @@
             <span class="title-accent">Где</span> мы находимся
           </h2>
           <p class="locations__lead">
-            Клиника «Свой нарколог» в Иваново
+            Клиника «Свой нарколог» в Иваново и партнёрская площадка в Ярославле
           </p>
         </div>
 
@@ -90,6 +90,16 @@
                 <p class="location-card__address">
                   <span class="icon icon--pin" aria-hidden="true"></span>
                   <span>Иваново, ул. Жиделёва, 21, лит.&nbsp;А</span>
+                </p>
+              </article>
+            </li>
+            <li>
+              <article class="location-card">
+                <span class="location-card__badge location-card__badge--partner">Партнёр</span>
+                <span class="location-card__title">ООО «Доверие+»</span>
+                <p class="location-card__address">
+                  <span class="icon icon--pin" aria-hidden="true"></span>
+                  <span>Ярославль, ул. Свердлова, 25г</span>
                 </p>
               </article>
             </li>

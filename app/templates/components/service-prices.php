@@ -17,15 +17,15 @@ foreach ($prices as $servicePriceItem) {
   <?php if (!empty($serviceContent['prices_verified'])): ?><p class="home-help-pricing__verified"><i aria-hidden="true" class="icon ph ph-calendar-check"></i><span><strong>Цены актуальны и проверены на:</strong> <time datetime="<?= $serviceEscape($serviceContent['prices_verified_datetime'] ?? '') ?>"><?= $serviceEscape($serviceContent['prices_verified']) ?></time></span></p><?php endif; ?>
   <div class="home-help-pricing__layout">
     <div class="home-help-pricing__cards">
-      <?php foreach ($servicePriceCards as $servicePriceItem): if (!is_array($servicePriceItem)) { continue; } ?>
+      <?php foreach ($servicePriceCards as $servicePriceItem): if (!is_array($servicePriceItem)) { continue; } $servicePriceAmount = is_scalar($servicePriceItem['price'] ?? null) ? trim((string) $servicePriceItem['price']) : ''; if ($servicePriceAmount === 'По согласованию') { $servicePriceAmount = 'Индивидуальный расчёт'; } ?>
       <article class="home-help-card">
         <div class="home-help-card__heading">
           <span data-heading-level="3" class="home-help-card__title"><?= $serviceEscape($servicePriceItem['name'] ?? '') ?></span>
-          <p class="home-help-card__price"><?= $serviceEscape($servicePriceItem['price'] ?? '') ?></p>
+          <p class="home-help-card__price"><?= $serviceEscape($servicePriceAmount) ?></p>
         </div>
         <?php if (!empty($servicePriceItem['description'])): ?>
         <dl class="home-help-card__details">
-          <div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Описание</dt><dd><?= $serviceText($servicePriceItem['description']) ?></dd></div>
+          <div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Что важно знать</dt><dd><?= $serviceText($servicePriceItem['description']) ?></dd></div>
         </dl>
         <?php endif; ?>
         <a class="home-help-card__order" href="tel:+79936021432">Заказать <i aria-hidden="true" class="icon ph ph-arrow-right"></i></a>
@@ -36,7 +36,7 @@ foreach ($prices as $servicePriceItem) {
     <aside class="home-help-consult" aria-labelledby="service-consult-price-title">
       <span class="home-help-consult__eyebrow"><i aria-hidden="true" class="icon ph ph-stethoscope"></i>Консультация</span>
       <span data-heading-level="3" class="home-help-consult__title" id="service-consult-price-title"><?= $serviceEscape($servicePriceConsultation['name'] ?? 'Консультация врача-нарколога') ?></span>
-      <p class="home-help-consult__price"><?= $serviceEscape($servicePriceConsultation['price'] ?? '') ?></p>
+      <p class="home-help-consult__price"><?= $serviceEscape(($servicePriceConsultation['price'] ?? '') === 'По согласованию' ? 'Индивидуальный расчёт' : ($servicePriceConsultation['price'] ?? '')) ?></p>
       <?php if (!empty($servicePriceConsultation['description'])): ?>
       <div class="home-help-consult__copy"><p><?= $serviceText($servicePriceConsultation['description']) ?></p></div>
       <?php endif; ?>

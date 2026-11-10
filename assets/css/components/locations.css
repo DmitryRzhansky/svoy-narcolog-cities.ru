@@ -143,6 +143,9 @@
   .locations__cards {
     grid-template-columns: 1fr;
     align-content: start;
+    position: sticky;
+    top: 1rem;
+    align-self: start;
   }
 
   .locations__map {

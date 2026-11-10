@@ -95,16 +95,17 @@
 .home-help-card__heading {
   position: relative;
   z-index: 1;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   align-items: flex-start;
-  justify-content: space-between;
   gap: 0.75rem;
   min-height: 3.2rem;
   margin-bottom: 1rem;
 }
 
 .home-help-card__title {
-  max-width: 17rem;
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
   font-size: clamp(1rem, 1.4vw, 1.2rem);
   font-weight: 700;
@@ -121,14 +122,16 @@
 }
 
 .home-help-card__price {
-  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
   color: var(--color-hero);
   font-size: clamp(1.35rem, 2vw, 1.65rem);
   font-weight: 700;
   line-height: 1.25;
   text-align: right;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .home-help-card__price span {
@@ -451,6 +454,10 @@
 }
 
 @media (max-width: 47.99rem) {
+  .home-help-card__heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .home-help-consult__doctor {
     width: min(100%, 17rem);
     max-height: 24rem;

@@ -88,7 +88,7 @@ if (is_array($serviceBreadcrumbs ?? null) && $serviceBreadcrumbs && is_string($h
 }
 $headStylesheet = is_scalar($page['stylesheet_href'] ?? null) ? (string) $page['stylesheet_href'] : '';
 if ($headStylesheet !== '') {
-    $headStylesheet .= (str_contains($headStylesheet, '?') ? '&' : '?') . 'v=global-h2-20261109-1&v=other-dependencies-20261109-1&v=requisites-download-20261110-1';
+    $headStylesheet .= (str_contains($headStylesheet, '?') ? '&' : '?') . 'v=global-h2-20261109-1&v=other-dependencies-20261109-1&v=requisites-download-20261110-1&v=home-help-price-wrap-20261111-1&v=locations-sticky-20261111-1&v=stats-icons-20261111-1';
     if ($headIsServiceRoute) {
         $headStylesheet .= '&v=site-icons-20261108-2&v=clinic-slider-20261109-3&v=hero-bubble-right-20261109-1&v=doctors-heading-20261110-1';
     }

@@ -31,7 +31,7 @@ if ($isInpatient) {
     $inpatientHeroFeatures = array(
         array('icon' => 'icon icon--eye ph ph-eye', 'title' => 'КРУГЛОСУТОЧНОЕ НАБЛЮДЕНИЕ', 'description' => 'медицинского персонала'),
         array('icon' => 'icon icon--stethoscope ph ph-stethoscope', 'title' => 'ЛЕЧЕНИЕ ПО СОСТОЯНИЮ', 'description' => 'назначения после осмотра врача'),
-        array('icon' => 'icon icon--notes ph ph-notes', 'title' => 'ПЛАН ПОСЛЕ ВЫПИСКИ', 'description' => 'следующий этап обсуждают заранее'),
+        array('icon' => 'icon icon--notes ph ph-notepad', 'title' => 'ПЛАН ПОСЛЕ ВЫПИСКИ', 'description' => 'следующий этап обсуждают заранее'),
     );
     $referenceMarkup = preg_replace_callback('~<li\b(?=[^>]*\bclass="[^"]*\bhero__feature\b[^"]*")[^>]*>.*?</li>~si', static function ($match) use (&$inpatientHeroFeatures, $referenceEscape) {
         $feature = array_shift($inpatientHeroFeatures);
@@ -76,7 +76,7 @@ $isAlcoholTreatmentOverview = !$isOutreach && $serviceSlug === 'lechenie-alkogol
 if ($isAlcoholTreatmentOverview) {
     $clinicHeroFeatures = array(
         array('icon' => 'icon icon--stethoscope ph ph-stethoscope', 'title' => 'ОЦЕНКА СОСТОЯНИЯ', 'description' => 'до выбора лечебной тактики'),
-        array('icon' => 'icon icon--notes ph ph-notes', 'title' => 'ПЛАН ЛЕЧЕНИЯ', 'description' => 'с учётом показаний и истории пациента'),
+        array('icon' => 'icon icon--notes ph ph-notepad', 'title' => 'ПЛАН ЛЕЧЕНИЯ', 'description' => 'с учётом показаний и истории пациента'),
         array('icon' => 'icon icon--eye ph ph-eye', 'title' => 'НАБЛЮДЕНИЕ В ДИНАМИКЕ', 'description' => 'план корректируют по состоянию'),
     );
     $referenceMarkup = preg_replace_callback('~<li\b(?=[^>]*\bclass="[^"]*\bhero__feature\b[^"]*")[^>]*>.*?</li>~si', static function ($match) use (&$clinicHeroFeatures, $referenceEscape) {
@@ -356,29 +356,29 @@ $referenceMarkup = $replaceSectionHeading($referenceMarkup, 'home-help-pricing',
 if ($isOutreach && in_array($serviceSlug, array('kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya'), true)) {
     if ($serviceSlug === 'kapelnitsa-ot-zapoya' && $priceItems) {
         $dripPriceCards = '';
-        $dripPriceSummary = [];
         foreach ($priceItems as $priceItem) {
             if (!is_array($priceItem)) { continue; }
             $priceName = is_scalar($priceItem['name'] ?? null) ? trim((string) $priceItem['name']) : '';
             $priceAmount = is_scalar($priceItem['price'] ?? null) ? trim((string) $priceItem['price']) : '';
             $priceDescription = is_scalar($priceItem['description'] ?? null) ? trim((string) $priceItem['description']) : '';
             if ($priceName === '' || $priceAmount === '') { continue; }
+            if ($priceAmount === 'По согласованию') { $priceAmount = 'Индивидуальный расчёт'; }
             $priceAmountMarkup = preg_match('/^(.*?)\\s*(₽)$/u', $priceAmount, $amountMatch) === 1
                 ? $referenceEscape(trim($amountMatch[1])) . '<span>₽</span>'
                 : $referenceEscape($priceAmount);
-            $dripPriceCards .= '<article class="home-help-card"><div class="home-help-card__heading"><span data-heading-level="3" class="home-help-card__title">' . $referenceEscape($priceName) . '</span><p class="home-help-card__price">' . $priceAmountMarkup . '</p></div><dl class="home-help-card__details"><div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Описание по прайс-листу</dt><dd>' . $referenceEscape($priceDescription !== '' ? $priceDescription : $priceName) . '</dd></div></dl><a class="home-help-card__order" href="tel:+79936021432">Обсудить с врачом<i aria-hidden="true" class="icon ph ph-arrow-right"></i></a></article>';
-            $dripPriceSummary[] = $priceName . ' — ' . $priceAmount;
+            $dripDescription = $priceDescription !== '' ? $priceDescription : 'Врач объяснит состав услуги и возможные дополнительные расходы до её начала.';
+            $dripPriceCards .= '<article class="home-help-card"><div class="home-help-card__heading"><span data-heading-level="3" class="home-help-card__title">' . $referenceEscape($priceName) . '</span><p class="home-help-card__price">' . $priceAmountMarkup . '</p></div><dl class="home-help-card__details"><div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Что важно знать</dt><dd>' . $referenceEscape($dripDescription) . '</dd></div></dl><a class="home-help-card__order" href="tel:+79936021432">Обсудить с врачом<i aria-hidden="true" class="icon ph ph-arrow-right"></i></a></article>';
         }
         if ($dripPriceCards !== '') {
             $referenceMarkup = $replaceDivContentByClass($referenceMarkup, 'home-help-pricing__cards', $dripPriceCards);
-            $summary = 'В прайс-листе указаны: ' . implode('; ', $dripPriceSummary) . '. Подходящий вариант врач определяет после осмотра; состав и стоимость согласуют до начала процедур.';
+            $summary = 'Состав помощи и необходимость дополнительных процедур врач определит после осмотра.';
         } else {
-            $summary = 'Стоимость зависит от состояния и согласованного объёма помощи; её сообщат до начала процедур.';
+            $summary = 'Врач оценит состояние и объяснит, какие меры помощи необходимы.';
         }
     } else {
-        $dripPriceCard = '<article class="home-help-card"><div class="home-help-card__heading"><span data-heading-level="3" class="home-help-card__title">Осмотр и подбор помощи</span><p class="home-help-card__price">По согласованию</p></div><dl class="home-help-card__details"><div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Как определяется стоимость</dt><dd>Врач оценит состояние и объяснит подходящий вариант помощи. Стоимость сообщат и согласуют до начала процедур.</dd></div></dl><a class="home-help-card__order" href="tel:+79936021432">Уточнить стоимость<i aria-hidden="true" class="icon ph ph-arrow-right"></i></a></article>';
+        $dripPriceCard = '<article class="home-help-card"><div class="home-help-card__heading"><span data-heading-level="3" class="home-help-card__title">Осмотр и подбор помощи</span><p class="home-help-card__price">Индивидуальный расчёт</p></div><dl class="home-help-card__details"><div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Что важно знать</dt><dd>Врач оценит состояние и объяснит подходящий вариант помощи. Процедуры проводят после согласования с пациентом.</dd></div></dl><a class="home-help-card__order" href="tel:+79936021432">Обсудить с врачом<i aria-hidden="true" class="icon ph ph-arrow-right"></i></a></article>';
         $referenceMarkup = $replaceDivContentByClass($referenceMarkup, 'home-help-pricing__cards', $dripPriceCard);
-        $summary = 'Для помощи при похмелье отдельная фиксированная цена в прайс-листе не указана. Врач оценит симптомы и состояние, предложит подходящий вариант; стоимость сообщат и согласуют до начала процедур.';
+        $summary = 'Перед процедурой врач оценит состояние пациента и обсудит варианты помощи.';
     }
     $referenceMarkup = preg_replace(
         '~<p\\b[^>]*class="[^"]*\\bhome-help-pricing__verified\\b[^"]*"[^>]*>.*?</p>~si',
@@ -390,7 +390,7 @@ if ($isOutreach && in_array($serviceSlug, array('kapelnitsa-ot-zapoya', 'kapelni
 
 if (!$isOutreach || !$isReferenceOutreach) {
     if (!$priceItems) {
-        $priceItems = array(array('name' => $serviceName, 'price' => 'По согласованию', 'description' => 'Состав и стоимость помощи уточняются до начала оказания услуги.'));
+        $priceItems = array(array('name' => $serviceName, 'price' => 'Индивидуальный расчёт', 'description' => 'После оценки состояния врач объяснит состав помощи и согласует стоимость до её начала.'));
     }
     $priceCards = '';
     foreach ($priceItems as $priceItem) {
@@ -398,14 +398,17 @@ if (!$isOutreach || !$isReferenceOutreach) {
         $priceName = is_scalar($priceItem['name'] ?? null) ? trim((string) $priceItem['name']) : $serviceName;
         $priceAmount = is_scalar($priceItem['price'] ?? null) ? trim((string) $priceItem['price']) : 'По согласованию';
         $priceDescription = is_scalar($priceItem['description'] ?? null) ? trim((string) $priceItem['description']) : '';
+        if ($priceAmount === 'По согласованию') { $priceAmount = 'Индивидуальный расчёт'; }
+        if (count($priceItems) > 1 && preg_match('/консультац|осмотр|при[её]м/iu', $priceName) === 1) { continue; }
         $priceAmountMarkup = preg_match('/^(.*?)\s*(₽)$/u', $priceAmount, $amountMatch) === 1
             ? $referenceEscape(trim($amountMatch[1])) . '<span>₽</span>'
             : $referenceEscape($priceAmount);
-        $priceCards .= '<article class="home-help-card"><div class="home-help-card__heading"><span data-heading-level="3" class="home-help-card__title">' . $referenceEscape($priceName) . '</span><p class="home-help-card__price">' . $priceAmountMarkup . '</p></div><dl class="home-help-card__details"><div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Описание</dt><dd>' . $referenceEscape($priceDescription !== '' ? $priceDescription : $priceName) . '</dd></div></dl><a class="home-help-card__order" href="tel:+79936021432">Уточнить стоимость<i aria-hidden="true" class="icon ph ph-arrow-right"></i></a></article>';
+        $priceDescription = $priceDescription !== '' ? $priceDescription : 'Врач объяснит состав услуги и возможные дополнительные расходы до её начала.';
+        $priceCards .= '<article class="home-help-card"><div class="home-help-card__heading"><span data-heading-level="3" class="home-help-card__title">' . $referenceEscape($priceName) . '</span><p class="home-help-card__price">' . $priceAmountMarkup . '</p></div><dl class="home-help-card__details"><div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Что важно знать</dt><dd>' . $referenceEscape($priceDescription) . '</dd></div></dl><a class="home-help-card__order" href="tel:+79936021432">Уточнить стоимость<i aria-hidden="true" class="icon ph ph-arrow-right"></i></a></article>';
     }
     $referenceMarkup = $replaceDivContentByClass($referenceMarkup, 'home-help-pricing__cards', $priceCards);
     if ($isOutreach && !$isReferenceOutreach) {
-        $outreachPricingSummary = 'Стоимость выезда и дальнейшей медицинской помощи указана отдельно в карточках выше. Врач сначала оценивает состояние пациента; состав помощи и цену процедур согласуют до их начала.';
+        $outreachPricingSummary = 'Дополнительные процедуры проводят после осмотра и согласования с пациентом.';
         $referenceMarkup = preg_replace(
             '~<p\\b[^>]*class="[^"]*\\bhome-help-pricing__verified\\b[^"]*"[^>]*>.*?</p>~si',
             '<p class="home-help-pricing__verified"><i aria-hidden="true" class="icon ph ph-info"></i><span>' . $referenceEscape($outreachPricingSummary) . '</span></p>',
@@ -417,22 +420,20 @@ if (!$isOutreach || !$isReferenceOutreach) {
 
 if (!$isOutreach) {
     $consultPrice = '';
-    $consultDescription = '';
     foreach ($priceItems as $priceItem) {
         if (is_array($priceItem) && preg_match('/консультац|осмотр|при[её]м/iu', (string) ($priceItem['name'] ?? '')) === 1) {
             $consultPrice = is_scalar($priceItem['price'] ?? null) ? trim((string) $priceItem['price']) : '';
-            $consultDescription = is_scalar($priceItem['description'] ?? null) ? trim((string) $priceItem['description']) : '';
             break;
         }
     }
+    if ($consultPrice === 'По согласованию') { $consultPrice = 'Индивидуальный расчёт'; }
     $consultPriceMarkup = preg_match('/^(.*?)\s*(₽)$/u', $consultPrice, $consultMatch) === 1
         ? $referenceEscape(trim($consultMatch[1])) . '<span>₽</span>'
-        : $referenceEscape($consultPrice !== '' ? $consultPrice : 'По согласованию');
+        : $referenceEscape($consultPrice !== '' ? $consultPrice : 'Индивидуальный расчёт');
     $referenceMarkup = preg_replace_callback('~(<p\b[^>]*class="[^"]*\bhome-help-consult__price\b[^"]*">).*?(</p>)~si', static fn($match) => $match[1] . $consultPriceMarkup . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
     $referenceMarkup = preg_replace_callback('~(<span\b(?=[^>]*\bclass="[^"]*\bhome-help-consult__title\b[^"]*")[^>]*>).*?(</span>)~si', static fn($match) => $match[1] . 'Консультация врача' . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
-    $consultCopy = '<p>В стоимость входит консультация врача и оценка состояния пациента.</p>'
-        . '<p>' . $referenceEscape($consultDescription !== '' ? $consultDescription : 'Врач объяснит подходящие варианты помощи и их стоимость до начала услуги.') . '</p>'
-        . '<p><strong>Согласованную стоимость сообщают до начала услуги.</strong></p>';
+    $consultCopy = '<p>Очный приём включает оценку состояния и рекомендации по лечению.</p>'
+        . '<p><strong>Дополнительные назначения и процедуры оплачиваются отдельно; их состав и стоимость согласуют до начала.</strong></p>';
     $referenceMarkup = $replaceDivContentByClass($referenceMarkup, 'home-help-consult__copy', $consultCopy);
 }
 
@@ -649,7 +650,7 @@ $statisticsCard = static function (array $stat, string $icon) use ($referenceEsc
     $value = is_scalar($stat['value'] ?? null) ? (string) $stat['value'] : '';
     $label = is_scalar($stat['label'] ?? null) ? (string) $stat['label'] : '';
     $note = is_scalar($stat['note'] ?? null) ? (string) $stat['note'] : '';
-    return '<li class="stats__item"><span aria-hidden="true" class="stats__icon"><i class="icon ' . $referenceEscape($icon) . '" aria-hidden="true"></i></span><p class="stats__value">' . $referenceEscape($value) . '</p><p class="stats__label">' . $referenceEscape($label) . '</p><p class="stats__note">' . $referenceEscape($note) . '</p></li>';
+    return '<li class="stats__item"><span aria-hidden="true" class="stats__icon"><i class="icon ph ' . $referenceEscape($icon) . '" aria-hidden="true"></i></span><p class="stats__value">' . $referenceEscape($value) . '</p><p class="stats__label">' . $referenceEscape($label) . '</p><p class="stats__note">' . $referenceEscape($note) . '</p></li>';
 };
 $statisticsCards = '';
 if ($locationKey === 'oblast') {
@@ -1189,7 +1190,7 @@ if ($clinicLocationMarkup !== '') {
     $referenceMarkup = str_replace($clinicLocationToken, $clinicLocationMarkup, $referenceMarkup);
 }
 
-echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1&v=global-h2-20261109-1&v=clinic-slider-20261109-3&v=requisites-download-20261110-1">' . "\n";
+echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1&v=global-h2-20261109-1&v=clinic-slider-20261109-3&v=requisites-download-20261110-1&v=home-help-price-wrap-20261111-1&v=locations-sticky-20261111-1&v=stats-icons-20261111-1">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/styles.css?v=service-reviews-restored-20261107-1&v=global-h2-20261109-1">' . "\n";
 $mainClass = $isOutreach ? 'service-page service-page--outreach' : 'service-page service-page--adapted';

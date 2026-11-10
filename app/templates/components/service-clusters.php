@@ -18,14 +18,15 @@ $serviceClustersTitle = is_scalar($serviceClustersTitle ?? null)
 $serviceClustersTitleMarkup = is_string($serviceClustersTitleMarkup ?? null)
     ? $serviceClustersTitleMarkup
     : $serviceClustersEscape($serviceClustersTitle);
+$serviceClustersShowTitle = isset($serviceClustersShowTitle) ? (bool) $serviceClustersShowTitle : true;
 $serviceClustersSectionId = is_string($serviceClustersSectionId ?? null)
     && preg_match('/\A[a-z][a-z0-9_-]*\z/', $serviceClustersSectionId) === 1
     ? $serviceClustersSectionId
     : '';
 ?>
 <?php if ($serviceClusters): ?>
-  <section class="services services--clusters"<?= $serviceClustersSectionId !== '' ? ' id="' . $serviceClustersEscape($serviceClustersSectionId) . '"' : '' ?> aria-labelledby="service-clusters-title">
-    <h2 class="services__title" id="service-clusters-title"><?= $serviceClustersTitleMarkup ?></h2>
+  <section class="services services--clusters"<?= $serviceClustersSectionId !== '' ? ' id="' . $serviceClustersEscape($serviceClustersSectionId) . '"' : '' ?> <?= $serviceClustersShowTitle ? 'aria-labelledby="service-clusters-title"' : 'aria-label="Каталог услуг"' ?>>
+    <?php if ($serviceClustersShowTitle): ?><h2 class="services__title" id="service-clusters-title"><?= $serviceClustersTitleMarkup ?></h2><?php endif; ?>
     <ul class="services__list">
       <?php foreach ($serviceClusters as $clusterIndex => $cluster): ?>
         <?php

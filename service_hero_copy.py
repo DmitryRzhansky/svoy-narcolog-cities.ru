@@ -315,7 +315,7 @@ def hero_features_for(category, slug, focus="", term="", service=""):
             ]
         return [
             feature("ph-stethoscope", "ОЦЕНКА СОСТОЯНИЯ", "до выбора лечебной тактики"),
-            feature("ph-notes", "ПЛАН ЛЕЧЕНИЯ", "с учётом показаний и истории пациента"),
+            feature("ph-notepad", "ПЛАН ЛЕЧЕНИЯ", "с учётом показаний и истории пациента"),
             feature("ph-eye", "НАБЛЮДЕНИЕ В ДИНАМИКЕ", "план корректируют по состоянию"),
         ]
     if category == "drug_treatment":
