@@ -284,6 +284,7 @@
   {
     "category": "other_dependencies",
     "title": "Лечение химических зависимостей",
+    "breadcrumb_title": "Химические зависимости",
     "url": "/uslugi/drugie-zavisimosti/",
     "services": [
       {
@@ -294,6 +295,7 @@
       },
       {
         "service_name": "Лечение лекарственной зависимости",
+        "breadcrumb_title": "Лекарственная зависимость",
         "slug": "drugie-zavisimosti/lekarstvennaya",
         "category": "other_dependencies",
         "url": "/uslugi/drugie-zavisimosti/lekarstvennaya/"
@@ -306,6 +308,7 @@
       },
       {
         "service_name": "Лечение зависимости от феназепама",
+        "breadcrumb_title": "Феназепам",
         "slug": "drugie-zavisimosti/lekarstvennaya/fenazepam",
         "category": "other_dependencies",
         "url": "/uslugi/drugie-zavisimosti/lekarstvennaya/fenazepam/"

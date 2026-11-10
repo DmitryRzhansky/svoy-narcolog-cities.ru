@@ -8,6 +8,84 @@ $headEscape = static function ($value): string {
 };
 $headPath = parse_url((string) ($page['canonical'] ?? ''), PHP_URL_PATH);
 $headIsServiceRoute = is_string($headPath) && str_starts_with($headPath, '/uslugi/');
+$headJsonLd = is_file($jsonLdFile) ? file_get_contents($jsonLdFile) : false;
+if (is_array($serviceBreadcrumbs ?? null) && $serviceBreadcrumbs && is_string($headJsonLd)) {
+    $breadcrumbListItems = array();
+    foreach ($serviceBreadcrumbs as $breadcrumb) {
+        if (!is_array($breadcrumb) || !is_scalar($breadcrumb['name'] ?? null)) { continue; }
+        $breadcrumbListItems[] = array(
+            '@type' => 'ListItem',
+            'position' => count($breadcrumbListItems) + 1,
+            'name' => (string) $breadcrumb['name'],
+            'item' => is_string($breadcrumb['url'] ?? null)
+                ? $breadcrumb['url']
+                : (string) ($page['canonical'] ?? ''),
+        );
+    }
+    $breadcrumbListTypeOffset = strpos($headJsonLd, '"@type": "BreadcrumbList"');
+    $breadcrumbListKeyOffset = $breadcrumbListTypeOffset === false
+        ? false
+        : strpos($headJsonLd, '"itemListElement"', $breadcrumbListTypeOffset);
+    $breadcrumbArrayStart = $breadcrumbListKeyOffset === false
+        ? false
+        : strpos($headJsonLd, '[', $breadcrumbListKeyOffset);
+    $encodedBreadcrumbItems = $breadcrumbListItems
+        ? json_encode(
+            $breadcrumbListItems,
+            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT
+                | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+        )
+        : false;
+    if ($breadcrumbArrayStart !== false && is_string($encodedBreadcrumbItems)) {
+        $arrayDepth = 0;
+        $insideJsonString = false;
+        $escapedJsonCharacter = false;
+        $breadcrumbArrayEnd = false;
+        for ($scanOffset = $breadcrumbArrayStart; $scanOffset < strlen($headJsonLd); $scanOffset++) {
+            $character = $headJsonLd[$scanOffset];
+            if ($insideJsonString) {
+                if ($escapedJsonCharacter) {
+                    $escapedJsonCharacter = false;
+                } elseif ($character === '\\') {
+                    $escapedJsonCharacter = true;
+                } elseif ($character === '"') {
+                    $insideJsonString = false;
+                }
+                continue;
+            }
+            if ($character === '"') {
+                $insideJsonString = true;
+            } elseif ($character === '[') {
+                $arrayDepth++;
+            } elseif ($character === ']') {
+                $arrayDepth--;
+                if ($arrayDepth === 0) {
+                    $breadcrumbArrayEnd = $scanOffset;
+                    break;
+                }
+            }
+        }
+        if ($breadcrumbArrayEnd !== false) {
+            $lineStart = strrpos(substr($headJsonLd, 0, $breadcrumbListKeyOffset), "\n");
+            $lineStart = $lineStart === false ? 0 : $lineStart + 1;
+            $indentLength = strspn($headJsonLd, " \t", $lineStart);
+            $baseIndent = substr($headJsonLd, $lineStart, $indentLength);
+            $jsonLines = explode("\n", $encodedBreadcrumbItems);
+            foreach ($jsonLines as $lineIndex => $jsonLine) {
+                if ($lineIndex === 0) { continue; }
+                preg_match('/\A( *)/', $jsonLine, $lineIndentMatch);
+                $lineIndent = $lineIndentMatch[1] ?? '';
+                $jsonLines[$lineIndex] = $baseIndent
+                    . str_repeat(' ', (int) (strlen($lineIndent) / 2))
+                    . substr($jsonLine, strlen($lineIndent));
+            }
+            $replacement = implode("\n", $jsonLines);
+            $headJsonLd = substr($headJsonLd, 0, $breadcrumbArrayStart)
+                . $replacement
+                . substr($headJsonLd, $breadcrumbArrayEnd + 1);
+        }
+    }
+}
 $headStylesheet = is_scalar($page['stylesheet_href'] ?? null) ? (string) $page['stylesheet_href'] : '';
 if ($headStylesheet !== '') {
     $headStylesheet .= (str_contains($headStylesheet, '?') ? '&' : '?') . 'v=global-h2-20261109-1&v=other-dependencies-20261109-1&v=requisites-download-20261110-1';
@@ -47,7 +125,7 @@ if ($headStylesheet !== '') {
     <link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css?v=service-icons-20261106-1">
 <?php endif; ?>
     <script type="application/ld+json">
-<?php readfile($jsonLdFile); echo "\r\n"; ?>
+<?php echo is_string($headJsonLd) ? $headJsonLd : ''; echo "\r\n"; ?>
     </script>
 
     <!-- Yandex.Metrika counter -->

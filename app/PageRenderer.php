@@ -131,6 +131,36 @@ final class PageRenderer
             }
         }
 
+        $currentRoute = $requestPath;
+        $servicePageCatalog = $this->servicePageCatalog;
+        $pageRegistry = $this->pages;
+        if ($templateKey !== 'service'
+            && preg_match('~\A/uslugi/(?:vyzov-narkologa|vyvod-iz-zapoya|kodirovanie-ot-alkogolya|kapelnitsa/(?:ot-zapoya|ot-pokhmelya))(?:/|\z)~', $requestPath) === 1) {
+            require $this->root . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR
+                . 'templates' . DIRECTORY_SEPARATOR . 'components' . DIRECTORY_SEPARATOR . 'legacy-service-context.php';
+        }
+        if ($templateName === 'uslugi__kapelnitsa') {
+            $locationKey = is_string($page['content_location'] ?? null) ? $page['content_location'] : 'ivanovo';
+            $locationNames = array(
+                'ivanovo' => 'Иваново',
+                'oblast' => 'Ивановская область',
+                'shuya' => 'Шуя',
+                'kineshma' => 'Кинешма',
+                'kokhma' => 'Кохма',
+                'furmanov' => 'Фурманов',
+                'privolzhsk' => 'Приволжск',
+            );
+            $serviceContent = array(
+                'source_slug' => 'kapelnitsa',
+                'service_name' => 'Капельница от алкоголя',
+                'location_key' => $locationKey,
+                'location_name' => $locationNames[$locationKey] ?? 'Иваново',
+            );
+        }
+        $serviceBreadcrumbs = is_array($serviceContent ?? null)
+            ? $this->buildServiceBreadcrumbs($requestPath, $page, $serviceContent)
+            : array();
+
         $pagePartials = array();
         $partialKinds = array('prefix', 'header', 'before_main', 'after_main', 'footer', 'suffix');
         foreach ($partialKinds as $kind) {
@@ -158,14 +188,135 @@ final class PageRenderer
             throw new RuntimeException('JSON-LD data is missing.');
         }
 
-        $currentRoute = $requestPath;
-        $servicePageCatalog = $this->servicePageCatalog;
-        $pageRegistry = $this->pages;
         ob_start();
         require $this->root . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR
             . 'templates' . DIRECTORY_SEPARATOR . 'layout.php';
         $renderedHtml = ob_get_clean();
         echo $this->normalizeH2Headings(is_string($renderedHtml) ? $renderedHtml : '');
+    }
+
+    private function buildServiceBreadcrumbs(string $requestPath, array $page, array $serviceContent): array
+    {
+        $serviceCatalogPath = $this->root . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR
+            . 'data' . DIRECTORY_SEPARATOR . 'service_catalog.json';
+        $serviceCatalogJson = @file_get_contents($serviceCatalogPath);
+        $serviceCatalog = $serviceCatalogJson === false ? array() : json_decode($serviceCatalogJson, true);
+        $serviceCatalog = is_array($serviceCatalog) ? $serviceCatalog : array();
+
+        $serviceSlug = is_scalar($serviceContent['source_slug'] ?? null)
+            ? trim((string) $serviceContent['source_slug'], '/')
+            : '';
+        $serviceName = is_scalar($serviceContent['service_name'] ?? null)
+            ? trim((string) $serviceContent['service_name'])
+            : 'Наркологическая помощь';
+        $groupTitle = '';
+        $groupUrl = '';
+        $groupRootSlug = '';
+        $serviceBreadcrumbTitle = '';
+
+        foreach ($serviceCatalog as $group) {
+            if (!is_array($group) || !is_array($group['services'] ?? null)) {
+                continue;
+            }
+
+            $groupUrlCandidate = is_string($group['url'] ?? null) ? trim($group['url']) : '';
+            if ($groupUrlCandidate === '') {
+                $firstService = $group['services'][0] ?? array();
+                $groupUrlCandidate = is_array($firstService) && is_string($firstService['url'] ?? null)
+                    ? trim($firstService['url'])
+                    : '';
+            }
+            $groupPath = is_string($groupUrlCandidate) ? parse_url($groupUrlCandidate, PHP_URL_PATH) : false;
+            if (!is_string($groupPath) || !str_starts_with($groupPath, '/uslugi/')) {
+                continue;
+            }
+            $candidateRootSlug = trim(substr($groupPath, strlen('/uslugi/')), '/');
+            if ($candidateRootSlug === '') {
+                continue;
+            }
+
+            $matchedService = null;
+            foreach ($group['services'] as $serviceEntry) {
+                if (is_array($serviceEntry) && is_string($serviceEntry['slug'] ?? null)
+                    && trim($serviceEntry['slug'], '/') === $serviceSlug) {
+                    $matchedService = $serviceEntry;
+                    break;
+                }
+            }
+
+            if ($serviceSlug !== $candidateRootSlug && $matchedService === null) {
+                continue;
+            }
+
+            $groupTitle = is_scalar($group['breadcrumb_title'] ?? null)
+                ? trim((string) $group['breadcrumb_title'])
+                : (is_scalar($group['title'] ?? null) ? trim((string) $group['title']) : '');
+            $groupUrl = rtrim($groupPath, '/') . '/';
+            $groupRootSlug = $candidateRootSlug;
+            $serviceBreadcrumbTitle = is_array($matchedService)
+                && is_scalar($matchedService['breadcrumb_title'] ?? null)
+                ? trim((string) $matchedService['breadcrumb_title'])
+                : '';
+            break;
+        }
+
+        $canonicalPath = parse_url((string) ($page['canonical'] ?? $requestPath), PHP_URL_PATH);
+        $canonicalPath = is_string($canonicalPath) ? $canonicalPath : $requestPath;
+        $servicePrefix = '/uslugi/' . ($serviceSlug !== '' ? $serviceSlug . '/' : '');
+        $locationSuffix = str_starts_with($canonicalPath, $servicePrefix)
+            ? substr($canonicalPath, strlen($servicePrefix))
+            : '';
+        if ($locationSuffix === '' && preg_match('~/oblast/(?:[^/]+/)?\z~', $canonicalPath, $locationSuffixMatch, PREG_OFFSET_CAPTURE) === 1) {
+            $locationSuffix = substr($canonicalPath, $locationSuffixMatch[0][1] + 1);
+        }
+        $locationKey = is_string($page['content_location'] ?? null)
+            ? $page['content_location']
+            : (is_string($serviceContent['location_key'] ?? null) ? $serviceContent['location_key'] : 'ivanovo');
+
+        $absoluteUrl = static function (string $path): string {
+            return 'https://svoy-narcolog.ru/' . ltrim($path, '/');
+        };
+        $breadcrumbs = array(
+            array('name' => 'Главная', 'url' => 'https://svoy-narcolog.ru/'),
+            array('name' => 'Услуги', 'url' => 'https://svoy-narcolog.ru/uslugi/'),
+        );
+
+        if ($locationKey === 'oblast') {
+            $breadcrumbs[] = array('name' => 'Ивановская область', 'type' => 'location');
+        } elseif ($locationKey !== 'ivanovo') {
+            $regionPath = preg_replace('~/oblast/[^/]+/\z~', '/oblast/', $canonicalPath);
+            if (!is_string($regionPath) || $regionPath === $canonicalPath) {
+                $regionPath = '/uslugi/' . $serviceSlug . '/oblast/';
+            }
+            $breadcrumbs[] = array('name' => 'Ивановская область', 'url' => $absoluteUrl($regionPath));
+            $cityName = is_scalar($serviceContent['location_name'] ?? null)
+                ? trim((string) $serviceContent['location_name'])
+                : $locationKey;
+            $breadcrumbs[] = array('name' => $cityName, 'type' => 'location');
+        } else {
+            $cityName = is_scalar($serviceContent['location_name'] ?? null)
+                ? trim((string) $serviceContent['location_name'])
+                : 'Иваново';
+            $breadcrumbs[] = array('name' => $cityName, 'type' => 'location');
+        }
+
+        $isGroupRoot = $groupRootSlug !== '' && $serviceSlug === $groupRootSlug;
+        if ($groupTitle !== '' && !$isGroupRoot) {
+            $groupPath = $groupUrl . $locationSuffix;
+            $groupRouteExists = isset($this->pages[$groupPath]);
+            $groupCrumb = array('name' => $groupTitle);
+            if ($groupRouteExists) {
+                $groupCrumb['url'] = $absoluteUrl($groupPath);
+            }
+            $breadcrumbs[] = $groupCrumb;
+        }
+
+        $currentTitle = $isGroupRoot && $groupTitle !== ''
+            ? $groupTitle
+            : ($serviceBreadcrumbTitle !== '' ? $serviceBreadcrumbTitle : $serviceName);
+        $breadcrumbs[] = array('name' => $currentTitle, 'type' => 'current');
+
+        return $breadcrumbs;
     }
 
     private function normalizeH2Headings(string $html): string

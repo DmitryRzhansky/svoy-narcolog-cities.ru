@@ -260,19 +260,27 @@ if ($isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-o
 }
 $heroHeading = '<h1 class="hero__title" id="hero-title">' . $highlightLocation($serviceHeading) . '</h1>';
 $referenceMarkup = preg_replace('~<h1\b[^>]*class="[^"]*\bhero__title\b[^"]*"[^>]*>.*?</h1>~si', $heroHeading, $referenceMarkup, 1) ?? $referenceMarkup;
-$referenceMarkup = preg_replace_callback('~(<span\b[^>]*class="[^"]*\bhero__breadcrumbs-current\b[^"]*"[^>]*>).*?(</span>)~si', static fn($match) => $match[1] . $referenceEscape($serviceName) . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
-if ($locationKey !== 'ivanovo' && $locationKey !== 'oblast' && is_string($currentRoute ?? null)) {
-    $regionBreadcrumbHref = preg_replace('~/oblast/[^/]+/\z~u', '/oblast/', $currentRoute, 1);
-    if (is_string($regionBreadcrumbHref) && $regionBreadcrumbHref !== $currentRoute) {
-        $regionBreadcrumb = '<li class="hero__breadcrumbs-item"><a class="hero__breadcrumbs-link" href="' . $referenceEscape($regionBreadcrumbHref) . '">Ивановская область</a></li>';
-        $referenceMarkup = preg_replace_callback(
-            '~(<li\b(?=[^>]*\bclass="[^"]*\bhero__breadcrumbs-item\b[^"]*")[^>]*>\s*<span\b(?=[^>]*\bclass="[^"]*\bhero__breadcrumbs-city\b[^"]*")[^>]*>.*?</span>\s*</li>)~si',
-            static fn($match) => $regionBreadcrumb . $match[1],
-            $referenceMarkup,
-            1
-        ) ?? $referenceMarkup;
+$breadcrumbItemsMarkup = '';
+foreach (is_array($serviceBreadcrumbs ?? null) ? $serviceBreadcrumbs : array() as $breadcrumb) {
+    if (!is_array($breadcrumb) || !is_scalar($breadcrumb['name'] ?? null)) { continue; }
+    $breadcrumbName = $referenceEscape($breadcrumb['name']);
+    $breadcrumbUrl = is_string($breadcrumb['url'] ?? null) ? trim($breadcrumb['url']) : '';
+    $breadcrumbType = is_string($breadcrumb['type'] ?? null) ? $breadcrumb['type'] : '';
+    if ($breadcrumbUrl !== '') {
+        $breadcrumbContent = '<a class="hero__breadcrumbs-link" href="' . $referenceEscape($breadcrumbUrl) . '">' . $breadcrumbName . '</a>';
+    } elseif ($breadcrumbType === 'location') {
+        $breadcrumbContent = '<span class="hero__breadcrumbs-city">' . $breadcrumbName . '</span>';
+    } else {
+        $breadcrumbContent = '<span class="hero__breadcrumbs-current">' . $breadcrumbName . '</span>';
     }
+    $breadcrumbItemsMarkup .= '<li class="hero__breadcrumbs-item">' . $breadcrumbContent . '</li>';
 }
+$referenceMarkup = preg_replace_callback(
+    '~(<ol\b(?=[^>]*\bclass="[^"]*\bhero__breadcrumbs-list\b[^"]*")[^>]*>).*?(</ol>)~si',
+    static fn($match) => $match[1] . $breadcrumbItemsMarkup . $match[2],
+    $referenceMarkup,
+    1
+) ?? $referenceMarkup;
 $referenceMarkup = preg_replace_callback('~Обновлены заголовок и описание страницы «[^»]+»~u', static fn($match) => 'Обновлены заголовок и описание страницы «' . $referenceEscape($serviceHeading) . '»', $referenceMarkup, 1) ?? $referenceMarkup;
 if ($serviceSlug !== '' && $serviceSlug !== 'vyzov-narkologa') {
     $referenceMarkup = preg_replace('~Актуализирован раздел вопросов и ответов о вызове врача на дом~u', 'Актуализирован раздел вопросов и ответов по услуге «' . $referenceEscape($serviceName) . '»', $referenceMarkup, 1) ?? $referenceMarkup;

@@ -67,6 +67,7 @@ $serviceContent = [
     'service_name' => $legacyService['name'],
     'location_name' => $legacyCity['name'],
     'location_prepositional' => $legacyCity['prep'],
+    'location_key' => $legacyCity['key'],
     'related_title' => $legacyRelatedTitle,
     'related_intro' => $legacyServiceRelations[$legacyMatch[1]],
     'category' => $legacyService['category'],
