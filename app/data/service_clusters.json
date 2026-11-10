@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Вызов нарколога на дом",
+    "description": "Врач оценит состояние, осмотрит пациента и обсудит подходящий формат помощи.",
+    "url": "/uslugi/vyzov-narkologa/",
+    "image": "/assets/images/services/service-home.webp"
+  },
+  {
+    "title": "Капельница от алкоголя",
+    "description": "Врач назначает инфузионную терапию после осмотра и при наличии показаний.",
+    "url": "/uslugi/kapelnitsa/",
+    "image": "/assets/images/services/service-drip.webp"
+  },
+  {
+    "title": "Вывод из запоя",
+    "description": "Медицинская помощь после длительного употребления алкоголя на дому или в стационаре.",
+    "url": "/uslugi/vyvod-iz-zapoya/",
+    "image": "/assets/images/services/service-withdrawal.webp"
+  },
+  {
+    "title": "Кодирование от алкоголя",
+    "description": "Варианты кодирования врач обсуждает после консультации и оценки состояния.",
+    "url": "/uslugi/kodirovanie-ot-alkogolya/",
+    "image": "/assets/images/services/service-coding.webp"
+  },
+  {
+    "title": "Лечение химических зависимостей",
+    "description": "Помощь при зависимости от лекарств и других психоактивных веществ.",
+    "url": "/uslugi/drugie-zavisimosti/",
+    "image": "/assets/images/service-illustrations/drug.webp"
+  },
+  {
+    "title": "Лечение наркомании",
+    "description": "Врач оценит состояние и обсудит варианты лечения зависимости от наркотических веществ.",
+    "url": "/uslugi/lechenie-narkomanii/",
+    "image": "/assets/images/services/service-drug-treatment.webp"
+  },
+  {
+    "title": "Раскодирование",
+    "description": "Врач оценит способ кодирования и обсудит медицински обоснованный вариант.",
+    "url": "/uslugi/kodirovanie/raskodirovanie/",
+    "image": "/assets/images/services/service-decoding.webp"
+  },
+  {
+    "title": "Снятие ломки",
+    "description": "Врач оценит симптомы отмены и подберёт необходимую медицинскую помощь.",
+    "url": "/uslugi/snyatie-lomki/",
+    "image": "/assets/images/services/service-withdrawal-relief.webp"
+  },
+  {
+    "title": "Лечение алкоголизма",
+    "description": "Индивидуальный план помощи при алкогольной зависимости после консультации.",
+    "url": "/uslugi/lechenie-alkogolizma/",
+    "image": "/assets/images/services/service-alcohol-treatment.webp"
+  },
+  {
+    "title": "Реабилитация",
+    "description": "Поддержка восстановления и возвращения к повседневной жизни после лечения.",
+    "url": "/uslugi/reabilitaciya/",
+    "image": "/assets/images/services/service-rehabilitation.webp"
+  }
+]

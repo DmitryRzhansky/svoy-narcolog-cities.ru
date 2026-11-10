@@ -189,3 +189,43 @@
   -webkit-mask-image: url("../../icons/moon-stars.svg");
   mask-image: url("../../icons/moon-stars.svg");
 }
+
+.icon--car {
+  -webkit-mask-image: url("../../icons/car.svg");
+  mask-image: url("../../icons/car.svg");
+}
+
+.icon--bus {
+  -webkit-mask-image: url("../../icons/bus.svg");
+  mask-image: url("../../icons/bus.svg");
+}
+
+.icon--parking {
+  -webkit-mask-image: url("../../icons/parking.svg");
+  mask-image: url("../../icons/parking.svg");
+}
+
+.icon--video {
+  -webkit-mask-image: url("../../icons/video.svg");
+  mask-image: url("../../icons/video.svg");
+}
+
+.icon--receipt {
+  -webkit-mask-image: url("../../icons/receipt.svg");
+  mask-image: url("../../icons/receipt.svg");
+}
+
+.icon--download {
+  -webkit-mask-image: url("../../icons/download.svg");
+  mask-image: url("../../icons/download.svg");
+}
+
+.icon--wheelchair {
+  -webkit-mask-image: url("../../icons/wheelchair.svg");
+  mask-image: url("../../icons/wheelchair.svg");
+}
+
+.icon--bell {
+  -webkit-mask-image: url("../../icons/bell.svg");
+  mask-image: url("../../icons/bell.svg");
+}

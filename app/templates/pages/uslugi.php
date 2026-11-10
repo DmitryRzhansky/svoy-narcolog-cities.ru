@@ -21,136 +21,7 @@
             <a class="services__lead-phone" href="tel:+79936021432">+7&nbsp;(993)&nbsp;602-14-32</a>
           </span>
         </p>
-        <ul class="services__list">
-          <li>
-            <article class="service-card">
-              <a class="service-card__link" href="/uslugi/vyzov-narkologa/">
-                <span class="service-card__media">
-                  <img
-                    class="service-card__image"
-                    src="../assets/images/services/service-home.webp"
-                    alt=""
-                    width="1280"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                  <span class="service-card__shade"></span>
-                </span>
-                <span class="service-card__dots" aria-hidden="true">
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot"></span>
-                  <span class="service-card__dot"></span>
-                  <span class="service-card__dot"></span>
-                </span>
-                <span class="service-card__corner" aria-hidden="true">
-                  <span class="icon icon--arrow-up"></span>
-                </span>
-                <span class="service-card__body">
-                  <span class="service-card__title">Вызов нарколога на дом</span>
-                  <p class="service-card__text">Врач приезжает на дом: осмотр, помощь и лечение без поездки в клинику.</p>
-                  <span class="service-card__cta">Перейти</span>
-                </span>
-              </a>
-            </article>
-          </li>
-          <li>
-            <article class="service-card">
-              <a class="service-card__link" href="/uslugi/kapelnitsa/">
-                <span class="service-card__media">
-                  <img
-                    class="service-card__image"
-                    src="../assets/images/services/service-drip.webp"
-                    alt=""
-                    width="1280"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                  <span class="service-card__shade"></span>
-                </span>
-                <span class="service-card__dots" aria-hidden="true">
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot"></span>
-                  <span class="service-card__dot"></span>
-                </span>
-                <span class="service-card__corner" aria-hidden="true">
-                  <span class="icon icon--arrow-up"></span>
-                </span>
-                <span class="service-card__body">
-                  <span class="service-card__title">Капельница от алкоголя</span>
-                  <p class="service-card__text">Капельница для снятия интоксикации и восстановления состояния после запоя.</p>
-                  <span class="service-card__cta">Перейти</span>
-                </span>
-              </a>
-            </article>
-          </li>
-          <li>
-            <article class="service-card">
-              <a class="service-card__link" href="/uslugi/vyvod-iz-zapoya/">
-                <span class="service-card__media">
-                  <img
-                    class="service-card__image"
-                    src="../assets/images/services/service-withdrawal.webp"
-                    alt=""
-                    width="1280"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                  <span class="service-card__shade"></span>
-                </span>
-                <span class="service-card__dots" aria-hidden="true">
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot"></span>
-                </span>
-                <span class="service-card__corner" aria-hidden="true">
-                  <span class="icon icon--arrow-up"></span>
-                </span>
-                <span class="service-card__body">
-                  <span class="service-card__title">Вывод из запоя</span>
-                  <p class="service-card__text">Вывод из запоя на дому или в стационаре — круглосуточно и анонимно.</p>
-                  <span class="service-card__cta">Перейти</span>
-                </span>
-              </a>
-            </article>
-          </li>
-          <li>
-            <article class="service-card">
-              <a class="service-card__link" href="/uslugi/kodirovanie-ot-alkogolya/">
-                <span class="service-card__media">
-                  <img
-                    class="service-card__image"
-                    src="../assets/images/services/service-coding.webp"
-                    alt=""
-                    width="1280"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                  <span class="service-card__shade"></span>
-                </span>
-                <span class="service-card__dots" aria-hidden="true">
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot service-card__dot--active"></span>
-                </span>
-                <span class="service-card__corner" aria-hidden="true">
-                  <span class="icon icon--arrow-up"></span>
-                </span>
-                <span class="service-card__body">
-                  <span class="service-card__title">Кодирование от алкоголя</span>
-                  <p class="service-card__text">Кодирование медикаментозными и психотерапевтическими методами, конфиденциально.</p>
-                  <span class="service-card__cta">Перейти</span>
-                </span>
-              </a>
-            </article>
-          </li>
-        </ul>
+        <?php $serviceClustersTitle = 'Наши услуги'; require __DIR__ . '/../components/service-clusters.php'; ?>
       </section>
 
       <?php require __DIR__ . '/../components/service-catalog.php'; ?>
@@ -238,6 +109,7 @@
             ></iframe>
           </div>
         </div>
-      </section>
+      <?php require __DIR__ . '/../components/location-details.php'; ?>
+</section>
 
     </main>

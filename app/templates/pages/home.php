@@ -273,64 +273,26 @@
         </ul>
       </section>
 
-      <section class="advantages" aria-labelledby="advantages-title">
-        <h2 class="advantages__title" id="advantages-title">
-          Наши <span class="title-accent">преимущества</span>
-        </h2>
-        <ul class="advantages__list">
-          <li>
-            <article class="advantage">
-              <span class="icon icon--shield advantage__icon" aria-hidden="true"></span>
-              <span class="advantage__title">Полная анонимность</span>
-              <p class="advantage__text">
-                Без постановки на учёт. Данные пациента не передаём третьим лицам.
-              </p>
-            </article>
+      <section class="service-page__section service-advantages" aria-labelledby="service-advantages-title">
+        <div class="service-advantages__header">
+          <h2 class="service-page__title" id="service-advantages-title">Что отличает нашу <span class="title-accent">клинику</span></h2>
+        </div>
+        <ul class="service-advantages__grid">
+          <li class="service-advantages__card">
+            <img src="assets/images/service-illustrations/adv-assessment.webp" alt="" width="480" height="270" loading="lazy" decoding="async">
+            <div><span data-heading-level="3">Врач оценивает состояние перед назначениями</span><p>Специалист уточняет жалобы, историю лечения, сопутствующие заболевания и принимаемые препараты. Тактику обсуждают после оценки состояния пациента.</p></div>
           </li>
-          <li>
-            <article class="advantage">
-              <span class="icon icon--ambulance advantage__icon" aria-hidden="true"></span>
-              <span class="advantage__title">Выезд 24/7</span>
-              <p class="advantage__text">
-                Бригада выезжает по Иваново и области в любое время суток, включая праздники.
-              </p>
-            </article>
+          <li class="service-advantages__card">
+            <img src="assets/images/service-illustrations/adv-plan.webp" alt="" width="480" height="270" loading="lazy" decoding="async">
+            <div><span data-heading-level="3">План помощи подбирается индивидуально</span><p>Врач объясняет возможные варианты, их задачи и ограничения. Формат и назначения зависят от состояния и медицинских показаний.</p></div>
           </li>
-          <li>
-            <article class="advantage">
-              <span class="icon icon--stethoscope advantage__icon" aria-hidden="true"></span>
-              <span class="advantage__title">Врачи с опытом от 10 лет</span>
-              <p class="advantage__text">
-                Психиатры-наркологи, фельдшеры и медсёстры с практикой экстренной помощи.
-              </p>
-            </article>
+          <li class="service-advantages__card">
+            <img src="assets/images/service-illustrations/adv-payment.webp" alt="" width="480" height="270" loading="lazy" decoding="async">
+            <div><span data-heading-level="3">Порядок и стоимость обсуждаются заранее</span><p>До начала услуги пациенту объясняют порядок действий и стоимость. Дополнительные назначения и их цена согласуются до их выполнения.</p></div>
           </li>
-          <li>
-            <article class="advantage">
-              <span class="icon icon--certificate advantage__icon" aria-hidden="true"></span>
-              <span class="advantage__title">Лицензированная клиника</span>
-              <p class="advantage__text">
-                Работаем официально. Лицензию и документы можно проверить в открытом реестре.
-              </p>
-            </article>
-          </li>
-          <li>
-            <article class="advantage">
-              <span class="icon icon--house advantage__icon" aria-hidden="true"></span>
-              <span class="advantage__title">Дом или стационар</span>
-              <p class="advantage__text">
-                Помощь на адресе пациента или в клинике — формат выбираем по состоянию.
-              </p>
-            </article>
-          </li>
-          <li>
-            <article class="advantage">
-              <span class="icon icon--heart advantage__icon" aria-hidden="true"></span>
-              <span class="advantage__title">Поддержка после визита</span>
-              <p class="advantage__text">
-                Оставляем рекомендации и остаёмся на связи, если нужно скорректировать лечение.
-              </p>
-            </article>
+          <li class="service-advantages__card">
+            <img src="assets/images/service-illustrations/adv-clinic.webp" alt="" width="480" height="270" loading="lazy" decoding="async">
+            <div><span data-heading-level="3">Пациент понимает дальнейшие шаги</span><p>После консультации врач даёт рекомендации о продолжении лечения и повторном обращении, а также объясняет, когда нужна срочная медицинская помощь.</p></div>
           </li>
         </ul>
       </section>
@@ -692,176 +654,7 @@
 
       </section>
 
-      <section class="services" id="services" aria-labelledby="services-title">
-        <h2 class="services__title" id="services-title">Наши <span class="title-accent">услуги</span></h2>
-        <ul class="services__list">
-          <li>
-            <article class="service-card">
-              <a class="service-card__link" href="/uslugi/vyzov-narkologa/">
-                <span class="service-card__media">
-                  <img
-                    class="service-card__image"
-                    src="assets/images/services/service-home.webp"
-                    alt=""
-                    width="1280"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                  <span class="service-card__shade"></span>
-                </span>
-                <span class="service-card__dots" aria-hidden="true">
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot"></span>
-                  <span class="service-card__dot"></span>
-                  <span class="service-card__dot"></span>
-                  <span class="service-card__dot"></span>
-                </span>
-                <span class="service-card__corner" aria-hidden="true">
-                  <span class="icon icon--arrow-up"></span>
-                </span>
-                <span class="service-card__body">
-                  <span class="service-card__title">Вызов нарколога на дом</span>
-                  <p class="service-card__text">Врач приезжает на дом: осмотр, помощь и лечение без поездки в клинику.</p>
-                  <span class="service-card__cta">Перейти</span>
-                </span>
-              </a>
-            </article>
-          </li>
-          <li>
-            <article class="service-card">
-              <a class="service-card__link" href="/uslugi/kapelnitsa/">
-                <span class="service-card__media">
-                  <img
-                    class="service-card__image"
-                    src="assets/images/services/service-drip.webp"
-                    alt=""
-                    width="1280"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                  <span class="service-card__shade"></span>
-                </span>
-                <span class="service-card__dots" aria-hidden="true">
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot"></span>
-                  <span class="service-card__dot"></span>
-                  <span class="service-card__dot"></span>
-                </span>
-                <span class="service-card__corner" aria-hidden="true">
-                  <span class="icon icon--arrow-up"></span>
-                </span>
-                <span class="service-card__body">
-                  <span class="service-card__title">Капельница от алкоголя</span>
-                  <p class="service-card__text">Капельница для снятия интоксикации и восстановления состояния после запоя.</p>
-                  <span class="service-card__cta">Перейти</span>
-                </span>
-              </a>
-            </article>
-          </li>
-          <li>
-            <article class="service-card">
-              <a class="service-card__link" href="/uslugi/vyvod-iz-zapoya/">
-                <span class="service-card__media">
-                  <img
-                    class="service-card__image"
-                    src="assets/images/services/service-withdrawal.webp"
-                    alt=""
-                    width="1280"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                  <span class="service-card__shade"></span>
-                </span>
-                <span class="service-card__dots" aria-hidden="true">
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot"></span>
-                  <span class="service-card__dot"></span>
-                </span>
-                <span class="service-card__corner" aria-hidden="true">
-                  <span class="icon icon--arrow-up"></span>
-                </span>
-                <span class="service-card__body">
-                  <span class="service-card__title">Вывод из запоя</span>
-                  <p class="service-card__text">Вывод из запоя на дому или в стационаре — круглосуточно и анонимно.</p>
-                  <span class="service-card__cta">Перейти</span>
-                </span>
-              </a>
-            </article>
-          </li>
-          <li>
-            <article class="service-card">
-              <a class="service-card__link" href="/uslugi/kodirovanie-ot-alkogolya/">
-                <span class="service-card__media">
-                  <img
-                    class="service-card__image"
-                    src="assets/images/services/service-coding.webp"
-                    alt=""
-                    width="1280"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                  <span class="service-card__shade"></span>
-                </span>
-                <span class="service-card__dots" aria-hidden="true">
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot"></span>
-                </span>
-                <span class="service-card__corner" aria-hidden="true">
-                  <span class="icon icon--arrow-up"></span>
-                </span>
-                <span class="service-card__body">
-                  <span class="service-card__title">Кодирование от алкоголя</span>
-                  <p class="service-card__text">Кодирование медикаментозными и психотерапевтическими методами, конфиденциально.</p>
-                  <span class="service-card__cta">Перейти</span>
-                </span>
-              </a>
-            </article>
-          </li>
-          <li>
-            <article class="service-card">
-              <a class="service-card__link" href="/uslugi/drugie-zavisimosti/">
-                <span class="service-card__media">
-                  <img
-                    class="service-card__image"
-                    src="assets/images/service-illustrations/drug.webp"
-                    alt=""
-                    width="1280"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                  <span class="service-card__shade"></span>
-                </span>
-                <span class="service-card__dots" aria-hidden="true">
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot service-card__dot--active"></span>
-                  <span class="service-card__dot service-card__dot--active"></span>
-                </span>
-                <span class="service-card__corner" aria-hidden="true">
-                  <span class="icon icon--arrow-up"></span>
-                </span>
-                <span class="service-card__body">
-                  <span class="service-card__title">Лечение химических зависимостей</span>
-                  <p class="service-card__text">Помощь при токсикомании и зависимости от лекарств.</p>
-                  <span class="service-card__cta">Перейти</span>
-                </span>
-              </a>
-            </article>
-          </li>
-        </ul>
-      </section>
+      <?php $serviceClustersTitleMarkup = 'Наши <span class="title-accent">услуги</span>'; $serviceClustersSectionId = 'services'; require __DIR__ . '/../components/service-clusters.php'; ?>
 
       <section class="stages" aria-labelledby="stages-title">
         <h2 class="stages__title" id="stages-title">
@@ -2283,6 +2076,7 @@
             ></iframe>
           </div>
         </div>
-      </section>
+      <?php require __DIR__ . '/../components/location-details.php'; ?>
+</section>
 
     </main>

@@ -557,24 +557,8 @@ if (!$isReferenceOutreach && $relatedMarkup !== '') {
 }
 
 if (!$isOutreach) {
+    [$referenceMarkup, $unusedServiceAdvantagesMarkup] = $extractSectionByClass($referenceMarkup, 'service-advantages', '');
     $referenceMarkup = preg_replace_callback('~(<h2\b(?=[^>]*\bid="doctors-title")[^>]*>).*?(</h2>)~si', static fn($match) => $match[1] . 'Врачи <span class="title-accent">клиники</span>' . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
-    $referenceMarkup = preg_replace_callback('~(<h2\b(?=[^>]*\bid="service-advantages-title")[^>]*>).*?(</h2>)~si', static fn($match) => $match[1] . 'ЧТО ОТЛИЧАЕТ НАШУ <span class="title-accent">КЛИНИКУ</span>' . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
-    $advantageCopies = array(
-        array('Врач оценивает состояние перед назначениями', 'Специалист уточняет жалобы, историю лечения, сопутствующие заболевания и принимаемые препараты. Тактику обсуждают после оценки состояния пациента.', 'adv-assessment'),
-        array('План помощи подбирается индивидуально', 'Врач объясняет возможные варианты, их задачи и ограничения. Формат и назначения зависят от состояния и медицинских показаний.', 'adv-plan'),
-        array('Порядок и стоимость обсуждаются заранее', 'До начала услуги пациенту объясняют порядок действий и стоимость. Дополнительные назначения и их цена согласуются до их выполнения.', 'adv-payment'),
-        array('Пациент понимает дальнейшие шаги', 'После консультации врач даёт рекомендации о продолжении лечения и повторном обращении, а также объясняет, когда нужна срочная медицинская помощь.', 'adv-clinic'),
-    );
-    $referenceMarkup = preg_replace_callback('~<li\b(?=[^>]*\bclass="[^\"]*\bservice-advantages__card\b[^\"]*")[^>]*>.*?</li>~si', static function ($match) use (&$advantageCopies, $referenceEscape) {
-        $copy = array_shift($advantageCopies);
-        if (!is_array($copy)) { return ''; }
-        $card = $match[0];
-        $card = preg_replace('~\balt="[^"]*"~i', 'alt=""', $card, 1) ?? $card;
-        $card = preg_replace('~\bsrc="[^"]*service-illustrations/[^\"]+"~i', 'src="/assets/images/service-illustrations/' . $copy[2] . '.webp"', $card, 1) ?? $card;
-        $card = preg_replace('~(<span\b(?=[^>]*\bdata-heading-level="3")[^>]*>).*?(</span>)~si', '$1' . $referenceEscape($copy[0]) . '$2', $card, 1) ?? $card;
-        $card = preg_replace('~(<p\b[^>]*>).*?(</p>)~si', '$1' . $referenceEscape($copy[1]) . '$2', $card, 1) ?? $card;
-        return $card;
-    }, $referenceMarkup, 4) ?? $referenceMarkup;
 }
 
 if (!$isReferenceOutreach) {
@@ -1164,10 +1148,16 @@ if ($clinicLocationMarkup !== '') {
     $referenceMarkup = str_replace($clinicLocationToken, $clinicLocationMarkup, $referenceMarkup);
 }
 
+$serviceClustersTitle = 'Другие направления помощи';
+ob_start();
+require __DIR__ . '/service-clusters.php';
+$serviceClustersMarkup = ob_get_clean();
+$serviceClustersMarkup = is_string($serviceClustersMarkup) ? $serviceClustersMarkup : '';
+
 echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1&v=global-h2-20261109-1&v=clinic-slider-20261109-3">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/styles.css?v=service-reviews-restored-20261107-1&v=global-h2-20261109-1">' . "\n";
 $mainClass = $isOutreach ? 'service-page service-page--outreach' : 'service-page service-page--adapted';
-echo '<main id="content" class="' . $referenceEscape($mainClass) . '">' . "\n" . $referenceMarkup . "\n</main>\n";
+echo '<main id="content" class="' . $referenceEscape($mainClass) . '">' . "\n" . $referenceMarkup . "\n" . $serviceClustersMarkup . "\n</main>\n";
 echo "\n<script type=\"module\" src=\"/assets/js/modules/service-outreach-rich.js?v=clinic-slider-20261109-3\"></script>\n";
 echo "<script type=\"module\" src=\"/assets/js/modules/outreach-reference-review-tabs.js?v=reference-service-copy-20261106-1\"></script>\n";

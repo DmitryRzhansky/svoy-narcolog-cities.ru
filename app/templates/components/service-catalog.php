@@ -24,8 +24,15 @@ $serviceCatalogEscape = static function ($value): string {
         <?php if (!is_array($group) || empty($group['services']) || !is_array($group['services'])) { continue; } ?>
         <?php $groupId = 'service-catalog-group-' . (int) $groupIndex; ?>
         <?php $groupAnchor = ($group['category'] ?? '') === 'other_dependencies' ? 'other-dependencies' : ''; ?>
+        <?php
+          $groupLandingUrl = is_string($group['url'] ?? null)
+              ? $group['url']
+              : (is_array($group['services'][0] ?? null) ? ($group['services'][0]['url'] ?? '') : '');
+          $groupLandingUrlIsSafe = is_string($groupLandingUrl)
+              && preg_match('/\A\/uslugi\/(?!\/)[^\s<>"\']*\z/', $groupLandingUrl) === 1;
+        ?>
         <section class="service-catalog__group"<?= $groupAnchor !== '' ? ' id="' . $groupAnchor . '"' : '' ?> aria-labelledby="<?= $groupId ?>">
-          <span data-heading-level="3" class="service-catalog__group-title" id="<?= $groupId ?>"><?php if (($group['category'] ?? '') === 'other_dependencies'): ?><a href="/uslugi/drugie-zavisimosti/"><?= $serviceCatalogEscape($group['title'] ?? '') ?></a><?php else: ?><?= $serviceCatalogEscape($group['title'] ?? '') ?><?php endif; ?></span>
+          <span data-heading-level="3" class="service-catalog__group-title" id="<?= $groupId ?>"><?php if ($groupLandingUrlIsSafe): ?><a href="<?= $serviceCatalogEscape($groupLandingUrl) ?>"><?= $serviceCatalogEscape($group['title'] ?? '') ?></a><?php else: ?><?= $serviceCatalogEscape($group['title'] ?? '') ?><?php endif; ?></span>
           <ul class="service-catalog__list">
             <?php foreach ($group['services'] as $service): ?>
               <?php

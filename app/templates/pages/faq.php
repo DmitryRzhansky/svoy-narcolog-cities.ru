@@ -1,4 +1,6 @@
 <?php if (!defined('SITE_RENDERING')) { http_response_code(404); exit; } ?><main id="content">
+
+
       <section class="faq faq--page" aria-labelledby="faq-page-title" data-faq>
         <nav class="faq__breadcrumbs" aria-label="Хлебные крошки">
           <ol class="faq__breadcrumbs-list">
@@ -635,6 +637,8 @@
         </div>
       </section>
 
+
+
       <section class="consult-banner" aria-labelledby="consult-banner-title">
         <div class="consult-banner__card">
           <div class="consult-banner__content">
@@ -728,6 +732,7 @@
             ></iframe>
           </div>
         </div>
-      </section>
+      <?php require __DIR__ . '/../components/location-details.php'; ?>
+</section>
 
     </main>

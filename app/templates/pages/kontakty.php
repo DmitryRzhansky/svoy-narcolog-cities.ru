@@ -204,6 +204,7 @@
             ></iframe>
           </div>
         </div>
-      </section>
+      <?php require __DIR__ . '/../components/location-details.php'; ?>
+</section>
 
     </main>
