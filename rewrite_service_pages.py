@@ -2,12 +2,15 @@ import argparse
 import copy
 import json
 from pathlib import Path
+from service_hero_copy import hero_features_for as editorial_hero_features_for
+from service_hero_copy import lead_for as editorial_lead_for
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'app' / 'data' / 'service_pages'
 
 # The focus phrase is used in the copy so related routes still name their actual service.
 FOCUS_ROWS = '''
+drugie-zavisimosti|лечение химических зависимостей|химические зависимости
 drugie-zavisimosti/lekarstvennaya|приём лекарственных препаратов|лекарственные препараты
 drugie-zavisimosti/lekarstvennaya/benzodiazepiny|приём бензодиазепинов|бензодиазепины
 drugie-zavisimosti/lekarstvennaya/fenazepam|приём Феназепама|Феназепам
@@ -85,7 +88,7 @@ SUBSTANCE_SLUGS = {
 def pair(q, a):
     return {'question': q, 'answer': a}
 
-def lead_for(category, slug, focus, term, service):
+def legacy_lead_for(category, slug, focus, term, service):
     if category == 'medication_dependence':
         return (f'Если {focus} стал вызывать трудности, отличается от назначения или сопровождается симптомами при пропуске дозы, обсудите это с врачом. '
                 'Специалист уточнит исходное назначение, фактическую схему и другие лекарства; не меняйте дозу и не прекращайте препарат самостоятельно.')
@@ -510,7 +513,7 @@ def price_description_for(category, service, item):
         return f'Необходимость и состав помощи по позиции «{name}» врач определяет после оценки; дополнительные услуги согласуют до оказания.'
     return f'Врач уточнит, подходит ли позиция «{name}» для обращения «{service}»; состав услуги и стоимость согласуют до её оказания.'
 
-def hero_features_for(category, slug):
+def legacy_hero_features_for(category, slug):
     if category == 'medication_dependence':
         return [
           {'icon': 'ph-pill', 'text': 'Уточняем назначение и схему приёма'},
@@ -807,7 +810,7 @@ PREVIEW_SLUGS = {
     'snyatie-lomki/na-domu',
 }
 
-def rewrite(path, dry_run):
+def rewrite(path, dry_run, hero_only=False):
     global _preview_count
     doc = json.loads(path.read_text(encoding='utf-8-sig'))
     before = copy.deepcopy(doc)
@@ -819,8 +822,10 @@ def rewrite(path, dry_run):
         category = item['category']
         service = item['service_name']
         lower_service = 'УБОД' if service == 'УБОД' else service[:1].lower() + service[1:]
-        item['lead'] = lead_for(category, slug, focus, term, service)
-        item['hero_features'] = hero_features_for(category, slug)
+        item['lead'] = editorial_lead_for(category, slug, focus, term, service)
+        item['hero_features'] = editorial_hero_features_for(category, slug, focus, term, service)
+        if hero_only or category == 'other_dependencies':
+            continue
         item['sections'] = sections_for(category, slug, focus, term, service)
         if service == 'УБОД':
             item['steps_title'] = f'Этапы метода УБОД в {item["location_prepositional"]}'
@@ -872,18 +877,21 @@ def rewrite(path, dry_run):
             raise AssertionError(f'{path.name}/{loc}: related route data changed')
         if [x.get('value') for x in saved[loc]['stats']] != [x.get('value') for x in before[loc]['stats']]:
             raise AssertionError(f'{path.name}/{loc}: numeric statistic changed')
-        if (len(saved[loc]['faq']) != 10 or len(saved[loc]['reviews']) != 10
+        validate_full_record = not hero_only and before[loc]['category'] != 'other_dependencies'
+        if len(saved[loc]['hero_features']) != 3 or (validate_full_record and (
+                len(saved[loc]['faq']) != 10 or len(saved[loc]['reviews']) != 10
                 or len(saved[loc]['steps']) != len(before[loc]['steps'])
-                or len(saved[loc]['hero_features']) != 3 or len(saved[loc]['sections']) != 2
-                or any(len(section.get('items', [])) != 3 for section in saved[loc]['sections'])):
+                or len(saved[loc]['sections']) != 2
+                or any(len(section.get('items', [])) != 3 for section in saved[loc]['sections']))):
             raise AssertionError(f'{path.name}/{loc}: record count changed')
     return len(doc)
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--dry-run', action='store_true')
+parser.add_argument('--hero-only', action='store_true', help='Update only the H1 lead and three hero benefits.')
 args = parser.parse_args()
 files = sorted(DATA.glob('*.json'))
-if len(files) != 56 or len(FOCUS) != 56:
-    raise SystemExit(f'Expected 56 data files and focus entries, got {len(files)} / {len(FOCUS)}')
-total = sum(rewrite(path, args.dry_run) for path in files)
+if len(files) != 57 or len(FOCUS) != 57:
+    raise SystemExit(f'Expected 57 data files and focus entries, got {len(files)} / {len(FOCUS)}')
+total = sum(rewrite(path, args.dry_run, args.hero_only) for path in files)
 print(f'files={len(files)} location_variants={total} dry_run={args.dry_run}')

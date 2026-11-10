@@ -101,6 +101,45 @@ if (!$isOutreach && !$isInpatient && !$isAlcoholTreatmentOverview) {
         return preg_replace_callback('~(<span\b(?=[^>]*\bclass="[^"]*\bhero__feature-description\b[^"]*")[^>]*>).*?(</span>)~si', static fn($descriptionMatch) => $descriptionMatch[1] . $referenceEscape($feature['description']) . $descriptionMatch[2], $item, 1) ?? $item;
     }, $referenceMarkup, 3) ?? $referenceMarkup;
 }
+$heroFeatureItems = is_array($serviceContent['hero_features'] ?? null)
+    ? array_values(array_filter($serviceContent['hero_features'], 'is_array'))
+    : array();
+$hasEditorialHeroFeatures = count($heroFeatureItems) >= 3;
+if ($hasEditorialHeroFeatures) {
+    foreach (array_slice($heroFeatureItems, 0, 3) as $heroFeatureItem) {
+        if (!is_scalar($heroFeatureItem['title'] ?? null)
+            || !is_scalar($heroFeatureItem['description'] ?? null)
+            || trim((string) $heroFeatureItem['title']) === ''
+            || trim((string) $heroFeatureItem['description']) === '') {
+            $hasEditorialHeroFeatures = false;
+            break;
+        }
+    }
+}
+if ($hasEditorialHeroFeatures) {
+    $heroFeatureQueue = array_slice($heroFeatureItems, 0, 3);
+    $referenceMarkup = preg_replace_callback(
+        '~<li\\b(?=[^>]*\\bclass="[^"]*\\bhero__feature\\b[^"]*")[^>]*>.*?</li>~si',
+        static function ($match) use (&$heroFeatureQueue, $referenceEscape) {
+            $feature = array_shift($heroFeatureQueue);
+            if (!is_array($feature)) { return ''; }
+            $item = preg_replace_callback(
+                '~(<strong\\b(?=[^>]*\\bclass="[^"]*\\bhero__feature-title\\b[^"]*")[^>]*>).*?(</strong>)~si',
+                static fn($titleMatch) => $titleMatch[1] . $referenceEscape($feature['title']) . $titleMatch[2],
+                $match[0],
+                1
+            ) ?? $match[0];
+            return preg_replace_callback(
+                '~(<span\\b(?=[^>]*\\bclass="[^"]*\\bhero__feature-description\\b[^"]*")[^>]*>).*?(</span>)~si',
+                static fn($descriptionMatch) => $descriptionMatch[1] . $referenceEscape($feature['description']) . $descriptionMatch[2],
+                $item,
+                1
+            ) ?? $item;
+        },
+        $referenceMarkup,
+        3
+    ) ?? $referenceMarkup;
+}
 if (!$isOutreach) {
     $referenceMarkup = preg_replace_callback('~(<p\b(?=[^>]*\bclass="[^"]*\bdoctor-card__statement\b[^"]*")[^>]*>).*?(</p>)~si', static fn($match) => $match[1] . '«Каждый план лечения начинается с оценки состояния пациента»' . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
 }
@@ -218,13 +257,6 @@ if ($isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-o
         'vyvod-iz-zapoya' => 'Вывод из запоя на дому в ' . $locationInPhrase,
     );
     $serviceHeading = $outreachTitles[$serviceSlug];
-    if ($serviceSlug === 'kapelnitsa-ot-zapoya') {
-        $serviceLead = 'Врач приедет на адрес, оценит состояние пациента и определит, безопасна ли помощь дома. Инфузионную терапию назначают только после осмотра и при наличии показаний; врач объяснит план дальнейшей помощи бесплатно.';
-    } elseif ($serviceSlug === 'kapelnitsa-ot-pohmelya' && $serviceLead === '') {
-        $serviceLead = 'Врач оценит симптомы, уточнит употребление алкоголя, лекарства и сопутствующие заболевания. Инфузионную терапию назначают только после осмотра и при наличии показаний.';
-    } elseif ($serviceSlug === 'vyvod-iz-zapoya') {
-        $serviceLead = 'Нарколог приедет на адрес, оценит состояние пациента и признаки осложнений. Если помощь дома безопасна, врач подберёт лечение абстинентного синдрома и объяснит дальнейший план бесплатно.';
-    }
 }
 $heroHeading = '<h1 class="hero__title" id="hero-title">' . $highlightLocation($serviceHeading) . '</h1>';
 $referenceMarkup = preg_replace('~<h1\b[^>]*class="[^"]*\bhero__title\b[^"]*"[^>]*>.*?</h1>~si', $heroHeading, $referenceMarkup, 1) ?? $referenceMarkup;
@@ -269,7 +301,7 @@ if ($isOutreach && $locationKey !== 'ivanovo') {
     ) ?? $referenceMarkup;
 }
 
-// Keep the reference hero benefits and doctor's profile intact across service pages.
+// Keep the reference hero layout shared while each service record supplies its own benefits.
 
 $heroCta = is_scalar($serviceContent['hero_cta'] ?? null)
     ? trim((string) $serviceContent['hero_cta'])

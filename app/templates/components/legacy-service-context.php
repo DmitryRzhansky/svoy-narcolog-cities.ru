@@ -414,4 +414,33 @@ $serviceHeadingMarkup = static function ($value) use ($serviceEscape, $legacyCit
     }
     return $serviceEscape($text);
 };
+if (($legacyMatch[1] ?? '') === 'kodirovanie-ot-alkogolya') {
+    $serviceContent['lead'] = 'Перед процедурой нарколог обсудит, как человек употребляет алкоголь и какие методы уже пробовал. Врач объяснит подходящие варианты, их ограничения и стоимость; метод и дата процедуры — только после осмотра и согласия пациента.';
+    $serviceContent['hero_features'] = [
+        ['icon' => 'ph-stethoscope', 'title' => 'ОСМОТР ДО ПРОЦЕДУРЫ', 'description' => 'врач оценит состояние и ограничения'],
+        ['icon' => 'ph-list-checks', 'title' => 'ВЫБОР МЕТОДА', 'description' => 'специалист объяснит доступные варианты'],
+        ['icon' => 'ph-info', 'title' => 'УСЛОВИЯ ЗАРАНЕЕ', 'description' => 'стоимость и дальнейшие шаги обсудят до процедуры'],
+    ];
+} elseif (($legacyMatch[1] ?? '') === 'kapelnitsa-ot-zapoya') {
+    $serviceContent['lead'] = 'Врач осмотрит пациента, уточнит симптомы и принимаемые лекарства. После оценки объяснит, подходит ли капельница и безопасно ли продолжать помощь на дому. План и стоимость обсудят до процедуры.';
+    $serviceContent['hero_features'] = [
+        ['icon' => 'ph-stethoscope', 'title' => 'ОСМОТР ДО КАПЕЛЬНИЦЫ', 'description' => 'врач сначала оценит состояние'],
+        ['icon' => 'ph-first-aid-kit', 'title' => 'ТЕРАПИЯ ПО ПОКАЗАНИЯМ', 'description' => 'решение после медицинской оценки'],
+        ['icon' => 'ph-house', 'title' => 'ПОМОЩЬ ДОМА', 'description' => 'если этот формат подходит пациенту'],
+    ];
+} elseif (($legacyMatch[1] ?? '') === 'kapelnitsa-ot-pohmelya') {
+    $serviceContent['lead'] = 'Врач уточнит, сколько алкоголя было выпито, какие лекарства принимает пациент и что его беспокоит. После осмотра объяснит, подходит ли инфузионная терапия в этой ситуации. Капельницу ставят только при наличии показаний.';
+    $serviceContent['hero_features'] = [
+        ['icon' => 'ph-heartbeat', 'title' => 'ОЦЕНКА СИМПТОМОВ', 'description' => 'врач выяснит причину плохого самочувствия'],
+        ['icon' => 'ph-stethoscope', 'title' => 'ПО НАЗНАЧЕНИЮ ВРАЧА', 'description' => 'капельницу ставят после осмотра'],
+        ['icon' => 'ph-chat-circle-text', 'title' => 'РЕКОМЕНДАЦИИ ПОСЛЕ', 'description' => 'что делать дальше и на что обратить внимание'],
+    ];
+} elseif (($legacyMatch[1] ?? '') === 'vyvod-iz-zapoya') {
+    $serviceContent['lead'] = 'Врач приедет домой, оценит самочувствие, симптомы и возможные осложнения. Если состояние позволяет остаться дома, подберёт помощь и объяснит, что делать дальше. Если нужен другой формат лечения, врач объяснит пациенту и близким, какой следующий шаг.';
+    $serviceContent['hero_features'] = [
+        ['icon' => 'ph-stethoscope', 'title' => 'СНАЧАЛА ОСМОТР', 'description' => 'оценка симптомов и рисков перед назначением'],
+        ['icon' => 'ph-house', 'title' => 'ПОМОЩЬ ДОМА', 'description' => 'если домашний формат подходит пациенту'],
+        ['icon' => 'ph-path', 'title' => 'ПОНЯТНЫЙ ПЛАН', 'description' => 'что делать после осмотра и процедуры'],
+    ];
+}
 $legacyLandingContextReady = true;
