@@ -24,8 +24,6 @@
         <?php $serviceClustersTitle = 'Наши услуги'; require __DIR__ . '/../components/service-clusters.php'; ?>
       </section>
 
-      <?php require __DIR__ . '/../components/service-catalog.php'; ?>
-
       <section class="consult-banner" aria-labelledby="consult-banner-title">
         <div class="consult-banner__card">
           <div class="consult-banner__content">
