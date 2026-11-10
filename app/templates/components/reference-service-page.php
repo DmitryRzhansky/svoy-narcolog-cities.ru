@@ -103,11 +103,6 @@ if (!$isOutreach && !$isInpatient && !$isAlcoholTreatmentOverview) {
 }
 if (!$isOutreach) {
     $referenceMarkup = preg_replace_callback('~(<p\b(?=[^>]*\bclass="[^"]*\bdoctor-card__statement\b[^"]*")[^>]*>).*?(</p>)~si', static fn($match) => $match[1] . '«Каждый план лечения начинается с оценки состояния пациента»' . $match[2], $referenceMarkup, 1) ?? $referenceMarkup;
-    $referenceMarkup = preg_replace_callback('~<div\b(?=[^>]*\bclass="[^"]*\bdoctor-card__stat\b[^"]*")[^>]*>.*?</div>~si', static function ($match) {
-        if (stripos($match[0], 'выездов лично') === false) { return $match[0]; }
-        $stat = preg_replace('~<strong\b[^>]*>.*?</strong>~si', '<strong>ПЛАН</strong>', $match[0], 1) ?? $match[0];
-        return preg_replace('~<span\b[^>]*>.*?</span>~si', '<span>лечения пациента</span>', $stat, 1) ?? $stat;
-    }, $referenceMarkup) ?? $referenceMarkup;
 }
 $priceItems = is_array($serviceContent['prices'] ?? null) ? array_values($serviceContent['prices']) : array();
 $heroPrice = is_scalar($serviceContent['hero_price'] ?? null) ? trim((string) $serviceContent['hero_price']) : '';
