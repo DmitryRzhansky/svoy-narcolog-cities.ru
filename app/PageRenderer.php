@@ -135,11 +135,11 @@ final class PageRenderer
         $servicePageCatalog = $this->servicePageCatalog;
         $pageRegistry = $this->pages;
         if ($templateKey !== 'service'
-            && preg_match('~\A/uslugi/(?:vyzov-narkologa|vyvod-iz-zapoya|kodirovanie-ot-alkogolya|kapelnitsa/(?:ot-zapoya|ot-pokhmelya))(?:/|\z)~', $requestPath) === 1) {
+            && preg_match('~\A/uslugi/(?:vyzov-narkologa|vyvod-iz-zapoya|kodirovanie-ot-alkogolya|kapelnitsa(?:/ot-zapoya|/ot-pokhmelya)?)(?:/|\z)~', $requestPath) === 1) {
             require $this->root . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR
                 . 'templates' . DIRECTORY_SEPARATOR . 'components' . DIRECTORY_SEPARATOR . 'legacy-service-context.php';
         }
-        if ($templateName === 'uslugi__kapelnitsa') {
+        if ($templateName === 'uslugi__kapelnitsa' && empty($legacyLandingContextReady)) {
             $locationKey = is_string($page['content_location'] ?? null) ? $page['content_location'] : 'ivanovo';
             $locationNames = array(
                 'ivanovo' => 'Иваново',

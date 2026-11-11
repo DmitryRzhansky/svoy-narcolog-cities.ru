@@ -71,7 +71,7 @@ $serviceSlug = is_scalar($serviceContent['source_slug'] ?? null)
     ? trim((string) $serviceContent['source_slug'])
     : (is_array($legacyMatch ?? null) && is_scalar($legacyMatch[1] ?? null) ? (string) $legacyMatch[1] : '');
 $isCodingPage = $serviceSlug === 'kodirovanie-ot-alkogolya';
-$isReferenceOutreach = $isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya', 'vyvod-iz-zapoya'), true);
+$isReferenceOutreach = $isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya', 'vyvod-iz-zapoya'), true);
 $isAlcoholTreatmentOverview = !$isOutreach && $serviceSlug === 'lechenie-alkogolizma';
 if ($isAlcoholTreatmentOverview) {
     $clinicHeroFeatures = array(
@@ -248,10 +248,11 @@ if ($locationKey !== 'ivanovo') {
 if ($serviceHeading === '') {
     $serviceHeading = $serviceName . ' в ' . $locationPrepositional;
 }
-if ($isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya', 'vyvod-iz-zapoya'), true)) {
+if ($isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya', 'vyvod-iz-zapoya'), true)) {
     $locationInPhrase = $locationKey === 'ivanovo' ? $location['nominative'] : $location['prepositional'];
     $outreachTitles = array(
         'vyzov-narkologa' => 'Нарколог на дом в ' . $locationInPhrase,
+        'kapelnitsa' => 'Капельница от алкоголя в ' . $locationInPhrase,
         'kapelnitsa-ot-zapoya' => 'Капельница от запоя на дому в ' . $locationInPhrase,
         'kapelnitsa-ot-pohmelya' => 'Капельница от похмелья на дому в ' . $locationInPhrase,
         'vyvod-iz-zapoya' => 'Вывод из запоя на дому в ' . $locationInPhrase,
@@ -338,10 +339,11 @@ if ($heroPrice !== '' && (!$isOutreach || !empty($serviceContent['hero_price']))
 }
 
 $priceTitle = is_scalar($serviceContent['prices_title'] ?? null) ? trim((string) $serviceContent['prices_title']) : '';
-if ($isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya', 'vyvod-iz-zapoya'), true)) {
+if ($isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya', 'vyvod-iz-zapoya'), true)) {
     $locationInPhrase = $locationKey === 'ivanovo' ? $location['nominative'] : $location['prepositional'];
     $outreachPriceTitles = array(
         'vyzov-narkologa' => 'Стоимость помощи нарколога на дому в ' . $locationInPhrase,
+        'kapelnitsa' => 'Стоимость капельницы на дому в ' . $locationInPhrase,
         'kapelnitsa-ot-zapoya' => 'Стоимость капельницы от запоя на дому в ' . $locationInPhrase,
         'kapelnitsa-ot-pohmelya' => 'Стоимость капельницы от похмелья на дому в ' . $locationInPhrase,
         'vyvod-iz-zapoya' => 'Стоимость вывода из запоя на дому в ' . $locationInPhrase,
@@ -353,8 +355,8 @@ if ($priceTitle === '') {
 }
 $referenceMarkup = $replaceSectionHeading($referenceMarkup, 'home-help-pricing', $priceTitle);
 
-if ($isOutreach && in_array($serviceSlug, array('kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya'), true)) {
-    if ($serviceSlug === 'kapelnitsa-ot-zapoya' && $priceItems) {
+if ($isOutreach && in_array($serviceSlug, array('kapelnitsa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya'), true)) {
+    if (in_array($serviceSlug, array('kapelnitsa', 'kapelnitsa-ot-zapoya'), true) && $priceItems) {
         $dripPriceCards = '';
         foreach ($priceItems as $priceItem) {
             if (!is_array($priceItem)) { continue; }
@@ -444,10 +446,12 @@ if ($isInpatient) {
     $stepsTitle = 'Как строится лечение алкогольной зависимости в ' . $locationPrepositional;
 } elseif (!$isReferenceOutreach) {
     $stepsTitle = 'Как вызвать врача-нарколога в ' . $locationPrepositional;
-} elseif ($isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya', 'vyvod-iz-zapoya'), true)) {
+} elseif ($isOutreach && in_array($serviceSlug, array('vyzov-narkologa', 'kapelnitsa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya', 'vyvod-iz-zapoya'), true)) {
     $stepsTitle = $serviceSlug === 'vyzov-narkologa'
         ? 'Как вызвать врача-нарколога в ' . $locationPrepositional
-        : 'Как проходит ' . mb_strtolower($serviceName, 'UTF-8') . ' на дому в ' . $locationPrepositional;
+        : ($serviceSlug === 'kapelnitsa' && $stepsTitle !== ''
+            ? $stepsTitle
+            : 'Как проходит ' . mb_strtolower($serviceName, 'UTF-8') . ' на дому в ' . $locationPrepositional);
 }
 if ($stepsTitle === '') {
     $stepsTitle = $isOutreach ? 'Как вызвать врача-нарколога в ' . $locationPrepositional : 'Как проходит ' . mb_strtolower($serviceName, 'UTF-8') . ' в ' . $locationPrepositional;
