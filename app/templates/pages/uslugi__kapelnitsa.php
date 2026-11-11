@@ -36,17 +36,41 @@ $kapelnitsaChildSuffix = $kapelnitsaLocation['suffix'];
             <li class="hero__breadcrumbs-item"><span class="hero__breadcrumbs-current">Капельница от алкоголя</span></li>
           </ol>
         </nav>
-        <h1 class="hero__title" id="kapelnitsa-title">Капельница от алкоголя в <?= htmlspecialchars($kapelnitsaLocation['in'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></h1>
-        <p class="hero__lead">Сначала врач оценивает состояние и выясняет причину плохого самочувствия. Инфузионную терапию назначают только после осмотра и при наличии показаний. Выезд в <?= htmlspecialchars($kapelnitsaLocation['prepositional'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?> согласует диспетчер.</p>
+        <p class="hero__badge"><i class="icon ph ph-house-line hero__badge-icon" aria-hidden="true"></i> Помощь врача на дому</p>
+        <h1 class="hero__title" id="kapelnitsa-title">Капельница от алкоголя в <span class="title-accent"><?= htmlspecialchars($kapelnitsaLocation['in'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span></h1>
+        <p class="hero__lead">Врач приедет по адресу, оценит самочувствие, давление и принимаемые лекарства, затем подберёт состав капельницы по состоянию. План и стоимость обсудит с вами до начала процедуры.</p>
         <ul class="hero__features" aria-label="Условия помощи">
-          <li class="hero__feature"><span class="hero__feature-icon"><i class="icon ph ph-stethoscope" aria-hidden="true"></i></span><span class="hero__feature-text">Осмотр врача до назначения</span></li>
-          <li class="hero__feature"><span class="hero__feature-icon"><i class="icon ph ph-shield-check" aria-hidden="true"></i></span><span class="hero__feature-text">Состав лечения подбирается индивидуально</span></li>
-          <li class="hero__feature"><span class="hero__feature-icon"><i class="icon ph ph-clock" aria-hidden="true"></i></span><span class="hero__feature-text">Возможность выезда согласует диспетчер</span></li>
+          <li class="hero__feature"><span class="hero__feature-icon"><i class="icon ph ph-stethoscope" aria-hidden="true"></i></span><span class="hero__feature-text">Осмотр и измерение давления</span></li>
+          <li class="hero__feature"><span class="hero__feature-icon"><i class="icon ph ph-shield-check" aria-hidden="true"></i></span><span class="hero__feature-text">Состав подбирает врач</span></li>
+          <li class="hero__feature"><span class="hero__feature-icon"><i class="icon ph ph-clock" aria-hidden="true"></i></span><span class="hero__feature-text">Цену согласуем до процедуры</span></li>
         </ul>
+        <div class="hero__meta">
+          <div class="hero__meta-item">
+            <span class="hero__meta-label">Капельница при запое</span>
+            <span class="hero__meta-value">от 5 000 ₽</span>
+          </div>
+          <div class="hero__meta-item">
+            <span class="hero__meta-label">Вызвать врача</span>
+            <a class="hero__meta-value" href="tel:+79936021432">+7 (993) 602-14-32</a>
+          </div>
+          <div class="hero__meta-item">
+            <span class="hero__meta-label">При потере сознания, судорогах или нарушении дыхания</span>
+            <a class="hero__meta-value" href="tel:112">Звоните 112 или 103</a>
+          </div>
+        </div>
+        <div class="hero__actions">
+          <a class="button button--hero" href="tel:+79936021432"><span>Обсудить помощь</span><i class="icon ph ph-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="button button--hero button--hero-secondary" href="/prays-list/"><span>Прайс-лист</span><i class="icon ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
       </div>
-      <div class="hero__actions">
-        <a class="button button--hero" href="tel:+79936021432"><span>Обсудить вызов врача</span><i class="icon ph ph-arrow-up-right" aria-hidden="true"></i></a>
-        <p>При потере сознания, судорогах или нарушении дыхания звоните 112 или 103.</p>
+      <div class="hero__person">
+        <img class="hero__photo" src="/assets/images/paramonov-glavnyy-vrach.webp" alt="Парамонов Сергей Владимирович" width="433" height="577" fetchpriority="high" decoding="async">
+        <article class="doctor-card">
+          <img class="doctor-card__photo" src="/assets/images/paramonov-glavnyy-vrach.webp" alt="Парамонов Сергей Владимирович" width="433" height="577" decoding="async">
+          <span class="doctor-card__name">Парамонов Сергей Владимирович</span>
+          <p class="doctor-card__line"><i class="icon ph ph-caret-right doctor-card__mark" aria-hidden="true"></i>Главный врач</p>
+          <p class="doctor-card__line"><i class="icon ph ph-caret-right doctor-card__mark" aria-hidden="true"></i>Стаж работы: 14 лет</p>
+        </article>
       </div>
     </div>
   </section>
@@ -77,6 +101,30 @@ $kapelnitsaChildSuffix = $kapelnitsaLocation['suffix'];
         </a>
       </li>
     </ul>
+  </section>
+
+  <section class="home-help-pricing" aria-labelledby="kapelnitsa-pricing-title">
+    <h2 class="home-help-pricing__title" id="kapelnitsa-pricing-title">Стоимость капельницы на дому в <span class="title-accent"><?= htmlspecialchars($kapelnitsaLocation['in'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span></h2>
+    <p class="home-help-pricing__verified"><i class="icon ph ph-info" aria-hidden="true"></i><span>Врач оценит состояние и предложит подходящий вариант. Стоимость согласуем до начала процедуры.</span></p>
+    <div class="home-help-pricing__layout">
+      <div class="home-help-pricing__cards">
+        <article class="home-help-card">
+          <div class="home-help-card__heading"><span class="home-help-card__title">Стандартная капельница</span><p class="home-help-card__price">5 000<span> ₽</span></p></div>
+          <dl class="home-help-card__details"><div><dt><i class="home-help-card__detail-icon icon ph ph-list-checks" aria-hidden="true"></i>Что входит</dt><dd>Осмотр врача и помощь при интоксикации. Состав подбирают по состоянию пациента.</dd></div></dl>
+          <a class="home-help-card__order" href="tel:+79936021432">Уточнить и вызвать врача<i class="icon ph ph-arrow-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="home-help-card">
+          <div class="home-help-card__heading"><span class="home-help-card__title">Двойная капельница</span><p class="home-help-card__price">8 000<span> ₽</span></p></div>
+          <dl class="home-help-card__details"><div><dt><i class="home-help-card__detail-icon icon ph ph-list-checks" aria-hidden="true"></i>Когда рассматривают</dt><dd>При более выраженных симптомах; необходимость определяет врач после осмотра.</dd></div></dl>
+          <a class="home-help-card__order" href="tel:+79936021432">Уточнить и вызвать врача<i class="icon ph ph-arrow-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="home-help-card">
+          <div class="home-help-card__heading"><span class="home-help-card__title">Усиленная капельница</span><p class="home-help-card__price">12 000<span> ₽</span></p></div>
+          <dl class="home-help-card__details"><div><dt><i class="home-help-card__detail-icon icon ph ph-list-checks" aria-hidden="true"></i>Индивидуальный состав</dt><dd>Врач оценит симптомы и объяснит, какой объём помощи подходит пациенту.</dd></div></dl>
+          <a class="home-help-card__order" href="tel:+79936021432">Уточнить и вызвать врача<i class="icon ph ph-arrow-right" aria-hidden="true"></i></a>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section class="locations" aria-labelledby="locations-title">

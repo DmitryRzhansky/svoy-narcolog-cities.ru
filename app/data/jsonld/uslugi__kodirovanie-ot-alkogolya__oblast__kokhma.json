@@ -131,8 +131,8 @@
       "@type": "WebPage",
       "@id": "https://svoy-narcolog.ru/uslugi/kodirovanie-ot-alkogolya/oblast/kokhma/#webpage",
       "url": "https://svoy-narcolog.ru/uslugi/kodirovanie-ot-alkogolya/oblast/kokhma/",
-      "name": "Кодирование от алкоголизма в Кохме — от 6 000 ₽",
-      "description": "Для жителей Кохмы: метод кодирования подбирают после осмотра и консультации, с согласия пациента. Процедура не снимает запой и не заменяет наблюдение.",
+      "name": "Кодирование от алкоголизма в Кохме — от 6 000 ₽ | Свой нарколог",
+      "description": "Перед процедурой можно обсудить методы и срок действия, противопоказания и возможные реакции на алкоголь. Кодирование проводят после осмотра и с согласия пациента.",
       "inLanguage": "ru-RU",
       "isPartOf": {
         "@id": "https://svoy-narcolog.ru/#website"
@@ -161,7 +161,7 @@
       ],
       "@id": "https://svoy-narcolog.ru/uslugi/kodirovanie-ot-alkogolya/oblast/kokhma/#service",
       "name": "Кодирование от алкоголя в городе Кохма",
-      "description": "Для жителей Кохмы: метод кодирования подбирают после осмотра и консультации, с согласия пациента. Процедура не снимает запой и не заменяет наблюдение.",
+      "description": "Перед процедурой можно обсудить методы и срок действия, противопоказания и возможные реакции на алкоголь. Кодирование проводят после осмотра и с согласия пациента.",
       "url": "https://svoy-narcolog.ru/uslugi/kodirovanie-ot-alkogolya/oblast/kokhma/",
       "serviceType": "Кодирование от алкоголя",
       "provider": {

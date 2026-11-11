@@ -131,8 +131,8 @@
       "@type": "WebPage",
       "@id": "https://svoy-narcolog.ru/uslugi/vyzov-narkologa/oblast/kineshma/#webpage",
       "url": "https://svoy-narcolog.ru/uslugi/vyzov-narkologa/oblast/kineshma/",
-      "name": "Нарколог на дом в Кинешме — от 1 500 ₽",
-      "description": "Для жителей Кинешмы: на выезде врач осматривает пациента и оценивает, безопасно ли помогать дома. Если нужно постоянное наблюдение, врач обсудит стационар.",
+      "name": "Нарколог на дом в Кинешме — от 1 500 ₽ | Свой нарколог",
+      "description": "На месте врач измерит давление, снимет ЭКГ и поставит капельницу по показаниям. Поможет облегчить тремор и тошноту, а близким объяснит дальнейшие шаги.",
       "inLanguage": "ru-RU",
       "isPartOf": {
         "@id": "https://svoy-narcolog.ru/#website"
@@ -161,7 +161,7 @@
       ],
       "@id": "https://svoy-narcolog.ru/uslugi/vyzov-narkologa/oblast/kineshma/#service",
       "name": "Вызов нарколога на дом в городе Кинешма",
-      "description": "Для жителей Кинешмы: на выезде врач осматривает пациента и оценивает, безопасно ли помогать дома. Если нужно постоянное наблюдение, врач обсудит стационар.",
+      "description": "На месте врач измерит давление, снимет ЭКГ и поставит капельницу по показаниям. Поможет облегчить тремор и тошноту, а близким объяснит дальнейшие шаги.",
       "url": "https://svoy-narcolog.ru/uslugi/vyzov-narkologa/oblast/kineshma/",
       "serviceType": "Вызов нарколога на дом",
       "provider": {

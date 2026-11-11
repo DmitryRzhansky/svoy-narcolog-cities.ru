@@ -131,8 +131,8 @@
       "@type": "WebPage",
       "@id": "https://svoy-narcolog.ru/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/#webpage",
       "url": "https://svoy-narcolog.ru/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/",
-      "name": "Капельница от запоя в Приволжске — от 5 000 ₽",
-      "description": "Для жителей Приволжска: при запое врач оценивает состояние и решает, нужна ли капельница. Состав подбирают по показаниям; процедура не заменяет лечение зависимости.",
+      "name": "Капельница от запоя в Приволжске — от 5 000 ₽ | Свой нарколог",
+      "description": "При запое врач оценит давление, симптомы и принимаемые лекарства, затем подберёт состав капельницы по состоянию. Стоимость и план помощи согласуют до процедуры.",
       "inLanguage": "ru-RU",
       "isPartOf": {
         "@id": "https://svoy-narcolog.ru/#website"
@@ -161,7 +161,7 @@
       ],
       "@id": "https://svoy-narcolog.ru/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/#service",
       "name": "Капельница от запоя в городе Приволжск",
-      "description": "Для жителей Приволжска: при запое врач оценивает состояние и решает, нужна ли капельница. Состав подбирают по показаниям; процедура не заменяет лечение зависимости.",
+      "description": "При запое врач оценит давление, симптомы и принимаемые лекарства, затем подберёт состав капельницы по состоянию. Стоимость и план помощи согласуют до процедуры.",
       "url": "https://svoy-narcolog.ru/uslugi/kapelnitsa/ot-zapoya/oblast/privolzhsk/",
       "serviceType": "Капельница от запоя",
       "provider": {
