@@ -356,32 +356,13 @@ if ($priceTitle === '') {
 $referenceMarkup = $replaceSectionHeading($referenceMarkup, 'home-help-pricing', $priceTitle);
 
 if ($isOutreach && in_array($serviceSlug, array('kapelnitsa', 'kapelnitsa-ot-zapoya', 'kapelnitsa-ot-pohmelya'), true)) {
-    if (in_array($serviceSlug, array('kapelnitsa', 'kapelnitsa-ot-zapoya'), true) && $priceItems) {
-        $dripPriceCards = '';
-        foreach ($priceItems as $priceItem) {
-            if (!is_array($priceItem)) { continue; }
-            $priceName = is_scalar($priceItem['name'] ?? null) ? trim((string) $priceItem['name']) : '';
-            $priceAmount = is_scalar($priceItem['price'] ?? null) ? trim((string) $priceItem['price']) : '';
-            $priceDescription = is_scalar($priceItem['description'] ?? null) ? trim((string) $priceItem['description']) : '';
-            if ($priceName === '' || $priceAmount === '') { continue; }
-            if ($priceAmount === 'По согласованию') { $priceAmount = 'Индивидуальный расчёт'; }
-            $priceAmountMarkup = preg_match('/^(.*?)\\s*(₽)$/u', $priceAmount, $amountMatch) === 1
-                ? $referenceEscape(trim($amountMatch[1])) . '<span>₽</span>'
-                : $referenceEscape($priceAmount);
-            $dripDescription = $priceDescription !== '' ? $priceDescription : 'Врач объяснит состав услуги и возможные дополнительные расходы до её начала.';
-            $dripPriceCards .= '<article class="home-help-card"><div class="home-help-card__heading"><span data-heading-level="3" class="home-help-card__title">' . $referenceEscape($priceName) . '</span><p class="home-help-card__price">' . $priceAmountMarkup . '</p></div><dl class="home-help-card__details"><div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Что важно знать</dt><dd>' . $referenceEscape($dripDescription) . '</dd></div></dl><a class="home-help-card__order" href="tel:+79936021432">Обсудить с врачом<i aria-hidden="true" class="icon ph ph-arrow-right"></i></a></article>';
-        }
-        if ($dripPriceCards !== '') {
-            $referenceMarkup = $replaceDivContentByClass($referenceMarkup, 'home-help-pricing__cards', $dripPriceCards);
-            $summary = 'Состав помощи и необходимость дополнительных процедур врач определит после осмотра.';
-        } else {
-            $summary = 'Врач оценит состояние и объяснит, какие меры помощи необходимы.';
-        }
-    } else {
-        $dripPriceCard = '<article class="home-help-card"><div class="home-help-card__heading"><span data-heading-level="3" class="home-help-card__title">Осмотр и подбор помощи</span><p class="home-help-card__price">Индивидуальный расчёт</p></div><dl class="home-help-card__details"><div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Что важно знать</dt><dd>Врач оценит состояние и объяснит подходящий вариант помощи. Процедуры проводят после согласования с пациентом.</dd></div></dl><a class="home-help-card__order" href="tel:+79936021432">Обсудить с врачом<i aria-hidden="true" class="icon ph ph-arrow-right"></i></a></article>';
-        $referenceMarkup = $replaceDivContentByClass($referenceMarkup, 'home-help-pricing__cards', $dripPriceCard);
-        $summary = 'Перед процедурой врач оценит состояние пациента и обсудит варианты помощи.';
-    }
+    $dripPriceCards = (static function () use ($serviceSlug, $priceItems, $referenceEscape): string {
+        ob_start();
+        require __DIR__ . '/drip-price-cards.php';
+        return ob_get_clean();
+    })();
+    $referenceMarkup = $replaceDivContentByClass($referenceMarkup, 'home-help-pricing__cards', $dripPriceCards);
+    $summary = 'Врач согласует состав капельницы и итоговую стоимость до процедуры. Уточните, входит ли выезд в выбранный тариф.';
     $referenceMarkup = preg_replace(
         '~<p\\b[^>]*class="[^"]*\\bhome-help-pricing__verified\\b[^"]*"[^>]*>.*?</p>~si',
         '<p class="home-help-pricing__verified"><i aria-hidden="true" class="icon ph ph-info"></i><span>' . $referenceEscape($summary) . '</span></p>',
@@ -1197,6 +1178,15 @@ if ($clinicLocationMarkup !== '') {
 echo '<link rel="stylesheet" href="/assets/outreach-reference/css/main.css?v=reference-service-copy-20261106-1&v=global-h2-20261109-1&v=clinic-slider-20261109-3&v=requisites-download-20261110-1&v=home-help-price-wrap-20261111-1&v=locations-sticky-20261111-1&v=stats-icons-20261111-1">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css">' . "\n";
 echo '<link rel="stylesheet" href="/assets/outreach-reference/styles.css?v=service-reviews-restored-20261107-1&v=global-h2-20261109-1">' . "\n";
+// Both legacy and catalog landings use this markup. Keep the original sections intact.
+$renderCare = require __DIR__ . '/care-guide.php';
+[$careSigns, $careDetails] = $renderCare($currentRoute);
+foreach (['hero--service' => $careSigns, 'home-help-pricing' => $careDetails] as $anchor => $addition) {
+    if ($addition === '') continue;
+    $slot = '<!--care-' . $anchor . '-->';
+    [$markup, $section] = $extractSectionByClass($referenceMarkup, $anchor, $slot);
+    if ($section !== '') $referenceMarkup = str_replace($slot, $section . $addition, $markup);
+}
 $mainClass = $isOutreach ? 'service-page service-page--outreach' : 'service-page service-page--adapted';
 echo '<main id="content" class="' . $referenceEscape($mainClass) . '">' . "\n" . $referenceMarkup . "\n</main>\n";
 echo "\n<script type=\"module\" src=\"/assets/js/modules/service-outreach-rich.js?v=clinic-slider-20261109-3\"></script>\n";

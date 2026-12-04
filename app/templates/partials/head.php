@@ -122,6 +122,7 @@ if ($headStylesheet !== '') {
     <link rel="icon" href="<?= $headEscape($page['icon_href'] ?? '') ?>" type="image/png">
     <link rel="stylesheet" href="<?= $headEscape($headStylesheet) ?>">
 <?php if ($headIsServiceRoute): ?>
+    <link rel="stylesheet" href="/assets/css/components/care-guide.css?v=1">
     <link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css?v=service-icons-20261106-1">
 <?php endif; ?>
     <script type="application/ld+json">

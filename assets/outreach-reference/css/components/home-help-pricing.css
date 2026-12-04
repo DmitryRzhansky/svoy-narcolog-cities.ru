@@ -156,6 +156,11 @@
   margin: 0 0 1.15rem;
 }
 
+.home-help-card__details:has(> div:only-child) {
+  grid-template-rows: auto;
+  align-content: start;
+}
+
 .home-help-card__details > div {
   position: relative;
   display: grid;
@@ -235,6 +240,11 @@
   font-size: 1.1rem;
   transform: rotate(-45deg);
   transition: background-color var(--transition-base), transform var(--transition-base);
+}
+
+.home-help-card .home-help-card__order .icon {
+  color: inherit;
+  background: transparent;
 }
 
 .home-help-card__order:hover,
