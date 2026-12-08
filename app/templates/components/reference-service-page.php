@@ -387,7 +387,7 @@ if (!$isOutreach || !$isReferenceOutreach) {
             ? $referenceEscape(trim($amountMatch[1])) . '<span>₽</span>'
             : $referenceEscape($priceAmount);
         $priceDescription = $priceDescription !== '' ? $priceDescription : 'Врач объяснит состав услуги и возможные дополнительные расходы до её начала.';
-        $priceCards .= '<article class="home-help-card"><div class="home-help-card__heading"><span data-heading-level="3" class="home-help-card__title">' . $referenceEscape($priceName) . '</span><p class="home-help-card__price">' . $priceAmountMarkup . '</p></div><dl class="home-help-card__details"><div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Что важно знать</dt><dd>' . $referenceEscape($priceDescription) . '</dd></div></dl><a class="home-help-card__order" href="tel:+79936021432">Уточнить стоимость<i aria-hidden="true" class="icon ph ph-arrow-right"></i></a></article>';
+        $priceCards .= '<article class="home-help-card"><div class="home-help-card__heading"><span data-heading-level="3" class="home-help-card__title">' . $referenceEscape($priceName) . '</span><p class="home-help-card__price">' . $priceAmountMarkup . '</p></div><dl class="home-help-card__details"><div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Что важно знать</dt><dd>' . $referenceEscape($priceDescription) . '</dd></div></dl><a class="home-help-card__order" href="tel:+79881421432">Уточнить стоимость<i aria-hidden="true" class="icon ph ph-arrow-right"></i></a></article>';
     }
     $referenceMarkup = $replaceDivContentByClass($referenceMarkup, 'home-help-pricing__cards', $priceCards);
     if ($isOutreach && !$isReferenceOutreach) {

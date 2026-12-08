@@ -72,6 +72,9 @@
                 <a class="nav__link" href="/faq/">FAQ</a>
               </li>
               <li class="nav__item">
+                <a class="nav__link" href="/blog/"<?= ($currentRoute ?? '') === '/blog/' ? ' aria-current="page"' : '' ?>>Блог</a>
+              </li>
+              <li class="nav__item">
                 <a class="nav__link" href="/kontakty/" aria-current="page">Контакты</a>
               </li>
               <li class="nav__item">
@@ -82,7 +85,7 @@
 
           <div class="header__tools">
             <div class="header__phones">
-              <a class="header__phone" href="tel:+79936021432">+7 (993) 602-14-32</a>
+              <a class="header__phone" href="tel:+79881421432">+7 (988) 142-14-32</a>
             </div>
             <ul class="header__social">
               <li>
@@ -96,7 +99,7 @@
                 </a>
               </li>
             </ul>
-            <a class="button button--hero button--shine header__cta" href="tel:+79936021432">
+            <a class="button button--hero button--shine header__cta" href="tel:+79881421432">
               <span>Получить консультацию</span>
               <span class="button__arrow">
                 <span class="icon icon--arrow" aria-hidden="true"></span>
@@ -105,11 +108,11 @@
           </div>
         </div>
 
-        <a class="header__quick" href="tel:+79936021432">
+        <a class="header__quick" href="tel:+79881421432">
           <span class="header__quick-brand">Свой нарколог</span>
           <span class="header__quick-phone">
             <span class="icon icon--phone" aria-hidden="true"></span>
-            +7 (993) 602-14-32
+            +7 (988) 142-14-32
           </span>
         </a>
         <button

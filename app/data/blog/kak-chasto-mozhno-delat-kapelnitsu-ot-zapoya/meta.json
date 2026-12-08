@@ -1,0 +1,165 @@
+{
+  "title": "Как часто можно делать капельницу от запоя и когда нужна повторная процедура",
+  "meta_title": "Как часто можно делать капельницу от запоя",
+  "description": "Как часто можно ставить капельницы от запоя, от чего зависит интервал, когда нужен повторный осмотр, а когда — стационар или скорая помощь.",
+  "status": "published",
+  "published_at": "2026-12-07",
+  "updated_at": "2026-12-08",
+  "day_order": 1,
+  "author": "morozov-ruslan",
+  "reviewer": "paramonov-sergey-vladimirovich",
+  "cover": "/assets/images/blog/frequency.webp",
+  "cover_alt": "Врач с календарём объясняет роль повторного осмотра.",
+  "cover_width": 1600,
+  "cover_height": 900,
+  "summary": [
+    "Общего интервала между капельницами после запоя нет. Решение о повторной процедуре зависит от состояния человека и результата предыдущего лечения.",
+    "Врач проверяет, сохраняется ли причина для внутривенного введения жидкости или лекарства.",
+    "Если снова стало хуже, важно сообщить врачу, что именно изменилось и когда это произошло."
+  ],
+  "summary_icons": [
+    "stethoscope",
+    "chat-circle-dots"
+  ],
+  "styles": [
+    "/assets/css/blog/notes.css",
+    "/assets/css/blog/guide.css"
+  ],
+  "scripts": [
+    "/assets/js/blog/notes.js"
+  ],
+  "sources": [
+    {
+      "title": "Российское общество психиатров. Клинические рекомендации «Психические и поведенческие расстройства, вызванные употреблением алкоголя. Синдром отмены алкоголя (алкогольное абстинентное состояние)». ID 784, версия 784_1, 2024, МКБ-10 F10.3. Разделы 1.1, 2, 3.1, 6.1–6.2, приложение В. Применяются с 01.01.2025. Карточка Минздрава; текст рекомендаций; раздел 6.1; раздел 6.2",
+      "url": "https://cr.minzdrav.gov.ru/preview-cr/784_1",
+      "links": [
+        {
+          "title": "текст рекомендаций",
+          "url": "https://legalacts.ru/doc/klinicheskie-rekomendatsii-psikhicheskie-i-povedencheskie-rasstroistva-vyzvannye-upotrebleniem-alkogolja_2/"
+        },
+        {
+          "title": "раздел 6.1",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_476921/e6e9c45021da913782f8252a32bfcf72d285e18c/"
+        },
+        {
+          "title": "раздел 6.2",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_476921/66cf6543b796b31c371bf16e52c4935a18923c27/"
+        }
+      ]
+    },
+    {
+      "title": "American Society of Addiction Medicine (ASAM). The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management. J Addict Med. 2020;14(3S Suppl 1):1–72. Рекомендации I.6–I.9, II.5–II.6, II.10–II.16, III.1–III.3, IV.1–IV.5, IV.10–IV.11, IV.22, IV.26, IV.40–IV.42, VI.6, VII.12 и разделы по лечению зависимости. DOI: 10.1097/ADM.0000000000000668. Руководство США; не российский порядок оказания помощи",
+      "url": "https://doi.org/10.1097/ADM.0000000000000668",
+      "links": []
+    },
+    {
+      "title": "Kast K.A., Sidelnik S.A., Nejad S.H., Suzuki J. Management of alcohol withdrawal syndromes in general hospital settings. BMJ. 2025;388:e080461. Раздел Clinical manifestations. DOI: 10.1136/bmj-2024-080461. Клинический обзор для стационара",
+      "url": "https://www.bmj.com/content/388/bmj-2024-080461",
+      "links": []
+    },
+    {
+      "title": "Perez S.R.S., Keijzers G., Steele M., Byrnes J., Scuffham P.A. Intravenous 0.9% sodium chloride therapy does not reduce length of stay of alcohol-intoxicated patients in the emergency department: A randomised controlled trial. Emerg Med Australas. 2013;25(6):527–534. Methods, Results, Table 2. DOI: 10.1111/1742-6723.12151; полный текст PMC4253317",
+      "url": "https://doi.org/10.1111/1742-6723.12151",
+      "links": [
+        {
+          "title": "полный текст PMC4253317",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4253317/"
+        }
+      ]
+    },
+    {
+      "title": "NICE. Intravenous fluid therapy in adults in hospital. CG174, 10.12.2013; обновление 05.05.2017. Пункты 1.1.1–1.1.7, 1.2, 1.4.3, 1.5.1–1.5.2. Рекомендации. Общие принципы инфузионной терапии взрослых в стационаре; не протокол домашних капельниц при отмене алкоголя",
+      "url": "https://www.nice.org.uk/guidance/cg174/chapter/Recommendations",
+      "links": []
+    },
+    {
+      "title": "U.S. FDA. FDA requiring Boxed Warning updated to improve safe use of benzodiazepine drug class. 23.09.2020. Сообщение о безопасности. Риски класса препаратов; не инструкция конкретного российского препарата",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class",
+      "links": []
+    },
+    {
+      "title": "Becker H.C. Kindling in Alcohol Withdrawal. Alcohol Health Res World. 1998;22(1):25–33. Полный текст PMC6761822. Обзор клинических и экспериментальных данных",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761822/",
+      "links": []
+    },
+    {
+      "title": "Maldonado J.R. et al. Prospective Validation Study of the Prediction of Alcohol Withdrawal Severity Scale (PAWSS) in Medically Ill Inpatients. Alcohol Alcohol. 2015;50(5):509–518. DOI: 10.1093/alcalc/agv043; PMID 25999438. Исследование госпитализированных пациентов",
+      "url": "https://doi.org/10.1093/alcalc/agv043",
+      "links": [
+        {
+          "title": "PMID 25999438",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25999438/"
+        }
+      ]
+    },
+    {
+      "title": "Gloucestershire Hospitals NHS Foundation Trust. Peripheral intravenous (IV) cannula, GHPI0935_07_25, 2025; Ashford and St Peter’s Hospitals NHS Foundation Trust. Cannula Care — Patient Discharge, обновление 30.04.2026",
+      "url": "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/peripheral-intravenous-iv-cannula/",
+      "links": [
+        {
+          "title": "Cannula Care — Patient Discharge",
+          "url": "https://www.asph.nhs.uk/leaflets/3496-emergency-care-leaflet-cannula-care-patient-discharge"
+        }
+      ]
+    },
+    {
+      "title": "МЧС России. Правила вызова экстренных служб, 09.07.2026 (номера в России). NHS. Alcohol poisoning и Poisoning (признаки опасного состояния и меры до прибытия помощи)",
+      "url": "https://60.mchs.gov.ru/deyatelnost/press-centr/novosti/5790783",
+      "links": [
+        {
+          "title": "Alcohol poisoning",
+          "url": "https://www.nhs.uk/conditions/alcohol-poisoning/"
+        },
+        {
+          "title": "Poisoning",
+          "url": "https://www.nhs.uk/conditions/poisoning/"
+        }
+      ]
+    },
+    {
+      "title": "Department of Health and Social Care. Clinical guidelines for alcohol treatment, chapter 11: Community based medically assisted withdrawal. 28.11.2025; обновление 01.12.2026. Разделы 11.5.4–11.5.6, 11.7. Текст руководства. Руководство Великобритании",
+      "url": "https://www.gov.uk/guidance/clinical-guidelines-for-alcohol-treatment/11-community-based-medically-assisted-withdrawal",
+      "links": []
+    },
+    {
+      "title": "CDC. Signs and Symptoms of Stroke, 19.05.2026",
+      "url": "https://www.cdc.gov/stroke/signs-symptoms/index.html",
+      "links": []
+    },
+    {
+      "title": "NHS. Vomiting blood. Памятка о необходимости медицинской помощи при кровавой рвоте",
+      "url": "https://www.nhs.uk/symptoms/vomiting-blood/",
+      "links": []
+    },
+    {
+      "title": "National Institute on Alcohol Abuse and Alcoholism (NIAAA). Hangovers. Информация о симптомах похмелья и ограниченности доказательств его лечения",
+      "url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/hangovers",
+      "links": []
+    },
+    {
+      "title": "NHS. Shortness of breath и Chest pain. Критерии экстренного обращения",
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      "links": [
+        {
+          "title": "Chest pain",
+          "url": "https://www.nhs.uk/symptoms/chest-pain/"
+        }
+      ]
+    }
+  ],
+  "faq_title": "Частые вопросы",
+  "faq": [
+    {
+      "question": "Можно ли заранее назначить время второй капельницы?",
+      "answer": "<p>С врачом можно договориться о повторном осмотре. Нужна ли инфузия, зависит от состояния на момент осмотра.</p>"
+    },
+    {
+      "question": "Что делать, если человека трудно разбудить?",
+      "answer": "<p>Сразу звоните 103 или 112. Следуйте указаниям диспетчера.</p>"
+    }
+  ],
+  "services": [
+    "/uslugi/kapelnitsa/ot-zapoya/"
+  ],
+  "specialist": "paramonov-sergey-vladimirovich"
+}

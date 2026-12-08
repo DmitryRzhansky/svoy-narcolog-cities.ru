@@ -56,6 +56,30 @@ final class PageRenderer
 
     public function render(string $requestPath)
     {
+        if (preg_match('~^/vrachi/([a-z0-9-]+)/?$~D', $requestPath, $match)) {
+            $slug = $match[1];
+            $doctors = json_decode(file_get_contents(__DIR__ . '/data/blog/doctors.json'), true, 512, JSON_THROW_ON_ERROR);
+            if (!isset($doctors[$slug])) {
+                $this->renderNotFound();
+                return;
+            }
+            if (!str_ends_with($requestPath, '/')) {
+                $query = $_SERVER['QUERY_STRING'] ?? '';
+                header('Location: ' . $requestPath . '/' . ($query !== '' ? '?' . $query : ''), true, 301);
+                return;
+            }
+            $currentRoute = $requestPath;
+            $page = $this->pages['/faq/'];
+            $pagePartials = $this->partials($page);
+            $servicePageCatalog = $this->servicePageCatalog;
+            $pageRegistry = $this->pages;
+            require __DIR__ . '/doctor-profile.php';
+            return;
+        }
+        if ($requestPath === '/blog' || str_starts_with($requestPath, '/blog/')) {
+            $this->renderBlog($requestPath);
+            return;
+        }
         if (!isset($this->pages[$requestPath]) || !is_array($this->pages[$requestPath])) {
             $this->renderNotFound();
             return;
@@ -131,6 +155,11 @@ final class PageRenderer
             }
         }
 
+        $blogSelections = [];
+        if ($requestPath === '/vrachi/' || str_starts_with($requestPath, '/uslugi/')) {
+            require_once __DIR__ . '/blog/BlogController.php';
+            $blogSelections = (new BlogCatalog(__DIR__ . '/data/blog'))->selections($requestPath);
+        }
         $currentRoute = $requestPath;
         $servicePageCatalog = $this->servicePageCatalog;
         $pageRegistry = $this->pages;
@@ -161,6 +190,49 @@ final class PageRenderer
             ? $this->buildServiceBreadcrumbs($requestPath, $page, $serviceContent)
             : array();
 
+        $pagePartials = $this->partials($page);
+
+        $jsonLdFileName = $page['json_ld_file'] ?? '';
+        if (!is_string($jsonLdFileName) || !preg_match('/\A[a-z0-9_-]+\.json\z/', $jsonLdFileName)) {
+            throw new RuntimeException('Invalid JSON-LD file identifier.');
+        }
+        $jsonLdFile = $this->root . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR
+            . 'data' . DIRECTORY_SEPARATOR . 'jsonld' . DIRECTORY_SEPARATOR . $jsonLdFileName;
+        if (!is_file($jsonLdFile)) {
+            throw new RuntimeException('JSON-LD data is missing.');
+        }
+
+        ob_start();
+        require $this->root . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR
+            . 'templates' . DIRECTORY_SEPARATOR . 'layout.php';
+        $renderedHtml = ob_get_clean();
+        echo $this->normalizeH2Headings(is_string($renderedHtml) ? $renderedHtml : '');
+    }
+
+    private function renderBlog(string $currentRoute): void
+    {
+        require_once __DIR__ . '/blog/BlogController.php';
+        $controller = new BlogController(new BlogCatalog(__DIR__ . '/data/blog'));
+        $blog = $controller->resolve($currentRoute);
+        if ($blog === false) {
+            $this->renderNotFound();
+            return;
+        }
+        if ($blog === null) {
+            return;
+        }
+        $page = BlogSeo::page($this->pages['/faq/'], $blog, $currentRoute);
+        $blogJsonLd = BlogSeo::schema($page, $blog);
+        $pagePartials = $this->partials($page);
+        $servicePageCatalog = $this->servicePageCatalog;
+        $pageRegistry = $this->pages;
+        $template = !empty($blog['planner']) ? 'planner' : ($blog['article'] ? 'article' : 'index');
+        $bodyTemplate = __DIR__ . '/templates/blog/' . $template . '.php';
+        require __DIR__ . '/templates/layout.php';
+    }
+
+    private function partials(array $page): array
+    {
         $pagePartials = array();
         $partialKinds = array('prefix', 'header', 'before_main', 'after_main', 'footer', 'suffix');
         foreach ($partialKinds as $kind) {
@@ -178,21 +250,7 @@ final class PageRenderer
             $pagePartials[$kind] = $partialPath;
         }
 
-        $jsonLdFileName = $page['json_ld_file'] ?? '';
-        if (!is_string($jsonLdFileName) || !preg_match('/\A[a-z0-9_-]+\.json\z/', $jsonLdFileName)) {
-            throw new RuntimeException('Invalid JSON-LD file identifier.');
-        }
-        $jsonLdFile = $this->root . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR
-            . 'data' . DIRECTORY_SEPARATOR . 'jsonld' . DIRECTORY_SEPARATOR . $jsonLdFileName;
-        if (!is_file($jsonLdFile)) {
-            throw new RuntimeException('JSON-LD data is missing.');
-        }
-
-        ob_start();
-        require $this->root . DIRECTORY_SEPARATOR . 'app' . DIRECTORY_SEPARATOR
-            . 'templates' . DIRECTORY_SEPARATOR . 'layout.php';
-        $renderedHtml = ob_get_clean();
-        echo $this->normalizeH2Headings(is_string($renderedHtml) ? $renderedHtml : '');
+        return $pagePartials;
     }
 
     private function buildServiceBreadcrumbs(string $requestPath, array $page, array $serviceContent): array

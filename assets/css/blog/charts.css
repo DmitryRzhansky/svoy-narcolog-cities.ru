@@ -1,0 +1,16 @@
+.blog-chart {
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  border: 1px solid #bddbe7;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.blog-chart [data-chart-plot] { position: relative; min-width: 0; }
+.blog-chart summary { padding-block: 0.75rem; font-weight: 700; cursor: pointer; }
+.blog-chart table { width: 100%; border-collapse: collapse; }
+.blog-chart :is(th, td) { padding: 0.5rem; border-bottom: 1px solid #bddbe7; text-align: left; }
+.blog-chart figcaption { font-weight: 700; }
+@media print {
+  .blog-chart [data-chart-plot], .blog-chart summary { display: none; }
+  .blog-chart details::details-content { content-visibility: visible; }
+}

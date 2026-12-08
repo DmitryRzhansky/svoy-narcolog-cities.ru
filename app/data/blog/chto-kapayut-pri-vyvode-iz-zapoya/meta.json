@@ -1,0 +1,210 @@
+{
+  "title": "Что капают при выводе из запоя и зачем назначают эти препараты",
+  "meta_title": "Что капают при выводе из запоя: состав и действие препаратов",
+  "description": "Какие растворы и лекарства капают при выводе из запоя на дому и в стационаре. Состав капельницы, назначение препаратов и ограничения их применения.",
+  "status": "published",
+  "published_at": "2026-12-07",
+  "updated_at": "2026-12-08",
+  "day_order": 2,
+  "author": "morozov-ruslan",
+  "reviewer": "paramonov-sergey-vladimirovich",
+  "cover": "/assets/images/blog/composition.webp",
+  "cover_alt": "Врач подбирает состав капельницы после осмотра.",
+  "cover_width": 1600,
+  "cover_height": 900,
+  "summary": [
+    "Состав капельницы зависит от того, какую проблему врач выявил при осмотре. Даже при похожих жалобах назначения могут различаться.",
+    "При выборе раствора врач учитывает потери жидкости, сопутствующие заболевания и результаты обследования.",
+    "Перед процедурой можно уточнить название каждого средства, цель его назначения и возможные нежелательные реакции."
+  ],
+  "summary_icons": [
+    "stethoscope",
+    "chat-circle-dots"
+  ],
+  "styles": [
+    "/assets/css/blog/notes.css",
+    "/assets/css/blog/guide.css",
+    "/assets/css/blog/charts.css"
+  ],
+  "scripts": [
+    "/assets/js/blog/notes.js",
+    "/assets/js/blog/chartjs.js",
+    "/assets/js/blog/charts.js"
+  ],
+  "sources": [
+    {
+      "title": "Минздрав России. Рубрикатор клинических рекомендаций, ID 784_1, 2024, F10.3",
+      "url": "https://cr.minzdrav.gov.ru/preview-cr/784_1",
+      "links": []
+    },
+    {
+      "title": "Российское общество психиатров. Психические и поведенческие расстройства, вызванные употреблением алкоголя. Синдром отмены алкоголя (алкогольное абстинентное состояние). Клинические рекомендации №784, 2024, разделы 1, 2.2–2.5, 3.1, 6.1–6.2, приложение А2. Официальная карточка:  ; доступный текст:",
+      "url": "https://cr.minzdrav.gov.ru/preview-cr/784_1",
+      "links": [
+        {
+          "title": "legalacts.ru",
+          "url": "https://legalacts.ru/doc/klinicheskie-rekomendatsii-psikhicheskie-i-povedencheskie-rasstroistva-vyzvannye-upotrebleniem-alkogolja_2/"
+        }
+      ]
+    },
+    {
+      "title": "American Society of Addiction Medicine. The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management. Journal of Addiction Medicine. 2020;14(3S):1–72. Разделы I–V (в частности I.6–I.7, II, III, IV.1, IV.5, IV.20–IV.26, IV.40–IV.44, V.7–V.9, V.13, V.40)",
+      "url": "https://doi.org/10.1097/ADM.0000000000000668",
+      "links": []
+    },
+    {
+      "title": "МЧС России. Как правильно вызвать скорую? Номера 103 и 112; экстренные показания",
+      "url": "https://mchs.gov.ru/deyatelnost/bezopasnost-grazhdan/kak-pravilno-vyzvat-skoruyu_5",
+      "links": []
+    },
+    {
+      "title": "National Institute on Alcohol Abuse and Alcoholism (NIAAA). Understanding the Dangers of Alcohol Overdose. Признаки передозировки, действия до приезда помощи",
+      "url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/understanding-dangers-of-alcohol-overdose",
+      "links": []
+    },
+    {
+      "title": "NICE. Intravenous fluid therapy in adults in hospital. CG174, 2013 (обновлено в 2017 г.), разделы 1.1–1.5. Рекомендации для взрослых в стационаре, общие принципы оценки и контроля инфузионной терапии",
+      "url": "https://www.nice.org.uk/guidance/cg174/chapter/Recommendations",
+      "links": []
+    },
+    {
+      "title": "McGuire LC, Cruickshank AM, Munro PT. Alcoholic ketoacidosis. Emerg Med J. 2006;23:417–420.  ; полный текст:",
+      "url": "https://doi.org/10.1136/emj.2004.017590",
+      "links": [
+        {
+          "title": "pmc.ncbi.nlm.nih.gov",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2564331/"
+        }
+      ]
+    },
+    {
+      "title": "Schabelman E, Kuo D. Glucose before thiamine for Wernicke encephalopathy: a literature review. J Emerg Med. 2012;42(4):488–494",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22104258/",
+      "links": []
+    },
+    {
+      "title": "Kim MJ, Valerio C, Knobloch GK. Potassium Disorders: Hypokalemia and Hyperkalemia. American Family Physician. 2023;107(1):59–70A",
+      "url": "https://www.aafp.org/afp/2023/0100/potassium-disorders-hypokalemia-hyperkalemia",
+      "links": []
+    },
+    {
+      "title": "Maguire D et al. Randomised trial of intravenous thiamine and/or magnesium sulphate administration on erythrocyte transketolase activity, lactate concentrations and alcohol withdrawal scores. Scientific Reports. 2022;12:6941",
+      "url": "https://doi.org/10.1038/s41598-022-10970-x",
+      "links": []
+    },
+    {
+      "title": "Airagnes G et al. Magnesium in the treatment of alcohol withdrawal syndrome: a multicenter randomized controlled trial. Alcohol and Alcoholism. 2023;58(3):329–335",
+      "url": "https://doi.org/10.1093/alcalc/agad021",
+      "links": []
+    },
+    {
+      "title": "Sarai M et al. Magnesium for alcohol withdrawal. Cochrane Database Syst Rev. 2013;(6):CD008358",
+      "url": "https://www.cochrane.org/evidence/CD008358_magnesium-prevention-or-treatment-alcohol-withdrawal-syndrome-adults",
+      "links": []
+    },
+    {
+      "title": "ООО «НТФФ «ПОЛИСАН». Реамберин, меглюмина натрия сукцинат, раствор для инфузий 1,5%. Опубликованный производителем листок-вкладыш и сведения для медицинских работников, разделы о показаниях, противопоказаниях и взаимодействиях",
+      "url": "https://www.polysan.ru/preparations/reamberin.htm",
+      "links": []
+    },
+    {
+      "title": "ООО «НТФФ «ПОЛИСАН». Ремаксол, раствор для инфузий. Листок-вкладыш, разделы о показаниях, противопоказаниях и составе",
+      "url": "https://www.polysan.ru/news/3/42/%D0%90%D0%A0%D0%A4%D0%9F-%D0%BF%D0%B5%D1%80%D0%B5%D0%B1%D0%BE%D0%B5%D0%B2-%D1%81-%D0%BB%D0%B5%D0%BA%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B0%D0%BC%D0%B8-%D0%BD%D0%B5%D1%82-%D0%B8-%D0%BD%D0%B5-%D0%B1%D1%83%D0%B4%D0%B5%D1%82.htm",
+      "links": []
+    },
+    {
+      "title": "ООО «НТФФ «ПОЛИСАН». Цитофлавин, раствор для внутривенного введения. Опубликованный производителем листок-вкладыш, разделы о показаниях, противопоказаниях и составе",
+      "url": "https://www.polysan.ru/preparations/citoflavin-amp.htm",
+      "links": []
+    },
+    {
+      "title": "Medicines Learning Portal. Injection compatibility. Раздел Definition (физическая и химическая несовместимость), обновление 24.03.2026",
+      "url": "https://filestore.medicineslearningportal.org/docs/Injection%20compatibility%20PDF%20v6.pdf",
+      "links": []
+    },
+    {
+      "title": "NIAAA. Hangovers. Причины похмелья и ограничения средств для его устранения",
+      "url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/hangovers",
+      "links": []
+    },
+    {
+      "title": "NHS. Alcohol poisoning. Распознавание, первая помощь и стационарное лечение алкогольного отравления",
+      "url": "https://www.nhs.uk/conditions/alcohol-poisoning/",
+      "links": []
+    },
+    {
+      "title": "Maldonado JR et al. Prospective Validation Study of the Prediction of Alcohol Withdrawal Severity Scale (PAWSS) in Medically Ill Inpatients. Alcohol and Alcoholism. 2015;50(5):509–518",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25999438/",
+      "links": []
+    },
+    {
+      "title": "Perez et al. Intravenous 0.9% sodium chloride therapy does not reduce length of stay of alcohol-intoxicated patients in the emergency department: a randomised controlled trial. Emerg Med Australas. 2013;25(6):527–534",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4253317/",
+      "links": []
+    },
+    {
+      "title": "Li J, Mills T, Erato R. Intravenous saline has no effect on blood ethanol clearance. J Emerg Med. 1999;17(1):1–5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9950378/",
+      "links": []
+    },
+    {
+      "title": "Terayama T et al. Effect of intravenous fluid therapy for acute alcohol intoxication on length of time from arrival at the emergency department until awakening: a prospective observational cohort study. Acute Med Surg. 2023;10:e841",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10156605/",
+      "links": []
+    },
+    {
+      "title": "DailyMed (U.S. National Library of Medicine). Furosemide solution. Инструкция США, раздел Precautions: риск обезвоживания и электролитных нарушений",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9c342198-7162-4cc5-bda1-bc4054a4292b",
+      "links": []
+    },
+    {
+      "title": "NHS. Anaphylaxis. Симптомы и показания для экстренной помощи",
+      "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+      "links": []
+    },
+    {
+      "title": "Marsh N et al. Peripheral intravenous catheter non-infectious complications in adults: a systematic review and meta-analysis. J Adv Nurs. 2020;76(12):3346–3362",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33016412/",
+      "links": []
+    },
+    {
+      "title": "NHS. Vomiting blood. Признаки кровотечения и необходимость медицинской помощи",
+      "url": "https://www.nhs.uk/symptoms/vomiting-blood/",
+      "links": []
+    },
+    {
+      "title": "British Association for Psychopharmacology. Evidence-based consensus guidelines for the pharmacological management of substance dependence. Journal of Psychopharmacology, 2026. Раздел Electrolyte imbalances in AWS",
+      "url": "https://doi.org/10.1177/02698811251399593",
+      "links": [
+        {
+          "title": "pmc.ncbi.nlm.nih.gov",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13222391/"
+        }
+      ]
+    },
+    {
+      "title": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK). Low Blood Glucose (Hypoglycemia). Факторы риска гипогликемии при диабете, употреблении алкоголя и недостаточном питании",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia",
+      "links": []
+    }
+  ],
+  "faq_title": "Частые вопросы",
+  "faq": [
+    {
+      "question": "Что делать, если после осмотра врач не назначил капельницу?",
+      "answer": "<p>Уточните причину, план наблюдения и признаки, при которых нужна срочная помощь. Стоимость осмотра без процедуры можно узнать при вызове врача.</p>"
+    },
+    {
+      "question": "Что означает «сухая капельница»?",
+      "answer": "\n<p>«Сухая капельница» — не название стандартной медицинской процедуры в клинических рекомендациях №784. Если предлагают лечение под этим названием, уточните у врача, какие лекарства и каким способом предполагается применять. Отсутствие внутривенной инфузии не исключает противопоказаний и взаимодействий. <sup><a aria-label=\"Источник 2\" class=\"blog-citation\" href=\"#source-2\">[2]</a></sup> <sup><a aria-label=\"Источник 3\" class=\"blog-citation\" href=\"#source-3\">[3]</a></sup></p>\n"
+    },
+    {
+      "question": "Входит ли повторная капельница в стоимость первого выезда?",
+      "answer": "<p>Две инфузии в рамках одного тарифа и новый выезд врача оплачиваются по разным условиям. Уточните стоимость нового визита заранее.</p>"
+    }
+  ],
+  "services": [
+    "/uslugi/kapelnitsa/ot-zapoya/"
+  ],
+  "specialist": "paramonov-sergey-vladimirovich"
+}

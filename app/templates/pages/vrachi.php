@@ -17,8 +17,8 @@
 
         <ul class="doctors__grid">
                     <li>
-            <article class="doctor-profile doctor-profile--full">
-              <figure class="doctor-profile__media">
+            <article id="paramonov-sergey-vladimirovich" class="doctor-profile doctor-profile--full">
+              <a class="doctor-profile__media" href="/vrachi/paramonov-sergey-vladimirovich/" aria-label="Профиль — Парамонов Сергей Владимирович">
                 <img
                   class="doctor-profile__image"
                   src="../assets/images/doctors/paramonov-sergey-vladimirovich.webp"
@@ -28,9 +28,9 @@
                   fetchpriority="high"
                   decoding="async"
                 >
-              </figure>
+              </a>
               <div class="doctor-profile__body">
-                <span class="doctor-profile__name">Парамонов Сергей Владимирович</span>
+                <span class="doctor-profile__name"><a class="specialist-link" href="/vrachi/paramonov-sergey-vladimirovich/">Парамонов Сергей Владимирович</a></span>
                 <p class="doctor-profile__role">
                   <span class="icon icon--stethoscope doctor-profile__role-icon" aria-hidden="true"></span>
                   <span>Главный врач</span>
@@ -81,10 +81,14 @@
                 </ul>
               </div>
             </article>
+            <?php if (!empty($blogSelections['paramonov-sergey-vladimirovich'])) {
+                $authored = $blogSelections['paramonov-sergey-vladimirovich'];
+                require __DIR__ . '/../blog/authored.php';
+            } ?>
           </li>
           <li>
-            <article class="doctor-profile doctor-profile--full">
-              <figure class="doctor-profile__media">
+            <article id="beskova-anastasiya" class="doctor-profile doctor-profile--full">
+              <a class="doctor-profile__media" href="/vrachi/beskova-anastasiya/" aria-label="Профиль — Бескова Анастасия Дмитриевна">
                 <img
                   class="doctor-profile__image"
                   src="../assets/images/doctors/beskova-anastasiya.webp"
@@ -94,9 +98,9 @@
                   loading="lazy"
                   decoding="async"
                 >
-              </figure>
+              </a>
               <div class="doctor-profile__body">
-                <span class="doctor-profile__name">Бескова Анастасия Дмитриевна</span>
+                <span class="doctor-profile__name"><a class="specialist-link" href="/vrachi/beskova-anastasiya/">Бескова Анастасия Дмитриевна</a></span>
                 <p class="doctor-profile__role">
                   <span class="icon icon--stethoscope doctor-profile__role-icon" aria-hidden="true"></span>
                   <span>Врач психиатр-нарколог, психиатр</span>
@@ -154,25 +158,29 @@
                 </ul>
               </div>
             </article>
+            <?php if (!empty($blogSelections['beskova-anastasiya'])) {
+                $authored = $blogSelections['beskova-anastasiya'];
+                require __DIR__ . '/../blog/authored.php';
+            } ?>
           </li>
           <li>
-            <article class="doctor-profile doctor-profile--full">
-              <figure class="doctor-profile__media">
+            <article id="morozov-ruslan" class="doctor-profile doctor-profile--full">
+              <a class="doctor-profile__media" href="/vrachi/morozov-ruslan/" aria-label="Профиль — Морозов Руслан Антонович">
                 <img
                   class="doctor-profile__image"
                   src="../assets/images/doctors/morozov-ruslan.webp"
-                  alt="Специалист по наркологии Морозов Руслан Антонович"
+                  alt="Врач психиатр-нарколог Морозов Руслан Антонович"
                   width="448"
                   height="448"
                   loading="lazy"
                   decoding="async"
                 >
-              </figure>
+              </a>
               <div class="doctor-profile__body">
-                <span class="doctor-profile__name">Морозов Руслан Антонович</span>
+                <span class="doctor-profile__name"><a class="specialist-link" href="/vrachi/morozov-ruslan/">Морозов Руслан Антонович</a></span>
                 <p class="doctor-profile__role">
                   <span class="icon icon--aid doctor-profile__role-icon" aria-hidden="true"></span>
-                  <span>Наркология</span>
+                  <span>Врач психиатр-нарколог</span>
                 </p>
                 <ul class="doctor-profile__meta">
                   <li class="doctor-profile__meta-item">
@@ -187,7 +195,7 @@
                       <span class="icon icon--target doctor-profile__meta-icon" aria-hidden="true"></span>
                       Специализация
                     </span>
-                    <span class="doctor-profile__meta-value">Наркология</span>
+                    <span class="doctor-profile__meta-value">Врач психиатр-нарколог</span>
                   </li>
                   <li class="doctor-profile__meta-item">
                     <span class="doctor-profile__meta-label">
@@ -227,10 +235,14 @@
                 </ul>
               </div>
             </article>
+            <?php if (!empty($blogSelections['morozov-ruslan'])) {
+                $authored = $blogSelections['morozov-ruslan'];
+                require __DIR__ . '/../blog/authored.php';
+            } ?>
           </li>
 <li>
-            <article class="doctor-profile">
-              <figure class="doctor-profile__media">
+            <article id="golev" class="doctor-profile">
+              <a class="doctor-profile__media" href="/vrachi/golev/" aria-label="Профиль — Голев Сергей Михайлович">
                 <img
                   class="doctor-profile__image"
                   src="../assets/images/doctors/golev.webp"
@@ -240,9 +252,9 @@
                   fetchpriority="high"
                   decoding="async"
                 >
-              </figure>
+              </a>
               <div class="doctor-profile__body">
-                <span class="doctor-profile__name">Голев Сергей Михайлович</span>
+                <span class="doctor-profile__name"><a class="specialist-link" href="/vrachi/golev/">Голев Сергей Михайлович</a></span>
                 <p class="doctor-profile__role">
                   <span class="icon icon--stethoscope doctor-profile__role-icon" aria-hidden="true"></span>
                   <span>Психиатр-нарколог</span>
@@ -252,25 +264,29 @@
                 </p>
                 <ul class="doctor-profile__meta">
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Образование</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--certificate doctor-profile__meta-icon" aria-hidden="true"></span>Образование</span>
                     <span class="doctor-profile__meta-value">Ивановская государственная медицинская академия</span>
                   </li>
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Опыт работы</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--clock doctor-profile__meta-icon" aria-hidden="true"></span>Опыт работы</span>
                     <span class="doctor-profile__meta-value">21&nbsp;год</span>
                   </li>
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Научная степень</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--certificate doctor-profile__meta-icon" aria-hidden="true"></span>Научная степень</span>
                     <span class="doctor-profile__meta-value">Кандидат медицинских наук</span>
                   </li>
                 </ul>
               </div>
             </article>
+            <?php if (!empty($blogSelections['golev'])) {
+                $authored = $blogSelections['golev'];
+                require __DIR__ . '/../blog/authored.php';
+            } ?>
           </li>
 
           <li>
-            <article class="doctor-profile">
-              <figure class="doctor-profile__media">
+            <article id="kotomkin" class="doctor-profile">
+              <a class="doctor-profile__media" href="/vrachi/kotomkin/" aria-label="Профиль — Котомкин Сергей Леонидович">
                 <img
                   class="doctor-profile__image"
                   src="../assets/images/doctors/kotomkin.webp"
@@ -280,9 +296,9 @@
                   loading="lazy"
                   decoding="async"
                 >
-              </figure>
+              </a>
               <div class="doctor-profile__body">
-                <span class="doctor-profile__name">Котомкин Сергей Леонидович</span>
+                <span class="doctor-profile__name"><a class="specialist-link" href="/vrachi/kotomkin/">Котомкин Сергей Леонидович</a></span>
                 <p class="doctor-profile__role">
                   <span class="icon icon--stethoscope doctor-profile__role-icon" aria-hidden="true"></span>
                   <span>Психиатр-нарколог</span>
@@ -292,25 +308,29 @@
                 </p>
                 <ul class="doctor-profile__meta">
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Образование</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--certificate doctor-profile__meta-icon" aria-hidden="true"></span>Образование</span>
                     <span class="doctor-profile__meta-value">Ярославский государственный медицинский университет</span>
                   </li>
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Опыт работы</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--clock doctor-profile__meta-icon" aria-hidden="true"></span>Опыт работы</span>
                     <span class="doctor-profile__meta-value">18&nbsp;лет</span>
                   </li>
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Научная степень</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--certificate doctor-profile__meta-icon" aria-hidden="true"></span>Научная степень</span>
                     <span class="doctor-profile__meta-value">Кандидат медицинских наук</span>
                   </li>
                 </ul>
               </div>
             </article>
+            <?php if (!empty($blogSelections['kotomkin'])) {
+                $authored = $blogSelections['kotomkin'];
+                require __DIR__ . '/../blog/authored.php';
+            } ?>
           </li>
 
           <li>
-            <article class="doctor-profile">
-              <figure class="doctor-profile__media">
+            <article id="shustov" class="doctor-profile">
+              <a class="doctor-profile__media" href="/vrachi/shustov/" aria-label="Профиль — Шустов Игорь Иванович">
                 <img
                   class="doctor-profile__image"
                   src="../assets/images/doctors/shustov.webp"
@@ -320,9 +340,9 @@
                   loading="lazy"
                   decoding="async"
                 >
-              </figure>
+              </a>
               <div class="doctor-profile__body">
-                <span class="doctor-profile__name">Шустов Игорь Иванович</span>
+                <span class="doctor-profile__name"><a class="specialist-link" href="/vrachi/shustov/">Шустов Игорь Иванович</a></span>
                 <p class="doctor-profile__role">
                   <span class="icon icon--stethoscope doctor-profile__role-icon" aria-hidden="true"></span>
                   <span>Психиатр-нарколог</span>
@@ -332,25 +352,29 @@
                 </p>
                 <ul class="doctor-profile__meta">
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Образование</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--certificate doctor-profile__meta-icon" aria-hidden="true"></span>Образование</span>
                     <span class="doctor-profile__meta-value">Ивановская государственная медицинская академия</span>
                   </li>
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Опыт работы</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--clock doctor-profile__meta-icon" aria-hidden="true"></span>Опыт работы</span>
                     <span class="doctor-profile__meta-value">16&nbsp;лет</span>
                   </li>
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Квалификация</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--check-circle doctor-profile__meta-icon" aria-hidden="true"></span>Квалификация</span>
                     <span class="doctor-profile__meta-value">Высшая квалификационная категория</span>
                   </li>
                 </ul>
               </div>
             </article>
+            <?php if (!empty($blogSelections['shustov'])) {
+                $authored = $blogSelections['shustov'];
+                require __DIR__ . '/../blog/authored.php';
+            } ?>
           </li>
 
           <li>
-            <article class="doctor-profile">
-              <figure class="doctor-profile__media">
+            <article id="maevskaya" class="doctor-profile">
+              <a class="doctor-profile__media" href="/vrachi/maevskaya/" aria-label="Профиль — Маевская Александра Владимировна">
                 <img
                   class="doctor-profile__image"
                   src="../assets/images/doctors/maevskaya.webp"
@@ -360,9 +384,9 @@
                   loading="lazy"
                   decoding="async"
                 >
-              </figure>
+              </a>
               <div class="doctor-profile__body">
-                <span class="doctor-profile__name">Маевская Александра Владимировна</span>
+                <span class="doctor-profile__name"><a class="specialist-link" href="/vrachi/maevskaya/">Маевская Александра Владимировна</a></span>
                 <p class="doctor-profile__role">
                   <span class="icon icon--aid doctor-profile__role-icon" aria-hidden="true"></span>
                   <span>Фельдшер-нарколог</span>
@@ -372,25 +396,29 @@
                 </p>
                 <ul class="doctor-profile__meta">
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Образование</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--certificate doctor-profile__meta-icon" aria-hidden="true"></span>Образование</span>
                     <span class="doctor-profile__meta-value">Ивановский медицинский колледж</span>
                   </li>
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Опыт работы</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--clock doctor-profile__meta-icon" aria-hidden="true"></span>Опыт работы</span>
                     <span class="doctor-profile__meta-value">12&nbsp;лет</span>
                   </li>
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Специализация</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--target doctor-profile__meta-icon" aria-hidden="true"></span>Специализация</span>
                     <span class="doctor-profile__meta-value">Выездная наркологическая помощь</span>
                   </li>
                 </ul>
               </div>
             </article>
+            <?php if (!empty($blogSelections['maevskaya'])) {
+                $authored = $blogSelections['maevskaya'];
+                require __DIR__ . '/../blog/authored.php';
+            } ?>
           </li>
 
           <li>
-            <article class="doctor-profile">
-              <figure class="doctor-profile__media">
+            <article id="uferev" class="doctor-profile">
+              <a class="doctor-profile__media" href="/vrachi/uferev/" aria-label="Профиль — Юферев Кирилл Александрович">
                 <img
                   class="doctor-profile__image"
                   src="../assets/images/doctors/uferev.webp"
@@ -400,9 +428,9 @@
                   loading="lazy"
                   decoding="async"
                 >
-              </figure>
+              </a>
               <div class="doctor-profile__body">
-                <span class="doctor-profile__name">Юферев Кирилл Александрович</span>
+                <span class="doctor-profile__name"><a class="specialist-link" href="/vrachi/uferev/">Юферев Кирилл Александрович</a></span>
                 <p class="doctor-profile__role">
                   <span class="icon icon--aid doctor-profile__role-icon" aria-hidden="true"></span>
                   <span>Фельдшер-нарколог</span>
@@ -412,25 +440,29 @@
                 </p>
                 <ul class="doctor-profile__meta">
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Образование</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--certificate doctor-profile__meta-icon" aria-hidden="true"></span>Образование</span>
                     <span class="doctor-profile__meta-value">Кинешемский медицинский колледж</span>
                   </li>
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Опыт работы</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--clock doctor-profile__meta-icon" aria-hidden="true"></span>Опыт работы</span>
                     <span class="doctor-profile__meta-value">10&nbsp;лет</span>
                   </li>
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Специализация</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--target doctor-profile__meta-icon" aria-hidden="true"></span>Специализация</span>
                     <span class="doctor-profile__meta-value">Экстренная помощь при интоксикации</span>
                   </li>
                 </ul>
               </div>
             </article>
+            <?php if (!empty($blogSelections['uferev'])) {
+                $authored = $blogSelections['uferev'];
+                require __DIR__ . '/../blog/authored.php';
+            } ?>
           </li>
 
           <li>
-            <article class="doctor-profile">
-              <figure class="doctor-profile__media">
+            <article id="leontieva" class="doctor-profile">
+              <a class="doctor-profile__media" href="/vrachi/leontieva/" aria-label="Профиль — Леонтьева Анна Сергеевна">
                 <img
                   class="doctor-profile__image"
                   src="../assets/images/doctors/leontieva.webp"
@@ -440,9 +472,9 @@
                   loading="lazy"
                   decoding="async"
                 >
-              </figure>
+              </a>
               <div class="doctor-profile__body">
-                <span class="doctor-profile__name">Леонтьева Анна Сергеевна</span>
+                <span class="doctor-profile__name"><a class="specialist-link" href="/vrachi/leontieva/">Леонтьева Анна Сергеевна</a></span>
                 <p class="doctor-profile__role">
                   <span class="icon icon--heart doctor-profile__role-icon" aria-hidden="true"></span>
                   <span>Медицинская сестра</span>
@@ -452,25 +484,29 @@
                 </p>
                 <ul class="doctor-profile__meta">
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Образование</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--certificate doctor-profile__meta-icon" aria-hidden="true"></span>Образование</span>
                     <span class="doctor-profile__meta-value">Ивановский медицинский колледж</span>
                   </li>
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Опыт работы</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--clock doctor-profile__meta-icon" aria-hidden="true"></span>Опыт работы</span>
                     <span class="doctor-profile__meta-value">11&nbsp;лет</span>
                   </li>
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Специализация</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--target doctor-profile__meta-icon" aria-hidden="true"></span>Специализация</span>
                     <span class="doctor-profile__meta-value">Стационарный уход и процедуры</span>
                   </li>
                 </ul>
               </div>
             </article>
+            <?php if (!empty($blogSelections['leontieva'])) {
+                $authored = $blogSelections['leontieva'];
+                require __DIR__ . '/../blog/authored.php';
+            } ?>
           </li>
 
           <li>
-            <article class="doctor-profile">
-              <figure class="doctor-profile__media">
+            <article id="mihelson" class="doctor-profile">
+              <a class="doctor-profile__media" href="/vrachi/mihelson/" aria-label="Профиль — Михельсон Ольга Александровна">
                 <img
                   class="doctor-profile__image"
                   src="../assets/images/doctors/mihelson.webp"
@@ -480,9 +516,9 @@
                   loading="lazy"
                   decoding="async"
                 >
-              </figure>
+              </a>
               <div class="doctor-profile__body">
-                <span class="doctor-profile__name">Михельсон Ольга Александровна</span>
+                <span class="doctor-profile__name"><a class="specialist-link" href="/vrachi/mihelson/">Михельсон Ольга Александровна</a></span>
                 <p class="doctor-profile__role">
                   <span class="icon icon--heart doctor-profile__role-icon" aria-hidden="true"></span>
                   <span>Медицинская сестра</span>
@@ -492,20 +528,24 @@
                 </p>
                 <ul class="doctor-profile__meta">
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Образование</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--certificate doctor-profile__meta-icon" aria-hidden="true"></span>Образование</span>
                     <span class="doctor-profile__meta-value">Ярославский медицинский колледж</span>
                   </li>
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Опыт работы</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--clock doctor-profile__meta-icon" aria-hidden="true"></span>Опыт работы</span>
                     <span class="doctor-profile__meta-value">10&nbsp;лет</span>
                   </li>
                   <li class="doctor-profile__meta-item">
-                    <span class="doctor-profile__meta-label">Специализация</span>
+                    <span class="doctor-profile__meta-label"><span class="icon icon--target doctor-profile__meta-icon" aria-hidden="true"></span>Специализация</span>
                     <span class="doctor-profile__meta-value">Патронаж и наблюдение на дому</span>
                   </li>
                 </ul>
               </div>
             </article>
+            <?php if (!empty($blogSelections['mihelson'])) {
+                $authored = $blogSelections['mihelson'];
+                require __DIR__ . '/../blog/authored.php';
+            } ?>
           </li>
         </ul>
       </section>
@@ -522,7 +562,7 @@
               <span class="consult-banner__title-line title-accent">бесплатную консультацию</span>
             </span>
             <a
-              class="button button--consult" href="tel:+79936021432"
+              class="button button--consult" href="tel:+79881421432"
             >
               <span>Позвонить врачу</span>
               <span class="button__arrow">

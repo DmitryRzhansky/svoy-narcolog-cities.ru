@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://svoy-narcolog.ru/sitemap.xml
+Sitemap: https://svoy-narcolog.ru/blog/sitemap.xml

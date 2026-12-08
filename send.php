@@ -109,21 +109,64 @@ if (!is_string($telegramApiBaseUrl) || trim($telegramApiBaseUrl) === '') {
 
 $url = rtrim($telegramApiBaseUrl, '/') . '/bot' . $telegramToken . '/sendMessage';
 
-$context = stream_context_create([
-    'http' => [
-        'method' => 'POST',
-        'header' => "Content-Type: application/x-www-form-urlencoded\r\n"
-            . 'Content-Length: ' . strlen($payload) . "\r\n",
-        'content' => $payload,
-        'timeout' => 15,
-        'ignore_errors' => true,
-    ],
-]);
+if (!function_exists('curl_init')) {
+    error_log('Telegram delivery failed: PHP cURL is unavailable.');
+    http_response_code(502);
+    echo json_encode([
+        'ok' => false,
+        'error' => 'Не удалось отправить заявку. Позвоните нам или напишите в мессенджер.',
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
-$responseBody = @file_get_contents($url, false, $context);
+$telegramApiHost = (string) (parse_url($telegramApiBaseUrl, PHP_URL_HOST) ?: '');
+$telegramApiPort = (int) (parse_url($telegramApiBaseUrl, PHP_URL_PORT) ?: 443);
+$telegramApiIp = trim((string) (getenv('TELEGRAM_API_IP') ?: ''));
+if ($telegramApiIp === '' && $telegramApiHost === 'api.telegram.org' && $telegramApiPort === 443) {
+    // The server's default DNS route to Telegram times out; this API node is reachable.
+    $telegramApiIp = '149.154.167.220';
+}
+
+$curlOptions = [
+    CURLOPT_POST => true,
+    CURLOPT_POSTFIELDS => $payload,
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CONNECTTIMEOUT => 8,
+    CURLOPT_TIMEOUT => 15,
+    CURLOPT_HTTPHEADER => ['Content-Type: application/x-www-form-urlencoded'],
+    CURLOPT_SSL_VERIFYPEER => true,
+    CURLOPT_SSL_VERIFYHOST => 2,
+];
+if ($telegramApiHost !== '' && filter_var($telegramApiIp, FILTER_VALIDATE_IP)) {
+    $curlOptions[CURLOPT_RESOLVE] = [
+        $telegramApiHost . ':' . $telegramApiPort . ':' . $telegramApiIp,
+    ];
+}
+
+$curlHandle = curl_init($url);
+if ($curlHandle === false) {
+    error_log('Telegram delivery failed: cURL could not be initialized.');
+    http_response_code(502);
+    echo json_encode([
+        'ok' => false,
+        'error' => 'Не удалось отправить заявку. Позвоните нам или напишите в мессенджер.',
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+curl_setopt_array($curlHandle, $curlOptions);
+$responseBody = curl_exec($curlHandle);
+$curlError = curl_error($curlHandle);
+$httpStatus = (int) curl_getinfo($curlHandle, CURLINFO_HTTP_CODE);
+curl_close($curlHandle);
+
+if (!is_string($responseBody)) {
+    error_log('Telegram transport failed: ' . ($curlError !== '' ? $curlError : 'no response'));
+}
 $responseData = is_string($responseBody) ? json_decode($responseBody, true) : null;
 
 if (!is_array($responseData) || empty($responseData['ok'])) {
+    error_log('Telegram API rejected the delivery (HTTP ' . $httpStatus . ').');
     http_response_code(502);
     echo json_encode([
         'ok' => false,

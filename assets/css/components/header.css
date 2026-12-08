@@ -613,7 +613,9 @@
     pointer-events: none;
   }
 
-  .nav__dropdown--services {
+  /* Match the viewport positioning used by dropdown.js even while the menu is closed. */
+  .header .nav__dropdown--services {
+    position: fixed;
     width: min(70rem, calc(100vw - 2rem));
     min-width: 0;
     padding: 1rem 1.25rem;
@@ -744,6 +746,26 @@
   .header__cta .button__arrow {
     width: 2.55rem;
     height: 2.55rem;
+  }
+}
+
+@media (min-width: 64rem) and (max-width: 78rem) {
+  .header .nav__toggle,
+  .header .nav__link {
+    padding-inline: 0.32rem;
+    font-size: 0.9rem;
+  }
+
+  .header .header__bar,
+  .header .header__panel,
+  .header .header__tools {
+    gap: 0.55rem;
+  }
+}
+
+@media (min-width: 64rem) and (max-width: 71rem) {
+  .header .header__logo-text {
+    display: none;
   }
 }
 

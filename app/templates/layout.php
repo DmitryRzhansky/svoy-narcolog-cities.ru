@@ -10,9 +10,17 @@ require $pagePartials['header'];
 echo "\r\n";
 require $pagePartials['before_main'];
 require $bodyTemplate;
+if (!empty($blogSelections['service'])) {
+    require __DIR__ . '/blog/related.php';
+}
 echo "\r\n";
 require $pagePartials['after_main'];
 require $pagePartials['footer'];
 echo "\r\n";
+require __DIR__ . '/components/consult-modal.php';
+echo "\r\n";
 require $pagePartials['suffix'];
+?>
+    <script src="//cdn.callibri.ru/callibri.js" type="text/javascript" charset="utf-8" defer></script>
+<?php
 echo "\r\n  </body>\r\n</html>\r\n";

@@ -1,0 +1,178 @@
+{
+  "title": "Помогает ли капельница от запоя и чего ждать после неё",
+  "meta_title": "Помогает ли капельница от запоя: как действует и когда помогает",
+  "description": "Чем помогает капельница при запое, как быстро может улучшиться самочувствие, достаточно ли одной процедуры и когда требуется повторный осмотр или стационар.",
+  "status": "published",
+  "published_at": "2026-12-07",
+  "updated_at": "2026-12-08",
+  "day_order": 3,
+  "author": "morozov-ruslan",
+  "reviewer": "paramonov-sergey-vladimirovich",
+  "cover": "/assets/images/blog/help.webp",
+  "cover_alt": "Врач объясняет, как связаны облегчение симптомов и дальнейшее лечение.",
+  "cover_width": 1600,
+  "cover_height": 900,
+  "summary": [
+    "Капельница может помочь, если человеку нужно восполнить потерю жидкости или ввести назначенное лекарство в вену. Эффект зависит от причины недомогания.",
+    "Врач оценивает симптомы и риск осложнений после прекращения употребления алкоголя.",
+    "Даже если стало легче, важно обсудить дальнейшее наблюдение и помощь при зависимости."
+  ],
+  "summary_icons": [
+    "stethoscope",
+    "chat-circle-dots"
+  ],
+  "styles": [
+    "/assets/css/blog/notes.css",
+    "/assets/css/blog/guide.css",
+    "/assets/css/blog/charts.css"
+  ],
+  "scripts": [
+    "/assets/js/blog/notes.js",
+    "/assets/js/blog/chartjs.js",
+    "/assets/js/blog/charts.js"
+  ],
+  "sources": [
+    {
+      "title": "Минздрав России; Российское общество психиатров. Психические и поведенческие расстройства, вызванные употреблением алкоголя. Синдром отмены алкоголя (алкогольное абстинентное состояние). Клинические рекомендации, ID 784_1, 2024; разделы 1.1–1.2, 2.2–2.5, 3.1, контроль эффективности лечения, 6.1–6.2. Применяются с 01.01.2025. Официальная карточка; полный текст; показания к госпитализации; показания к амбулаторному лечению",
+      "url": "https://cr.minzdrav.gov.ru/preview-cr/784_1",
+      "links": [
+        {
+          "title": "полный текст",
+          "url": "https://legalacts.ru/doc/klinicheskie-rekomendatsii-psikhicheskie-i-povedencheskie-rasstroistva-vyzvannye-upotrebleniem-alkogolja_2/"
+        },
+        {
+          "title": "показания к госпитализации",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_476921/e6e9c45021da913782f8252a32bfcf72d285e18c/"
+        },
+        {
+          "title": "показания к амбулаторному лечению",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_476921/66cf6543b796b31c371bf16e52c4935a18923c27/"
+        }
+      ]
+    },
+    {
+      "title": "Perez S. R. S. et al. Intravenous 0.9% sodium chloride therapy does not reduce length of stay of alcohol-intoxicated patients in the emergency department: a randomised controlled trial. Emergency Medicine Australasia. 2013;25(6):527–534. Methods, Table 2, Main results. DOI; полный текст; аннотация",
+      "url": "https://doi.org/10.1111/1742-6723.12151",
+      "links": [
+        {
+          "title": "полный текст",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4253317/"
+        },
+        {
+          "title": "аннотация",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24308613/"
+        }
+      ]
+    },
+    {
+      "title": "Li J., Mills T., Erato R. Intravenous saline has no effect on blood ethanol clearance. Journal of Emergency Medicine. 1999;17(1):1–5. Аннотация",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9950378/",
+      "links": []
+    },
+    {
+      "title": "Terayama T. et al. Effect of intravenous fluid therapy for acute alcohol intoxication on length of time from arrival at the emergency department until awakening: a prospective observational cohort study. Acute Medicine & Surgery. 2023;10:e841. Patient selection, Outcomes, Tables 1, 3. Полный текст; PMC",
+      "url": "https://doi.org/10.1002/ams2.841",
+      "links": [
+        {
+          "title": "PMC",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10156605/"
+        }
+      ]
+    },
+    {
+      "title": "American Society of Addiction Medicine (ASAM). The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management. Journal of Addiction Medicine. 2020;14(3S Suppl 1):1–72. Разделы I–IV, V.7, VI.A; рекомендации II.5–II.18, III.1–III.4, IV.1, IV.5, IV.7–IV.12, IV.22, IV.26, IV.40–IV.41. Зарубежные рекомендации, не российская норма. Полный текст; официальная страница ASAM",
+      "url": "https://doi.org/10.1097/ADM.0000000000000668",
+      "links": [
+        {
+          "title": "официальная страница ASAM",
+          "url": "https://www.asam.org/quality-care/clinical-guidelines/alcohol-withdrawal-management-guideline"
+        }
+      ]
+    },
+    {
+      "title": "Amato L., Minozzi S., Vecchi S., Davoli M. Benzodiazepines for alcohol withdrawal. Cochrane Database of Systematic Reviews. CD005063. Первоначальная публикация 2010, библиографическая версия 2022, поиск по декабрь 2009 года. Cochrane; PubMed",
+      "url": "https://www.cochrane.org/evidence/CD005063_benzodiazepines-alcohol-withdrawal",
+      "links": [
+        {
+          "title": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20238336/"
+        }
+      ]
+    },
+    {
+      "title": "Kast K. A. et al. Management of alcohol withdrawal syndromes in general hospital settings. BMJ. 08.01.2025;388:e080461. Раздел Clinical manifestations. Полный текст",
+      "url": "https://www.bmj.com/content/388/bmj-2024-080461",
+      "links": []
+    },
+    {
+      "title": "Wood E. et al. Will This Hospitalized Patient Develop Severe Alcohol Withdrawal Syndrome? The Rational Clinical Examination Systematic Review. JAMA. 2018;320(8):825–833. Аннотация и результаты",
+      "url": "https://jamanetwork.com/journals/jama/article-abstract/2698497",
+      "links": []
+    },
+    {
+      "title": "National Institute for Health and Care Excellence (NICE). Intravenous fluid therapy in adults in hospital. CG174. 2013, обновлено 05.05.2017. Разделы 1.1–1.2, 1.4–1.5, таблица последствий неправильной инфузионной терапии. Рекомендации для взрослых в стационаре. Текст",
+      "url": "https://www.nice.org.uk/guidance/cg174/chapter/recommendations",
+      "links": []
+    },
+    {
+      "title": "National Institute on Alcohol Abuse and Alcoholism (NIAAA). Hangovers. Информационный материал",
+      "url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/hangovers",
+      "links": []
+    },
+    {
+      "title": "National Institute on Alcohol Abuse and Alcoholism (NIAAA). Understanding the Dangers of Alcohol Overdose. Разделы Critical Signs and Symptoms of an Alcohol Overdose, Know the Danger Signs and Act Quickly. Информационный материал",
+      "url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/understanding-dangers-of-alcohol-overdose",
+      "links": []
+    },
+    {
+      "title": "МЧС России. Как правильно вызвать скорую?; Главное управление МЧС России по Псковской области. Важно: о номерах телефонов вызова экстренных служб, 04.03.2025",
+      "url": "https://mchs.gov.ru/deyatelnost/bezopasnost-grazhdan/kak-pravilno-vyzvat-skoruyu_5",
+      "links": [
+        {
+          "title": "Важно: о номерах телефонов вызова экстренных служб",
+          "url": "https://60.mchs.gov.ru/deyatelnost/press-centr/novosti/5469897"
+        }
+      ]
+    },
+    {
+      "title": "Khan M., Semaan A. Alcoholic Ketoacidosis. Merck Manual Professional Edition. Пересмотр: ноябрь 2026 года. Разделы Symptoms and Signs, Diagnosis. Текст",
+      "url": "https://www.merckmanuals.com/professional/psychiatric-disorders/alcohol-use-disorder/alcoholic-ketoacidosis",
+      "links": []
+    },
+    {
+      "title": "Alcoholic Ketoacidosis: Etiologies, Evaluation, and Management. Journal of Emergency Medicine. 2021/2022 (электронная публикация/выпуск). Аннотация",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34711442/",
+      "links": []
+    },
+    {
+      "title": "NICE. Alcohol-use disorders: diagnosis and management of physical complications. CG100. 2010, раздел 1.2.1.1–1.2.1.4 (энцефалопатия Вернике). Текст",
+      "url": "https://www.nice.org.uk/guidance/cg100/chapter/recommendations",
+      "links": []
+    },
+    {
+      "title": "Bahji A. et al. Comparative efficacy and safety of pharmacotherapies for alcohol withdrawal: a systematic review and network meta-analysis. Addiction. 2022;117. Аннотация",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35194860/",
+      "links": []
+    },
+    {
+      "title": "Минздрав России; Российское общество психиатров; Федерация анестезиологов и реаниматологов. Психические и поведенческие расстройства, вызванные употреблением психоактивных веществ. Абстинентное состояние (синдром отмены) с делирием. Клинические рекомендации ID 590_2, 2024, разделы 1.1, 1.6. Официальный текст",
+      "url": "https://cr.minzdrav.gov.ru/view-cr/590_2",
+      "links": []
+    }
+  ],
+  "faq_title": "Частые вопросы",
+  "faq": [
+    {
+      "question": "Всем ли после запоя нужна капельница?",
+      "answer": "<p>Нет. Врач оценивает потери жидкости, возможность пить и симптомы отмены.</p>"
+    },
+    {
+      "question": "Если стало легче, значит ли это, что зависимость прошла?",
+      "answer": "<p>Облегчение симптомов не означает, что зависимость прошла. Обсудите дальнейшее лечение с наркологом.</p>"
+    }
+  ],
+  "services": [
+    "/uslugi/kapelnitsa/ot-zapoya/"
+  ],
+  "specialist": "paramonov-sergey-vladimirovich"
+}

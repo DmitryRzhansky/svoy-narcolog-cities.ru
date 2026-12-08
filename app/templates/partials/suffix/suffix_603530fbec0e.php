@@ -49,7 +49,7 @@
             <li>
               <a
                 class="float-bar__channel float-bar__channel--phone"
-                href="tel:+79936021432"
+                href="tel:+79881421432"
                 aria-label="Позвонить"
               >
                 <span class="icon icon--phone" aria-hidden="true"></span>
@@ -88,7 +88,7 @@
 
     
 
-    <script type="module" src="../assets/js/main.js"></script>
+    <script type="module" src="../assets/js/main.js?v=consult-form-20261127-1"></script>
       <script>
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href^="tel:"]');

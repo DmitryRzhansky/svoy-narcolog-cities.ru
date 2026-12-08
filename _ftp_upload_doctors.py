@@ -2,9 +2,11 @@ import ftplib
 import time
 from pathlib import Path
 
-HOST = "koroleld.beget.tech"
-USER = "koroleld"
-PASS = "Qetuosfhk12-//:"
+from tools.deploy_env import get_deploy_credential
+
+HOST = get_deploy_credential("BEGET_FTP_HOST")
+USER = get_deploy_credential("BEGET_FTP_USER")
+PASS = get_deploy_credential("BEGET_FTP_PASSWORD")
 REMOTE = "svoy-narcolog.ru/public_html"
 LOCAL = Path(r"C:\svoy-narcolog-cities.ru")
 

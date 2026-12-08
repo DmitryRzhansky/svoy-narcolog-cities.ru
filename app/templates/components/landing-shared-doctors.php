@@ -19,7 +19,7 @@
                 >
               </figure>
               <div class="doctor-profile__body">
-                <span class="doctor-profile__name">Парамонов Сергей Владимирович</span>
+                <span class="doctor-profile__name"><a class="specialist-link" href="/vrachi/paramonov-sergey-vladimirovich/">Парамонов Сергей Владимирович</a></span>
                 <ul class="doctor-profile__meta">
                   <li class="doctor-profile__meta-item">
                     <span class="doctor-profile__meta-label">
@@ -74,7 +74,7 @@
                 <img
                   class="doctor-profile__image"
                   src="/assets/images/doctors/morozov-ruslan.webp"
-                  alt="Специалист по наркологии Морозов Руслан Антонович"
+                  alt="Врач психиатр-нарколог Морозов Руслан Антонович"
                   width="448"
                   height="448"
                   loading="lazy"
@@ -82,14 +82,14 @@
                 >
               </figure>
               <div class="doctor-profile__body">
-                <span class="doctor-profile__name">Морозов Руслан Антонович</span>
+                <span class="doctor-profile__name"><a class="specialist-link" href="/vrachi/morozov-ruslan/">Морозов Руслан Антонович</a></span>
                 <ul class="doctor-profile__meta">
                   <li class="doctor-profile__meta-item">
                     <span class="doctor-profile__meta-label">
                       <span class="icon icon--target doctor-profile__meta-icon" aria-hidden="true"></span>
                       Специализация
                     </span>
-                    <span class="doctor-profile__meta-value">Наркология</span>
+                    <span class="doctor-profile__meta-value">Врач психиатр-нарколог</span>
                   </li>
                   <li class="doctor-profile__meta-item">
                     <span class="doctor-profile__meta-label">

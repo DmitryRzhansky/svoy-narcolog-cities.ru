@@ -8,7 +8,7 @@ $headEscape = static function ($value): string {
 };
 $headPath = parse_url((string) ($page['canonical'] ?? ''), PHP_URL_PATH);
 $headIsServiceRoute = is_string($headPath) && str_starts_with($headPath, '/uslugi/');
-$headJsonLd = is_file($jsonLdFile) ? file_get_contents($jsonLdFile) : false;
+$headJsonLd = $profileJsonLd ?? $blogJsonLd ?? (is_file($jsonLdFile) ? file_get_contents($jsonLdFile) : false);
 if (is_array($serviceBreadcrumbs ?? null) && $serviceBreadcrumbs && is_string($headJsonLd)) {
     $breadcrumbListItems = array();
     foreach ($serviceBreadcrumbs as $breadcrumb) {
@@ -88,7 +88,7 @@ if (is_array($serviceBreadcrumbs ?? null) && $serviceBreadcrumbs && is_string($h
 }
 $headStylesheet = is_scalar($page['stylesheet_href'] ?? null) ? (string) $page['stylesheet_href'] : '';
 if ($headStylesheet !== '') {
-    $headStylesheet .= (str_contains($headStylesheet, '?') ? '&' : '?') . 'v=global-h2-20261109-1&v=other-dependencies-20261109-1&v=requisites-download-20261110-1&v=home-help-price-wrap-20261111-1&v=locations-sticky-20261111-1&v=stats-icons-20261111-1';
+    $headStylesheet .= (str_contains($headStylesheet, '?') ? '&' : '?') . 'v=global-h2-20261109-1&v=other-dependencies-20261109-1&v=requisites-download-20261110-1&v=home-help-price-wrap-20261111-1&v=locations-sticky-20261111-1&v=stats-icons-20261111-1&v=consult-form-20261127-1';
     if ($headIsServiceRoute) {
         $headStylesheet .= '&v=site-icons-20261108-2&v=clinic-slider-20261109-3&v=hero-bubble-right-20261109-1&v=doctors-heading-20261110-1';
     }
@@ -102,25 +102,33 @@ if ($headStylesheet !== '') {
     <title><?= $headEscape($page['title'] ?? '') ?></title>
     <meta name="description" content="<?= $headEscape($page['description'] ?? '') ?>">
     <link rel="canonical" href="<?= $headEscape($page['canonical'] ?? '') ?>">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="<?= $headEscape($page['og_type'] ?? 'website') ?>">
     <meta property="og:site_name" content="Свой нарколог">
     <meta property="og:locale" content="ru_RU">
     <meta property="og:title" content="<?= $headEscape($page['og_title'] ?? '') ?>">
     <meta property="og:description" content="<?= $headEscape($page['og_description'] ?? '') ?>">
     <meta property="og:url" content="<?= $headEscape($page['og_url'] ?? '') ?>">
-    <meta property="og:image" content="https://svoy-narcolog.ru/assets/images/logo-mark.png">
-    <meta property="og:image:secure_url" content="https://svoy-narcolog.ru/assets/images/logo-mark.png">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="354">
-    <meta property="og:image:height" content="458">
-    <meta property="og:image:alt" content="Свой нарколог">
+    <meta property="og:image" content="<?= $headEscape($page['image'] ?? 'https://svoy-narcolog.ru/assets/images/logo-mark.png') ?>">
+    <meta property="og:image:secure_url" content="<?= $headEscape($page['image'] ?? 'https://svoy-narcolog.ru/assets/images/logo-mark.png') ?>">
+    <meta property="og:image:type" content="<?= $headEscape($page['image_type'] ?? 'image/png') ?>">
+    <meta property="og:image:width" content="<?= $headEscape($page['image_width'] ?? '354') ?>">
+    <meta property="og:image:height" content="<?= $headEscape($page['image_height'] ?? '458') ?>">
+    <meta property="og:image:alt" content="<?= $headEscape($page['image_alt'] ?? 'Свой нарколог') ?>">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<?= $headEscape($page['twitter_title'] ?? '') ?>">
     <meta name="twitter:description" content="<?= $headEscape($page['twitter_description'] ?? '') ?>">
-    <meta name="twitter:image" content="https://svoy-narcolog.ru/assets/images/logo-mark.png">
-    <meta name="twitter:image:alt" content="Свой нарколог">
+    <meta name="twitter:image" content="<?= $headEscape($page['image'] ?? 'https://svoy-narcolog.ru/assets/images/logo-mark.png') ?>">
+    <meta name="twitter:image:alt" content="<?= $headEscape($page['image_alt'] ?? 'Свой нарколог') ?>">
     <link rel="icon" href="<?= $headEscape($page['icon_href'] ?? '') ?>" type="image/png">
     <link rel="stylesheet" href="<?= $headEscape($headStylesheet) ?>">
+<?php if (isset($profileJsonLd)): ?>
+    <link rel="stylesheet" href="/assets/css/components/specialist.css">
+<?php endif ?>
+<?php if (!empty($blogSelections)): ?>
+    <link rel="stylesheet" href="/assets/css/blog/blog.css">
+    <link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css">
+<?php endif ?>
+<?php if (isset($blogJsonLd)) { require __DIR__ . '/../blog/head.php'; } ?>
 <?php if ($headIsServiceRoute): ?>
     <link rel="stylesheet" href="/assets/css/components/care-guide.css?v=1">
     <link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css?v=service-icons-20261106-1">
@@ -142,4 +150,3 @@ if ($headStylesheet !== '') {
     </script>
     <noscript><div><img src="https://mc.yandex.ru/watch/113058828" style="position:absolute; left:-9999px;" alt=""></div></noscript>
     <!-- /Yandex.Metrika counter -->
-    <script src="//cdn.callibri.ru/callibri.js" type="text/javascript" charset="utf-8" defer></script>

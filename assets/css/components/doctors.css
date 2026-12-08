@@ -305,3 +305,6 @@
     padding: 1.2rem 1.2rem 1.35rem;
   }
 }
+.doctor-profile .specialist-link {color:#075980;text-decoration:underline;text-underline-offset:.17em}
+.doctor-profile .specialist-link::after {content:"";display:inline-block;width:.8em;height:.8em;margin-left:.25em;background:currentColor;mask:url('/assets/icons/paperclip.svg') center/contain no-repeat}
+.doctor-profile a:focus-visible {outline:3px solid #0879a4;outline-offset:-3px}

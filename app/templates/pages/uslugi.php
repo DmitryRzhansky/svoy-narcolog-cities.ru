@@ -18,7 +18,7 @@
           Если не знаете, с чего начать, расскажите врачу, что происходит. Он уточнит состояние пациента и объяснит, какой формат помощи рассмотреть: выезд на дом, консультацию в клинике или дальнейшее лечение.
           <span class="services__lead-call">
             Звоните:
-            <a class="services__lead-phone" href="tel:+79936021432">+7&nbsp;(993)&nbsp;602-14-32</a>
+            <a class="services__lead-phone" href="tel:+79881421432">+7&nbsp;(993)&nbsp;602-14-32</a>
           </span>
         </p>
         <?php $serviceClustersTitle = 'Каталог услуг'; $serviceClustersShowTitle = false; require __DIR__ . '/../components/service-clusters.php'; ?>
@@ -36,7 +36,7 @@
               <span class="consult-banner__title-line title-accent">бесплатную консультацию</span>
             </span>
             <a
-              class="button button--consult" href="tel:+79936021432"
+              class="button button--consult" href="tel:+79881421432"
             >
               <span>Позвонить врачу</span>
               <span class="button__arrow">

@@ -1,0 +1,30 @@
+.specialist {width:min(74rem,calc(100% - 2rem));margin:1.75rem auto var(--section-space);color:var(--color-text);line-height:1.55;overflow-wrap:anywhere}
+.specialist-path,.specialist-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}
+.specialist-path {font-size:.92rem;margin-bottom:1.6rem;color:#486477}
+.specialist a {color:#075980;text-decoration:underline;text-underline-offset:.2em}
+.specialist a:hover {color:#09364c}
+.specialist-hero {display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);align-items:center;gap:clamp(22px,4vw,60px);padding:clamp(18px,3vw,42px);border-radius:26px;background:#edf7fb}
+.specialist-hero img {width:100%;height:auto;max-height:430px;object-fit:contain;background:white;border-radius:20px}
+.specialist-hero h1 {margin:.6rem 0 1rem;font-size:clamp(1.7rem,3.8vw,3.5rem);line-height:1.12;letter-spacing:-.025em}
+.specialist-role {color:#075980;font-weight:750;font-size:1.12rem}
+.specialist-tenure {font-weight:650;margin-bottom:.75rem}
+.specialist-actions {margin-top:1.6rem;font-weight:750}
+.specialist-actions button {background:var(--color-accent);color:white;padding:15px 22px;border:0;border-radius:30px;font:inherit;cursor:pointer}
+.specialist-actions button:hover {background:var(--color-accent-hover)}
+.specialist :is(a,button):focus-visible {outline:3px solid #0879a4;outline-offset:4px}
+.specialist section {margin:clamp(30px,5vw,62px) 0}
+.specialist h2 {font-size:clamp(1.45rem,3vw,2.1rem);margin:0 0 1.2rem}
+.specialist dl {margin:0;border-top:1px solid #cfe2eb}
+.specialist dl div {display:grid;grid-template-columns:30% 1fr;gap:24px;padding:20px 0;border-bottom:1px solid #cfe2eb}
+.specialist dt {font-weight:750}
+.specialist dd {margin:0;max-width:66ch}
+.specialist-posts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.specialist-posts a {display:grid;align-content:start;gap:12px;padding:16px;border:1px solid #cfe2eb;border-radius:20px;text-decoration:none}
+.specialist-posts a:hover {border-color:#1681aa}
+.specialist-posts img {width:100%;height:auto}
+.specialist-posts small {color:#486477}
+@media(max-width:720px){
+ .specialist-hero,.specialist dl div,.specialist-posts {grid-template-columns:minmax(0,1fr)}
+ .specialist-hero img {max-height:300px}
+ .specialist dl div {gap:6px}
+}

@@ -22,7 +22,7 @@
               <p class="promo-card__discount">5%</p>
               <span class="promo-card__title">При повторном обращении</span>
               <a
-                class="button button--consult promo-card__action" href="tel:+79936021432"
+                class="button button--consult promo-card__action" href="tel:+79881421432"
               >
                 <span>Уточнить скидку</span>
                 <span class="button__arrow">
@@ -37,7 +37,7 @@
               <p class="promo-card__discount">10%</p>
               <span class="promo-card__title">Капельница + кодирование</span>
               <a
-                class="button button--consult promo-card__action" href="tel:+79936021432"
+                class="button button--consult promo-card__action" href="tel:+79881421432"
               >
                 <span>Уточнить скидку</span>
                 <span class="button__arrow">
@@ -52,7 +52,7 @@
               <p class="promo-card__discount">10%</p>
               <span class="promo-card__title">Участникам СВО</span>
               <a
-                class="button button--consult promo-card__action" href="tel:+79936021432"
+                class="button button--consult promo-card__action" href="tel:+79881421432"
               >
                 <span>Уточнить скидку</span>
                 <span class="button__arrow">
@@ -76,7 +76,7 @@
               <span class="consult-banner__title-line title-accent">бесплатную консультацию</span>
             </span>
             <a
-              class="button button--consult" href="tel:+79936021432"
+              class="button button--consult" href="tel:+79881421432"
             >
               <span>Позвонить врачу</span>
               <span class="button__arrow">

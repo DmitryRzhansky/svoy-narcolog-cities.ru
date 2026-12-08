@@ -1,0 +1,101 @@
+.guide {margin:2rem 0;padding:clamp(16px,4vw,32px);background:#eff8ff;border-radius:22px;color:#103654;overflow-wrap:anywhere}
+.guide summary {cursor:pointer;font-weight:650;padding:14px 0}
+.guide details+details {border-top:1px solid #bfdbea}
+.guide meter {display:block;width:100%;height:28px;accent-color:#1477b5}
+.guide .guide-link {display:inline-block;background:#095888;color:white;padding:12px 18px;border-radius:14px}
+.guide .guide-doc {display:flex;align-items:center;gap:16px;margin-top:16px}
+.guide .guide-doc img {width:64px;height:64px;object-fit:cover;object-position:top;border-radius:50%;margin:0}
+.guide-scroll {max-width:100%;overflow:auto;margin:24px 0}
+.guide-scroll table {width:100%;min-width:540px;border-collapse:collapse}
+.guide-scroll :is(td,th) {padding:14px;text-align:left;vertical-align:top;border:1px solid #cee1ed}
+.guide-scroll th {background:#eff8ff}
+.blog-sources {overflow-wrap:anywhere}
+.article-prose .visit-box,.article-prose .visual-step,.article-prose .topic-link,.study-bars {
+ margin:2rem 0;padding:clamp(18px,3vw,30px);border-radius:22px;line-height:1.55
+}
+.article-prose .visit-box {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:22px;background:#e6f5fb;border:1px solid #b8dfed}
+.visit-box>div {flex:1 1 300px}
+.visit-box strong,.visual-step strong,.study-bars>strong {display:block;font-size:clamp(1.2rem,2vw,1.52rem);line-height:1.3}
+.visit-box small,.topic-link small {display:block;color:#426477;font-size:.92rem;font-weight:600;margin-bottom:6px}
+.article-prose :is(.visit-box,.visual-step) p {margin:10px 0 0;font-size:1.03rem;line-height:1.55}
+.blog .article-prose .visit-box a:any-link {display:inline-flex;align-items:center;gap:14px;background:#075981;color:#fff;text-decoration:none;padding:14px 21px;border-radius:14px;font-size:1rem}
+.blog .article-prose .visit-box a:is(:hover,:focus-visible) {background:#093d60;color:#fff;text-decoration:none}
+.visit-box a:focus-visible,.topic-link:focus-visible {outline:3px solid #12759b;outline-offset:4px}
+.article-prose .visual-step {display:flex;gap:24px;align-items:center;background:white;border:1px solid #cce4ee;box-shadow:0 6px 24px #153d5109}
+.article-prose .visual-step img {flex:none;width:29%;max-width:205px;height:auto;margin:0}
+.article-prose .step-1 {flex-direction:row-reverse}
+.article-prose .topic-link {display:flex;align-items:center;gap:16px;border:1px solid #c9e2ec;padding:14px 20px;text-decoration:none}
+.article-prose .topic-link:hover {border-color:#1681aa;background:#f6fcff;text-decoration:underline}
+.article-prose .topic-link img {width:76px;height:76px;margin:0;border-radius:14px}
+.topic-link b {margin-left:auto;font-size:1.5rem}
+.article-prose .urgent-note {background:#fff3ef;border-left:4px solid #c73a33;padding:20px;border-radius:0 16px 16px 0;margin:1.6rem 0}
+.article-prose .article-lead {font-weight:550;font-size:1.16em}
+.study-bars {background:#f1f8fb;font-variant-numeric:tabular-nums}
+.study-bars .bar {display:block;height:24px;border-radius:0 8px 8px 0;margin:8px 0;background:#0975a6;width:95.6667%}
+.study-bars .bar-1 {width:91.3333%;background:#43726f}
+.study-bars details {margin-top:20px;border-top:1px solid #bdd6e0;padding-top:14px}
+.study-bars summary {cursor:pointer;font-weight:750}
+.article-prose .visit-sheet fieldset {background:white;padding:clamp(14px,2vw,24px)}
+.visit-sheet legend {font-weight:800;color:#075981}
+.article-prose .visit-sheet textarea {min-height:74px}
+.article-prose .guide-scroll th {background:#e2f2f8;color:#123e56}
+.guide-scroll tbody tr:nth-child(even) {background:#f7fbfd}
+.guide-scroll td:first-child {font-weight:650}
+@media(max-width:700px){
+ .article-prose .visual-step {flex-direction:column;align-items:flex-start;gap:14px}
+ .article-prose .visual-step img {width:132px;align-self:center}
+ .article-prose .topic-link {padding:14px;gap:10px;font-size:1rem}
+ .article-prose .topic-link img {width:52px;height:52px}
+ .article-prose .guide-scroll table,.guide-scroll tbody,.guide-scroll tr,.guide-scroll td {display:block;min-width:0;width:100%;white-space:normal;overflow-wrap:anywhere}
+ .guide-scroll thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .guide-scroll tbody tr {margin-bottom:16px;border:1px solid #cde2eb;border-radius:16px;overflow:hidden}
+ .article-prose .guide-scroll td {border:0;text-align:left!important;padding:12px 16px}
+ .guide-scroll td:first-child {background:#e8f5fa}
+ .guide-scroll td:before {display:block;content:attr(data-label);font-size:.84rem;color:#436379;font-weight:700;margin-bottom:4px}
+}
+.decision-map {margin:2rem 0;padding:clamp(16px,3vw,28px);background:#eaf6fb;border-radius:22px}
+.decision-map>strong {display:block;font-size:1.35rem;margin-bottom:16px}
+.decision-map details {background:white;padding:16px;border-radius:14px;margin-top:10px}
+.decision-map summary {cursor:pointer;font-weight:750}
+.decision-map summary b {display:inline-block;color:#09628c;margin-right:12px}
+.decision-map details[open] summary {margin-bottom:10px}
+.study-bars>small {display:block;margin:8px 0 20px;color:#405f70}
+@media print {.blog-warning {position:static;max-height:none}}
+.article-prose .doctor-advice {position:relative;margin:2rem 0;padding:62px clamp(20px,4vw,36px) 24px;background:#eff8fc;border-radius:22px}
+.doctor-advice:before {content:"“";position:absolute;top:3px;left:22px;font:108px/1 Georgia;color:#2484ad}
+.doctor-advice>strong {font-size:1.35rem}
+.article-prose .doctor-advice footer {border-top:1px solid #bfdbe7;padding-top:14px;margin-top:18px}
+.doctor-advice footer>.blog-person {margin-top:6px;text-decoration:none}
+.article-prose .doctor-advice img {width:56px;height:56px;margin:0}
+.doctor-advice small {font-weight:500}
+.read-arrow,.clinical-icon {display:inline-block;flex:none;width:23px;height:23px;background:currentColor;mask:url('/assets/icons/arrow-right.svg') center/contain no-repeat}
+.article-prose .visit-box a {max-width:100%;line-height:1.45}
+.article-prose .prep-list {display:grid;gap:0;list-style:none;padding:6px 22px;border:1px solid #cce2ed;border-radius:20px}
+.article-prose .prep-list li {position:relative;margin:0;padding:18px 0 18px 52px;font-size:1rem}
+.prep-list li+li {border-top:1px solid #d5e7ee}
+.prep-list strong,.documentary strong {display:block;margin-bottom:5px;font-size:1.14rem}
+.prep-list .clinical-icon {position:absolute;top:22px;left:4px}
+.clinical-icon {color:#11698e;width:29px;height:29px}
+.ic-clock {mask-image:url('/assets/icons/clock.svg')}
+.ic-ambulance {mask-image:url('/assets/icons/ambulance.svg')}
+.ic-drop {mask-image:url('/assets/icons/drop.svg')}
+.ic-heart {mask-image:url('/assets/icons/heart.svg')}
+.ic-first-aid-kit {mask-image:url('/assets/icons/first-aid-kit.svg')}
+.ic-hospital {mask-image:url('/assets/icons/hospital.svg')}
+.article-prose .decision-map {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;background:#e8f5fb}
+.decision-map>strong {grid-column:1/-1;font-size:1.45rem;margin:0}
+.decision-map details {font-size:1rem;line-height:1.5;margin:0}
+.decision-map summary {list-style:none;position:relative;padding-right:16px}
+.decision-map summary:after {content:"";position:absolute;right:0;top:9px;width:13px;height:13px;background:#185e80;mask:url('/assets/icons/caret-down.svg') center/contain no-repeat}
+.decision-map details[open] summary:after {transform:rotate(180deg)}
+.decision-map .clinical-icon {display:block;margin:0 0 12px}
+.article-prose .documentary {display:grid;grid-template-columns:minmax(0,42%) 1fr;align-items:center;gap:22px;margin:2rem 0;padding:16px;border:1px solid #d1e4ec;border-radius:20px}
+.article-prose .documentary img {width:100%;height:auto;margin:0;border-radius:13px}
+.article-prose .documentary figcaption {text-align:left;margin:0;color:var(--color-text);font-size:1rem}
+.article-prose .documentary p {margin:0 0 12px}
+.documentary small {color:#456578}
+.article-prose .clinical-graphic img {width:100%;height:auto}
+.article-prose .blog-chart {background:#f0f8fc;padding:clamp(14px,3vw,26px);border-radius:20px}
+@media(max-width:620px){.article-prose .documentary {grid-template-columns:1fr}.article-prose .visit-box a {width:100%;justify-content:space-between}}
+.blog-chart [data-chart-plot] {width:100%;max-width:100%}
+.blog-chart canvas {max-width:100%}

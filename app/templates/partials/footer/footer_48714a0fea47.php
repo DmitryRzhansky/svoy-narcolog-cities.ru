@@ -50,6 +50,9 @@
                 <a class="footer__link" href="/vrachi/" aria-current="page">Врачи</a>
               </li>
               <li>
+                <a class="footer__link" href="/blog/"<?= ($currentRoute ?? '') === '/blog/' ? ' aria-current="page"' : '' ?>>Блог</a>
+              </li>
+              <li>
                 <a class="footer__link" href="/litsenziya/">Лицензия</a>
               </li>
               <li>
@@ -71,7 +74,7 @@
               <li class="footer__contact">
                 <span class="footer__contact-label">Телефон</span>
                 <span class="footer__contact-value">
-                  <a href="tel:+79936021432">+7 (993) 602-14-32</a>
+                  <a href="tel:+79881421432">+7 (988) 142-14-32</a>
                 </span>
               </li>
               <li class="footer__contact">

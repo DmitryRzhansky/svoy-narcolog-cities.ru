@@ -40,7 +40,7 @@ if (!empty($isOutreach)) {
               Нарколог приедет на дом, оценит состояние и при наличии показаний проведёт инфузионную терапию после запоя. В Иваново обычно добираемся за 20–40 минут после согласования адреса.
               <span class="hero__lead-call">
                 Звоните:
-                <a class="hero__lead-phone" href="tel:+79936021432">+7&nbsp;(993)&nbsp;602-14-32</a>
+                <a class="hero__lead-phone" href="tel:+79881421432">+7&nbsp;(993)&nbsp;602-14-32</a>
               </span>
             </p>
 
@@ -68,7 +68,7 @@ if (!empty($isOutreach)) {
             <div class="hero__meta">
               <div class="hero__meta-item">
                 <span class="hero__meta-label">Бесплатная консультация</span>
-                <a class="hero__meta-value" href="tel:+79936021432">+7 (993) 602-14-32</a>
+                <a class="hero__meta-value" href="tel:+79881421432">+7 (988) 142-14-32</a>
               </div>
               <div class="hero__meta-item">
                 <span class="hero__meta-label">Стоимость</span>
@@ -77,7 +77,7 @@ if (!empty($isOutreach)) {
             </div>
 
             <div class="hero__actions">
-              <a class="button button--hero" href="tel:+79936021432">
+              <a class="button button--hero" href="tel:+79881421432">
                 <span>Записаться на прием</span>
                 <span class="button__arrow">
                   <span class="icon icon--arrow" aria-hidden="true"></span>
@@ -471,7 +471,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Врач оценивает состояние и составляет план лечения бесплатно.</td>
                   <td class="prices-table__price prices-table__price--free">Бесплатно</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -492,7 +492,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Срочный выезд врача к вам домой в Иваново и области.</td>
                   <td class="prices-table__price">1 500&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -513,7 +513,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Стандартная капельница для снятия интоксикации и улучшения самочувствия.</td>
                   <td class="prices-table__price">5 000&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -534,7 +534,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Внутримышечное кодирование препаратом «Эспераль» сроком на 1 месяц.</td>
                   <td class="prices-table__price">6 000&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -555,7 +555,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Усиленная детоксикация двойной капельницей при более тяжёлом состоянии.</td>
                   <td class="prices-table__price">8 000&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -576,7 +576,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Детоксикация и кодирование в/м или в/в с поддержкой на полгода.</td>
                   <td class="prices-table__price">12 000&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -597,7 +597,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Интенсивная капельница для быстрого облегчения при тяжёлом запое.</td>
                   <td class="prices-table__price">12 000&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -618,7 +618,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Диагностика и стабилизация на адресе с доставкой в стационар.</td>
                   <td class="prices-table__price">15 000&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -639,7 +639,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Расширенная программа очищения организма премиум-уровня на дому.</td>
                   <td class="prices-table__price">25 000&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -660,7 +660,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Полноценное лечение в домашних условиях под наблюдением врача.</td>
                   <td class="prices-table__price">35 000&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
               </tbody>
@@ -706,7 +706,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Очный приём психиатра-нарколога с рекомендациями по лечению.</td>
                   <td class="prices-table__price">4 000&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -727,7 +727,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Консультация психиатра по состоянию и дальнейшей терапии.</td>
                   <td class="prices-table__price">5 000&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -748,7 +748,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Вывод из запоя в клинике без круглосуточного пребывания.</td>
                   <td class="prices-table__price">6 000&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -769,7 +769,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Медикаментозное кодирование препаратом «Эспераль» в стационаре.</td>
                   <td class="prices-table__price">6 000&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -790,7 +790,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Лечение алкоголизма в общей палате под контролем специалистов.</td>
                   <td class="prices-table__price">7 500&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -811,7 +811,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Лечение в палате повышенной комфортности с индивидуальным уходом.</td>
                   <td class="prices-table__price">10 000&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -832,7 +832,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Срочное купирование интоксикации в клинике в амбулаторном режиме.</td>
                   <td class="prices-table__price">10 000&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -853,7 +853,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Кодирование препаратом «Дисульфирам» после осмотра врача.</td>
                   <td class="prices-table__price">13 000&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
                 <tr>
@@ -874,7 +874,7 @@ if (!empty($isOutreach)) {
                   <td class="prices-table__desc">Индивидуальная VIP-палата с максимальным комфортом и вниманием.</td>
                   <td class="prices-table__price">15 000&nbsp;₽</td>
                   <td class="prices-table__action">
-                    <a class="button button--price" href="tel:+79936021432">Заказать</a>
+                    <a class="button button--price" href="tel:+79881421432">Заказать</a>
                   </td>
                 </tr>
               </tbody>
@@ -906,7 +906,7 @@ if (!empty($isOutreach)) {
                 >
               </figure>
               <div class="doctor-profile__body">
-                <span class="doctor-profile__name">Парамонов Сергей Владимирович</span>
+                <span class="doctor-profile__name"><a class="specialist-link" href="/vrachi/paramonov-sergey-vladimirovich/">Парамонов Сергей Владимирович</a></span>
                 <ul class="doctor-profile__meta">
                   <li class="doctor-profile__meta-item">
                     <span class="doctor-profile__meta-label">
@@ -961,7 +961,7 @@ if (!empty($isOutreach)) {
                 <img
                   class="doctor-profile__image"
                   src="../../assets/images/doctors/morozov-ruslan.webp"
-                  alt="Специалист по наркологии Морозов Руслан Антонович"
+                  alt="Врач психиатр-нарколог Морозов Руслан Антонович"
                   width="448"
                   height="448"
                   loading="lazy"
@@ -969,7 +969,7 @@ if (!empty($isOutreach)) {
                 >
               </figure>
               <div class="doctor-profile__body">
-                <span class="doctor-profile__name">Морозов Руслан Антонович</span>
+                <span class="doctor-profile__name"><a class="specialist-link" href="/vrachi/morozov-ruslan/">Морозов Руслан Антонович</a></span>
                 <ul class="doctor-profile__meta">
                   <li class="doctor-profile__meta-item">
                     <span class="doctor-profile__meta-label">
@@ -983,7 +983,7 @@ if (!empty($isOutreach)) {
                       <span class="icon icon--target doctor-profile__meta-icon" aria-hidden="true"></span>
                       Специализация
                     </span>
-                    <span class="doctor-profile__meta-value">Наркология</span>
+                    <span class="doctor-profile__meta-value">Врач психиатр-нарколог</span>
                   </li>
                   <li class="doctor-profile__meta-item">
                     <span class="doctor-profile__meta-label">
@@ -1795,7 +1795,7 @@ if (!empty($isOutreach)) {
               <span class="consult-banner__title-line title-accent">бесплатную консультацию</span>
             </span>
             <a
-              class="button button--consult" href="tel:+79936021432"
+              class="button button--consult" href="tel:+79881421432"
             >
               <span>Позвонить врачу</span>
               <span class="button__arrow">

@@ -10,6 +10,6 @@ if (!empty($isOutreach)) {
   <section class="hero hero--service">
     <h1 class="hero__title">Капельница от алкоголя в Иваново</h1>
     <p class="hero__lead">Страница временно недоступна. Позвоните, чтобы обсудить вызов врача.</p>
-    <a class="button button--hero" href="tel:+79936021432">Вызвать врача</a>
+    <a class="button button--hero" href="tel:+79881421432">Вызвать врача</a>
   </section>
 </main>

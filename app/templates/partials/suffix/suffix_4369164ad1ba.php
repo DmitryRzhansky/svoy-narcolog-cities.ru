@@ -5,7 +5,7 @@
           <div class="float-bar__tip" data-float-tip hidden>
             <img
               class="float-bar__tip-photo"
-              src="../assets/images/doctors/shustov.webp"
+              src="/assets/images/doctors/shustov.webp"
               alt=""
               width="48"
               height="48"
@@ -32,7 +32,7 @@
                 rel="noopener noreferrer"
                 aria-label="Написать в Telegram"
               >
-                <img src="../assets/icons/telegram.svg" alt="" width="24" height="24">
+                <img src="/assets/icons/telegram.svg" alt="" width="24" height="24">
               </a>
             </li>
             <li>
@@ -43,13 +43,13 @@
                 rel="noopener noreferrer"
                 aria-label="Написать в WhatsApp"
               >
-                <img src="../assets/icons/whatsapp.svg" alt="" width="24" height="24">
+                <img src="/assets/icons/whatsapp.svg" alt="" width="24" height="24">
               </a>
             </li>
             <li>
               <a
                 class="float-bar__channel float-bar__channel--phone"
-                href="tel:+79936021432"
+                href="tel:+79881421432"
                 aria-label="Позвонить"
               >
                 <span class="icon icon--phone" aria-hidden="true"></span>
@@ -88,7 +88,7 @@
 
     
 
-    <script type="module" src="../assets/js/main.js"></script>
+    <script type="module" src="/assets/js/main.js?v=consult-form-20261127-1"></script>
   
     <div class="lightbox" data-lightbox hidden>
       <div
@@ -104,7 +104,7 @@
           aria-label="Закрыть"
           data-lightbox-close
         >
-          <img class="lightbox__close-icon" src="../assets/icons/x.svg" alt="" width="18" height="18">
+          <img class="lightbox__close-icon" src="/assets/icons/x.svg" alt="" width="18" height="18">
         </button>
         <img class="lightbox__image" alt="" width="1200" height="1600" data-lightbox-image>
         <p class="lightbox__caption" data-lightbox-caption hidden></p>

@@ -30,6 +30,10 @@ DirectoryIndex index.php index.html
   RewriteRule ^uslugi/kapelnitsa-ot-zapoya/?$ https://svoy-narcolog.ru/uslugi/kapelnitsa/ot-zapoya/ [R=301,L]
   RewriteRule ^uslugi/kapelnitsa-ot-zapoya/(.*)$ https://svoy-narcolog.ru/uslugi/kapelnitsa/ot-zapoya/$1 [R=301,L]
 
+  RewriteRule ^(?:docs/blog(?:/|$)|tests/blog(?:/|$)|AGENTS\.md$|DESIGN_BLOG\.md$|deploy\.md$|\.env(?:\..*)?$) - [F,L,NC]
+  RewriteRule ^vrachi/[a-z0-9-]+$ index.php [L]
+  RewriteRule ^blog(?:/.*)?$ index.php [L]
+
   # Add trailing slash for existing directories
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^(.+[^/])$ https://svoy-narcolog.ru/$1/ [R=301,L]

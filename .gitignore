@@ -1,0 +1,4 @@
+# Local deployment credentials. Keep this file out of Git and production uploads.
+.env
+.env.*
+!.env.example

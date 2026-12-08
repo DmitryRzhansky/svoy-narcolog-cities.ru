@@ -5,7 +5,7 @@
             <a class="footer__logo" href="/" aria-label="Свой нарколог">
               <img
                 class="footer__mark"
-                src="../assets/images/logo-mark.webp"
+                src="/assets/images/logo-mark.webp"
                 alt=""
                 width="71"
                 height="92"
@@ -24,7 +24,7 @@
                   rel="noopener noreferrer"
                   aria-label="Telegram"
                 >
-                  <img src="../assets/icons/telegram.svg" alt="" width="24" height="24">
+                  <img src="/assets/icons/telegram.svg" alt="" width="24" height="24">
                 </a>
               </li>
               <li>
@@ -35,7 +35,7 @@
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
                 >
-                  <img src="../assets/icons/whatsapp.svg" alt="" width="24" height="24">
+                  <img src="/assets/icons/whatsapp.svg" alt="" width="24" height="24">
                 </a>
               </li>
             </ul>
@@ -48,6 +48,9 @@
             <ul class="footer__list">
               <li>
                 <a class="footer__link" href="/vrachi/">Врачи</a>
+              </li>
+              <li>
+                <a class="footer__link" href="/blog/"<?= ($currentRoute ?? '') === '/blog/' ? ' aria-current="page"' : '' ?>>Блог</a>
               </li>
               <li>
                 <a class="footer__link" href="/litsenziya/">Лицензия</a>
@@ -71,7 +74,7 @@
               <li class="footer__contact">
                 <span class="footer__contact-label">Телефон</span>
                 <span class="footer__contact-value">
-                  <a href="tel:+79936021432">+7 (993) 602-14-32</a>
+                  <a href="tel:+79881421432">+7 (988) 142-14-32</a>
                 </span>
               </li>
               <li class="footer__contact">

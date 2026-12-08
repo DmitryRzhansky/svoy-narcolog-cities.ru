@@ -5,6 +5,9 @@ declare(strict_types=1);
 // PHP's built-in server sends requests through this router script. Let real
 // public assets bypass PHP so local previews behave like Apache with -f rules.
 $requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+if (PHP_SAPI === 'cli-server' && in_array($requestPath, ['/robots.txt', '/sitemap.xml'], true)) {
+    return false;
+}
 if (is_string($requestPath) && str_starts_with($requestPath, '/assets/')) {
     $assetRoot = realpath(__DIR__ . DIRECTORY_SEPARATOR . 'assets');
     $assetPath = realpath(__DIR__ . DIRECTORY_SEPARATOR . ltrim(rawurldecode($requestPath), '/\\'));

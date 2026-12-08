@@ -27,7 +27,7 @@
                 <span class="icon icon--phone contacts__icon" aria-hidden="true"></span>
                 <p class="contacts__label">Телефон</p>
                 <p class="contacts__value">
-                  <a href="tel:+79936021432">+7 (993) 602-14-32</a>
+                  <a href="tel:+79881421432">+7 (988) 142-14-32</a>
                 </p>
               </li>
               <li class="contacts__item">
@@ -80,14 +80,14 @@
             </ul>
 
             <div class="contacts__actions">
-              <a class="button button--consult" href="tel:+79936021432">
+              <a class="button button--consult" href="tel:+79881421432">
                 <span>Позвонить</span>
                 <span class="button__arrow">
                   <span class="icon icon--arrow" aria-hidden="true"></span>
                 </span>
               </a>
               <a
-                class="button button--consult" href="tel:+79936021432"
+                class="button button--consult" href="tel:+79881421432"
               >
                 <span>Позвонить врачу</span>
                 <span class="button__arrow">
@@ -123,7 +123,7 @@
               <span class="consult-banner__title-line title-accent">бесплатную консультацию</span>
             </span>
             <a
-              class="button button--consult" href="tel:+79936021432"
+              class="button button--consult" href="tel:+79881421432"
             >
               <span>Позвонить врачу</span>
               <span class="button__arrow">

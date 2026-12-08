@@ -28,7 +28,7 @@ foreach ($prices as $servicePriceItem) {
           <div><dt><i aria-hidden="true" class="home-help-card__detail-icon icon ph ph-list-checks"></i>Что важно знать</dt><dd><?= $serviceText($servicePriceItem['description']) ?></dd></div>
         </dl>
         <?php endif; ?>
-        <a class="home-help-card__order" href="tel:+79936021432">Заказать <i aria-hidden="true" class="icon ph ph-arrow-right"></i></a>
+        <a class="home-help-card__order" href="tel:+79881421432">Заказать <i aria-hidden="true" class="icon ph ph-arrow-right"></i></a>
       </article>
       <?php endforeach; ?>
     </div>
@@ -47,7 +47,7 @@ foreach ($prices as $servicePriceItem) {
   <div class="home-help-pricing__footer">
     <div class="home-help-pricing__footer-bottom">
       <p class="home-help-pricing__assurance"><i aria-hidden="true" class="icon ph ph-warning-circle"></i><span><strong>Мы не навязываем лишние услуги.</strong> Врач составит индивидуальный план лечения с точным расчётом стоимости.</span></p>
-      <a class="home-help-pricing__estimate" href="tel:+79936021432"><span>Рассчитать стоимость лечения</span><span class="home-help-pricing__action-icon"><i aria-hidden="true" class="icon ph ph-arrow-right"></i></span></a>
+      <a class="home-help-pricing__estimate" href="tel:+79881421432"><span>Рассчитать стоимость лечения</span><span class="home-help-pricing__action-icon"><i aria-hidden="true" class="icon ph ph-arrow-right"></i></span></a>
     </div>
   </div>
 </section>

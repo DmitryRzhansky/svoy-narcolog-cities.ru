@@ -18,7 +18,7 @@
         "height": 458
       },
       "image": "https://svoy-narcolog.ru/assets/images/logo-mark.png",
-      "telephone": "+79936021432",
+      "telephone": "+79881421432",
       "email": "info@svoy-narcolog.ru",
       "priceRange": "₽₽",
       "currenciesAccepted": "RUB",
@@ -68,7 +68,7 @@
       ],
       "contactPoint": {
         "@type": "ContactPoint",
-        "telephone": "+79936021432",
+        "telephone": "+79881421432",
         "contactType": "customer service",
         "areaServed": "RU",
         "availableLanguage": [
