@@ -446,15 +446,10 @@ $referenceMarkup = preg_replace_callback('~(<div\b(?=[^>]*\bclass="[^"]*\bservic
 $statsTitle = 'Статистика обращений пациентов в ' . $locationPrepositional;
 $referenceMarkup = $replaceSectionHeading($referenceMarkup, 'stats', $statsTitle);
 
+$faqTopics = require __DIR__ . '/../../data/service_faq_topics.php';
+$faqRoute = rtrim(explode('/oblast/', $currentRoute, 2)[0], '/') . '/';
+$faqTitle = 'Ответы на вопросы ' . ($faqTopics[$faqRoute] ?? 'об услуге «' . $serviceName . '»');
 if ($faqItems) {
-    $faqTitle = is_scalar($serviceContent['faq_title'] ?? null) ? trim((string) $serviceContent['faq_title']) : 'Ответы на частые вопросы о ' . mb_strtolower($serviceName, 'UTF-8') . ' в ' . $locationPrepositional;
-    if ($isOutreach && $serviceSlug === 'kapelnitsa-ot-zapoya') {
-        $faqTitle = 'Частые вопросы о капельнице от запоя на дому в ' . $locationPrepositional;
-    } elseif ($isOutreach && $serviceSlug === 'kapelnitsa-ot-pohmelya') {
-        $faqTitle = 'Частые вопросы о капельнице от похмелья на дому в ' . $locationPrepositional;
-    } elseif ($isOutreach && $serviceSlug === 'vyvod-iz-zapoya') {
-        $faqTitle = 'Частые вопросы о выводе из запоя на дому в ' . $locationPrepositional;
-    }
     $faqMarkup = '<section aria-labelledby="service-faq-title" class="faq" data-faq><h2 class="faq__title" id="service-faq-title">' . $referenceEscape($faqTitle) . '</h2><div class="faq__grid">';
     foreach (array_chunk($faqItems, 5, true) as $columnIndex => $faqColumn) {
         $faqMarkup .= '<div class="faq__col">';
@@ -469,6 +464,13 @@ if ($faqItems) {
     }
     $faqMarkup .= '</div></section>';
     $referenceMarkup = preg_replace('~<section\b(?=[^>]*\bclass="[^"]*\bfaq\b)[^>]*>.*?</section>~si', $faqMarkup, $referenceMarkup, 1) ?? $referenceMarkup;
+} else {
+    // Некоторые посадочные используют готовый блок вопросов из общего шаблона.
+    $referenceMarkup = preg_replace_callback(
+        '~(<h2\b[^>]*\bid="faq-title"[^>]*>).*?(</h2>)~si',
+        static fn($match) => $match[1] . $referenceEscape($faqTitle) . $match[2],
+        $referenceMarkup
+    ) ?? $referenceMarkup;
 }
 
 $reviewsMarkup = is_string($serviceContent['reviews_markup'] ?? null) ? trim($serviceContent['reviews_markup']) : '';

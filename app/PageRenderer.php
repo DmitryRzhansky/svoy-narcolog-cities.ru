@@ -156,7 +156,7 @@ final class PageRenderer
         }
 
         $blogSelections = [];
-        if ($requestPath === '/vrachi/' || str_starts_with($requestPath, '/uslugi/')) {
+        if ($requestPath === '/vrachi/') {
             require_once __DIR__ . '/blog/BlogController.php';
             $blogSelections = (new BlogCatalog(__DIR__ . '/data/blog'))->selections($requestPath);
         }

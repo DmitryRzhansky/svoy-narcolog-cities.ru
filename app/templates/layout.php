@@ -10,9 +10,6 @@ require $pagePartials['header'];
 echo "\r\n";
 require $pagePartials['before_main'];
 require $bodyTemplate;
-if (!empty($blogSelections['service'])) {
-    require __DIR__ . '/blog/related.php';
-}
 echo "\r\n";
 require $pagePartials['after_main'];
 require $pagePartials['footer'];
