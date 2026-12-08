@@ -494,4 +494,8 @@ if (($legacyMatch[1] ?? '') === 'kodirovanie-ot-alkogolya') {
         ['icon' => 'ph-path', 'title' => 'ПОНЯТНЫЙ ПЛАН', 'description' => 'что делать после осмотра и процедуры'],
     ];
 }
+$outreachFaq = (require __DIR__ . '/../../data/outreach_faq.php')($legacyMatch[1], $legacyCity);
+if ($outreachFaq) {
+    $serviceContent['faq'] = $outreachFaq;
+}
 $legacyLandingContextReady = true;

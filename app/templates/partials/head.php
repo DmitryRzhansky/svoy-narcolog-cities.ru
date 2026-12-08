@@ -86,6 +86,23 @@ if (is_array($serviceBreadcrumbs ?? null) && $serviceBreadcrumbs && is_string($h
         }
     }
 }
+if (!empty($outreachFaq) && is_string($headJsonLd)) {
+    $schema = json_decode($headJsonLd, true, 512, JSON_THROW_ON_ERROR);
+    $schema['@graph'] = array_values(array_filter($schema['@graph'], static fn($node) => ($node['@type'] ?? '') !== 'FAQPage'));
+    $schema['@graph'][] = [
+        '@type' => 'FAQPage',
+        '@id' => $page['canonical'] . '#faq',
+        'url' => $page['canonical'] . '#service-faq-title',
+        'isPartOf' => ['@id' => $page['canonical'] . '#webpage'],
+        'about' => ['@id' => $page['canonical'] . '#service'],
+        'mainEntity' => array_map(static fn($item) => [
+            '@type' => 'Question',
+            'name' => $item['question'],
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['answer']],
+        ], $outreachFaq),
+    ];
+    $headJsonLd = json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_THROW_ON_ERROR);
+}
 $headStylesheet = is_scalar($page['stylesheet_href'] ?? null) ? (string) $page['stylesheet_href'] : '';
 if ($headStylesheet !== '') {
     $headStylesheet .= (str_contains($headStylesheet, '?') ? '&' : '?') . 'v=global-h2-20261109-1&v=other-dependencies-20261109-1&v=requisites-download-20261110-1&v=home-help-price-wrap-20261111-1&v=locations-sticky-20261111-1&v=stats-icons-20261111-1&v=consult-form-20261127-1';
