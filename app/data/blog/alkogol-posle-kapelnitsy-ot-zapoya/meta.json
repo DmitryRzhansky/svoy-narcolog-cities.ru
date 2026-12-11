@@ -113,7 +113,6 @@
         }
     ],
     "services": [
-        "/uslugi/kapelnitsa/ot-zapoya/",
         "/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/"
     ],
     "specialist": "paramonov-sergey-vladimirovich"
