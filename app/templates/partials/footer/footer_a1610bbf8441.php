@@ -5,7 +5,7 @@
             <a class="footer__logo" href="/" aria-label="Свой нарколог">
               <img
                 class="footer__mark"
-                src="../../../../assets/images/logo-mark.webp"
+                src="/assets/images/logo-mark.webp"
                 alt=""
                 width="71"
                 height="92"
@@ -24,7 +24,7 @@
                   rel="noopener noreferrer"
                   aria-label="Telegram"
                 >
-                  <img src="../../../../assets/icons/telegram.svg" alt="" width="24" height="24">
+                  <img src="/assets/icons/telegram.svg" alt="" width="24" height="24">
                 </a>
               </li>
               <li>
@@ -35,7 +35,7 @@
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
                 >
-                  <img src="../../../../assets/icons/whatsapp.svg" alt="" width="24" height="24">
+                  <img src="/assets/icons/whatsapp.svg" alt="" width="24" height="24">
                 </a>
               </li>
             </ul>

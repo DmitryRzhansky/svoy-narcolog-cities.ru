@@ -473,6 +473,51 @@ if (($legacyMatch[1] ?? '') === 'kodirovanie-ot-alkogolya') {
         ['icon' => 'ph-info', 'title' => 'УСЛОВИЯ ЗАРАНЕЕ', 'description' => 'стоимость и дальнейшие шаги обсудят до процедуры'],
     ];
 } elseif (($legacyMatch[1] ?? '') === 'kapelnitsa-ot-zapoya') {
+    $kapelnitsaBlogIvanovo = [
+        'title' => 'Что нужно знать перед капельницей от запоя',
+        'intro' => 'Как действует капельница, из чего состоит и достаточно ли одной процедуры для стабилизации состояния.',
+        'items' => [
+            [
+                'slug' => 'pomogaet-li-kapelnitsa-ot-zapoya',
+                'title' => 'Помогает ли капельница от запоя?',
+                'description' => 'Возможности и ограничения процедуры.',
+            ],
+            [
+                'slug' => 'chto-kapayut-pri-vyvode-iz-zapoya',
+                'title' => 'Что капают при выводе из запоя?',
+                'description' => 'Состав растворов и назначение препаратов.',
+            ],
+            [
+                'slug' => 'kak-chasto-mozhno-delat-kapelnitsu-ot-zapoya',
+                'title' => 'Как часто можно делать капельницу?',
+                'description' => 'Количество процедур и показания к повторному осмотру.',
+            ],
+        ],
+    ];
+    $kapelnitsaBlogShuya = [
+        'title' => 'Восстановление после капельницы от запоя',
+        'intro' => 'Как может меняться самочувствие после процедуры, на какие симптомы обратить внимание и когда необходимо повторно обратиться за медицинской помощью.',
+        'items' => [
+            [
+                'slug' => 'alkogol-posle-kapelnitsy-ot-zapoya',
+                'title' => 'Самочувствие после капельницы',
+                'description' => 'Изменения состояния в период восстановления.',
+            ],
+            [
+                'slug' => 'ploho-posle-kapelnitsy-ot-zapoya',
+                'title' => 'Почему после капельницы может стать плохо',
+                'description' => 'Причины ухудшения состояния и опасные симптомы.',
+            ],
+            [
+                'slug' => 'protivopokazaniya-k-kapelnitse-ot-zapoya',
+                'title' => 'Рекомендации после капельницы',
+                'description' => 'Дальнейшее восстановление и медицинское наблюдение.',
+            ],
+        ],
+    ];
+    $serviceContent['blog_pick_sections'] = ($legacyCity['key'] ?? '') === 'shuya'
+        ? [$kapelnitsaBlogShuya]
+        : [$kapelnitsaBlogIvanovo];
     $serviceContent['lead'] = 'Врач осмотрит пациента, уточнит симптомы и принимаемые лекарства. После оценки объяснит, подходит ли капельница и безопасно ли продолжать помощь на дому. План и стоимость обсудят до процедуры.';
     $serviceContent['hero_features'] = [
         ['icon' => 'ph-stethoscope', 'title' => 'ОСМОТР ДО КАПЕЛЬНИЦЫ', 'description' => 'врач сначала оценит состояние'],

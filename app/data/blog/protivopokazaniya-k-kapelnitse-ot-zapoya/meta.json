@@ -1,0 +1,217 @@
+{
+    "title": "Противопоказания к капельнице от запоя",
+    "meta_title": "Когда капельница от запоя опасна: противопоказания и риски",
+    "description": "При каких заболеваниях и состояниях капельница от запоя может навредить, как врач оценивает риски и когда вместо домашней инфузии нужна скорая помощь или стационар.",
+    "status": "published",
+    "published_at": "2026-12-10",
+    "updated_at": "2026-12-11",
+    "day_order": 4,
+    "author": "morozov-ruslan",
+    "reviewer": "paramonov-sergey-vladimirovich",
+    "cover": "/assets/images/blog/protivopokazaniya-k-kapelnitse-ot-zapoya.webp",
+    "cover_alt": "Врач оценивает противопоказания к капельнице от запоя с учётом состояния сердца, почек и лёгких.",
+    "cover_width": 1600,
+    "cover_height": 900,
+    "cover_object_position": "68% 44%",
+    "summary": [
+        "При каких заболеваниях и состояниях капельница от запоя может навредить, как врач оценивает риски и когда вместо домашней инфузии нужна скорая помощь или стацио",
+        "Материал ориентирован на семьи в Шуе и Ивановской области: когда ждать улучшения нельзя и куда обратиться.",
+        "В тексте — сноски на клинические рекомендации и справочники; схему лечения подбирает врач."
+    ],
+    "summary_icons": [
+        "warning",
+        "stethoscope",
+        "book-open"
+    ],
+    "summary_hide": true,
+    "styles": [
+        "/assets/css/blog/guide.css",
+        "/assets/css/blog/nova-kapelnitsa.css"
+    ],
+    "scripts": [],
+    "sources": [
+        {
+            "title": "Российское общество психиатров. Психические и поведенческие расстройства, вызванные употреблением алкоголя. Синдром отмены алкоголя (алкогольное абстинентное состояние). Клинические рекомендации, одобрены Минздравом России, 2024, ID 784_1.",
+            "url": "https://cr.minzdrav.gov.ru/preview-cr/784_1",
+            "links": [
+                {
+                    "title": "раздел 3.1 «Лекарственная терапия»",
+                    "url": "https://legalacts.ru/doc/klinicheskie-rekomendatsii-psikhicheskie-i-povedencheskie-rasstroistva-vyzvannye-upotrebleniem-alkogolja_2/"
+                },
+                {
+                    "title": "лечение",
+                    "url": "https://www.consultant.ru/document/cons_doc_LAW_476921/fc977c73a013503865d8a3b667f64bcd40ae37eb/"
+                },
+                {
+                    "title": "показания к госпитализации",
+                    "url": "https://www.consultant.ru/document/cons_doc_LAW_476921/a7ee7c667ee708895766e67586dce08ae8fba9b6/"
+                },
+                {
+                    "title": "раздел 6.1 «Показания для госпитализации»",
+                    "url": "https://www.consultant.ru/document/cons_doc_LAW_476921/e6e9c45021da913782f8252a32bfcf72d285e18c/"
+                },
+                {
+                    "title": "раздел 2.3 «Лабораторные диагностические исследования»",
+                    "url": "https://www.consultant.ru/document/cons_doc_LAW_476921/dd17be47b43c82f7f5712c6b201c0dda04c210b4/"
+                },
+                {
+                    "title": "критерии оценки качества медицинской помощи",
+                    "url": "https://www.consultant.ru/document/cons_doc_LAW_476921/08ca164b4ede1d6d52f92492e5760879bbe5796b/"
+                }
+            ]
+        },
+        {
+            "title": "National Institute for Health and Care Excellence (NICE). Intravenous fluid therapy in adults in hospital (CG174). 2013, обновлено в 2017 г. Разделы 1.1, 1.2, 1.4, 1.5.",
+            "url": "https://www.nice.org.uk/guidance/cg174/chapter/Recommendations",
+            "links": [
+                {
+                    "title": "текст в NCBI Bookshelf",
+                    "url": "https://www.ncbi.nlm.nih.gov/books/NBK554180/"
+                }
+            ]
+        },
+        {
+            "title": "Sodium Chloride Injection, USP. DailyMed / U.S. National Library of Medicine, 2022. Разделы Warnings: Electrolyte Imbalances, Fluid Overload; Precautions: Patients with Severe Renal Impairment (инструкция препарата в США).",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2fae04e3-20b1-4b8c-b1fb-646b384836f1",
+            "links": []
+        },
+        {
+            "title": "American Society of Addiction Medicine (ASAM). The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management. 2020. Разделы I–V, VII. Карманное руководство:",
+            "url": "https://eguideline.guidelinecentral.com/i/1254278-alcohol-withdrawal-management/3",
+            "links": [
+                {
+                    "title": "II.1–II.6",
+                    "url": "https://eguideline.guidelinecentral.com/i/1254278-alcohol-withdrawal-management/5"
+                },
+                {
+                    "title": "II.16–II.19",
+                    "url": "https://eguideline.guidelinecentral.com/i/1254278-alcohol-withdrawal-management/7"
+                },
+                {
+                    "title": "III.1–III.3",
+                    "url": "https://eguideline.guidelinecentral.com/i/1254278-alcohol-withdrawal-management/8"
+                },
+                {
+                    "title": "IV.1–IV.5",
+                    "url": "https://eguideline.guidelinecentral.com/i/1254278-alcohol-withdrawal-management/13"
+                },
+                {
+                    "title": "IV.13–IV.14",
+                    "url": "https://eguideline.guidelinecentral.com/i/1254278-alcohol-withdrawal-management/15"
+                },
+                {
+                    "title": "IV.20–IV.25",
+                    "url": "https://eguideline.guidelinecentral.com/i/1254278-alcohol-withdrawal-management/17"
+                },
+                {
+                    "title": "VII.5–VII.8",
+                    "url": "https://eguideline.guidelinecentral.com/i/1254278-alcohol-withdrawal-management/30"
+                },
+                {
+                    "title": "VII.21–VII.29",
+                    "url": "https://eguideline.guidelinecentral.com/i/1254278-alcohol-withdrawal-management/33"
+                },
+                {
+                    "title": "официальная страница руководства",
+                    "url": "https://www.asam.org/quality-care/clinical-guidelines/alcohol-withdrawal-management-guideline/"
+                }
+            ]
+        },
+        {
+            "title": "NHS. Alcohol poisoning. Разделы Symptoms; Immediate action required.",
+            "url": "https://www.nhs.uk/conditions/alcohol-poisoning/",
+            "links": []
+        },
+        {
+            "title": "МЧС России. Как правильно вызвать скорую?",
+            "url": "https://mchs.gov.ru/deyatelnost/bezopasnost-grazhdan/kak-pravilno-vyzvat-skoruyu_5",
+            "links": []
+        },
+        {
+            "title": "Baxter Healthcare Corporation. Dextrose Injection. DailyMed / U.S. National Library of Medicine, 2026. Разделы 4, 5.2, 5.3 (инструкция препарата в США).",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3bb406a9-f5cb-403a-b1bb-5c4facbea3d5",
+            "links": []
+        },
+        {
+            "title": "NICE. Drug allergy: diagnosis and management (CG183). 2014. Разделы 1.2–1.4.",
+            "url": "https://www.nice.org.uk/guidance/CG183/chapter/recommendations",
+            "links": []
+        },
+        {
+            "title": "NHS. Anaphylaxis. Разделы Symptoms of anaphylaxis; Immediate action required.",
+            "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+            "links": []
+        },
+        {
+            "title": "MedlinePlus Medical Encyclopedia / U.S. National Library of Medicine. Respiratory acidosis. Разделы Causes, Symptoms, Prevention.",
+            "url": "https://medlineplus.gov/ency/article/000092.htm",
+            "links": []
+        },
+        {
+            "title": "Centers for Disease Control and Prevention (CDC). Guidelines for the Prevention of Intravascular Catheter-Related Infections (2011): Summary of Recommendations. Обновление страницы: 28.02.2024. Разделы о периферических венозных катетерах.",
+            "url": "https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infections/summary-recommendations.html",
+            "links": []
+        },
+        {
+            "title": "Gloucestershire Hospitals NHS Foundation Trust. Peripheral intravenous (IV) cannula. Памятка GHPI0935_07_25, 2025.",
+            "url": "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/peripheral-intravenous-iv-cannula/",
+            "links": []
+        },
+        {
+            "title": "Perez S. R. S., Keijzers G., Steele M., Byrnes J., Scuffham P. A. Intravenous 0.9% sodium chloride therapy does not reduce length of stay of alcohol-intoxicated patients in the emergency department: a randomised controlled trial. Emergency Medicine Australasia. 2013;25(6):527–534. DOI: 10.1111/1742-6723.12151.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24308613/",
+            "links": [
+                {
+                    "title": "аннотация в репозитории Bond University",
+                    "url": "https://research.bond.edu.au/en/publications/intravenous-09-sodium-chloride-therapy-does-not-reduce-length-of-/"
+                }
+            ]
+        },
+        {
+            "title": "Li J., Mills T., Erato R. Intravenous saline has no effect on blood ethanol clearance. The Journal of Emergency Medicine. 1999;17(1):1–5. DOI: 10.1016/S0736-4679(98)00120-6.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9950378/",
+            "links": [
+                {
+                    "title": "аннотация журнала",
+                    "url": "https://www.jem-journal.com/article/S0736-4679%2898%2900120-6/abstract"
+                }
+            ]
+        },
+        {
+            "title": "NICE. Head injury: assessment and early management (NG232). 2023. Рекомендации 1.2.2–1.2.4, 1.4.2.",
+            "url": "https://www.nice.org.uk/guidance/ng232/chapter/recommendations",
+            "links": [
+                {
+                    "title": "текст в NCBI Bookshelf",
+                    "url": "https://www.ncbi.nlm.nih.gov/books/NBK592586/"
+                }
+            ]
+        },
+        {
+            "title": "LaHood A. J., Kok S. J. Ethanol Toxicity. StatPearls / NCBI Bookshelf. Версия от 21.06.2023. Разделы Evaluation; Treatment / Management.",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK557381/?report=reader",
+            "links": []
+        },
+        {
+            "title": "Department of Health and Social Care (UK). Clinical guidelines for alcohol treatment. 11. Community based medically assisted withdrawal. 2025, обновлено 17.04.2026. Разделы 11.1, 11.5.4–11.5.5, 11.6.1, 11.7.2.",
+            "url": "https://www.gov.uk/guidance/clinical-guidelines-for-alcohol-treatment/11-community-based-medically-assisted-withdrawal",
+            "links": []
+        }
+    ],
+    "faq_title": "Частые вопросы",
+    "faq": [
+        {
+            "question": "Можно ли ставить капельницу при диабете?",
+            "answer": "<p>Диабет сам по себе не запрещает все инфузии. Врач учитывает уровень глюкозы и подбирает состав раствора по показаниям.</p>"
+        },
+        {
+            "question": "Если в прошлый раз перенёс хорошо, значит ли это, что сейчас тоже безопасно?",
+            "answer": "<p>Нет. Тяжесть отмены, работа сердца и почек и принимаемые лекарства могли измениться — врач оценивает состояние заново.</p>"
+        }
+    ],
+    "services": [
+        "/uslugi/kapelnitsa/ot-zapoya/",
+        "/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/"
+    ],
+    "specialist": "paramonov-sergey-vladimirovich"
+}

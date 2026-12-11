@@ -103,7 +103,23 @@ if (!empty($outreachFaq) && is_string($headJsonLd)) {
     ];
     $headJsonLd = json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_THROW_ON_ERROR);
 }
-$headStylesheet = is_scalar($page['stylesheet_href'] ?? null) ? (string) $page['stylesheet_href'] : '';
+$headNormalizeAssetHref = static function (string $href): string {
+    if ($href === '' || str_starts_with($href, '/')) {
+        return $href;
+    }
+    if (preg_match('#^(?:\.\./)+assets/(.+)$#', $href, $match) === 1) {
+        return '/assets/' . $match[1];
+    }
+    if (str_starts_with($href, 'assets/')) {
+        return '/' . $href;
+    }
+
+    return $href;
+};
+$headStylesheet = is_scalar($page['stylesheet_href'] ?? null) ? $headNormalizeAssetHref((string) $page['stylesheet_href']) : '';
+if (is_scalar($page['icon_href'] ?? null)) {
+    $page['icon_href'] = $headNormalizeAssetHref((string) $page['icon_href']);
+}
 if ($headStylesheet !== '') {
     $headStylesheet .= (str_contains($headStylesheet, '?') ? '&' : '?') . 'v=global-h2-20261109-1&v=other-dependencies-20261109-1&v=requisites-download-20261110-1&v=home-help-price-wrap-20261111-1&v=locations-sticky-20261111-1&v=stats-icons-20261111-1&v=consult-form-20261127-1';
     if ($headIsServiceRoute) {
@@ -142,7 +158,7 @@ if ($headStylesheet !== '') {
     <link rel="stylesheet" href="/assets/css/components/specialist.css">
 <?php endif ?>
 <?php if (!empty($blogSelections)): ?>
-    <link rel="stylesheet" href="/assets/css/blog/blog.css">
+    <link rel="stylesheet" href="/assets/css/blog/blog.css?v=service-blog-20261211-2">
     <link rel="stylesheet" href="/assets/outreach-reference/fonts/phosphor/regular/style.css">
 <?php endif ?>
 <?php if (isset($blogJsonLd)) { require __DIR__ . '/../blog/head.php'; } ?>

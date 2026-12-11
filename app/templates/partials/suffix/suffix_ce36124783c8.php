@@ -88,7 +88,7 @@
 
     
 
-    <script type="module" src="assets/js/main.js?v=consult-form-20261127-1"></script>
+    <script type="module" src="/assets/js/main.js?v=consult-form-20261127-1"></script>
 
     <div class="lightbox" data-lightbox hidden>
       <div

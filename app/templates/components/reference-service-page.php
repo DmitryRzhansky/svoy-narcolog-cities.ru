@@ -1189,6 +1189,72 @@ foreach (['hero--service' => $careSigns, 'home-help-pricing' => $careDetails] as
     [$markup, $section] = $extractSectionByClass($referenceMarkup, $anchor, $slot);
     if ($section !== '') $referenceMarkup = str_replace($slot, $section . $addition, $markup);
 }
+$blogEmbedMarkup = '';
+if (is_array($serviceContent ?? null)) {
+    $blogPickSections = is_array($serviceContent['blog_pick_sections'] ?? null) ? $serviceContent['blog_pick_sections'] : [];
+    $hasCatalogServicePicks = !empty($blogSelections['service']);
+    if ($blogPickSections || $hasCatalogServicePicks) {
+        if (!class_exists(BlogCatalog::class, false)) {
+            require_once dirname(__DIR__, 2) . '/blog/BlogController.php';
+        }
+        require_once __DIR__ . '/../blog/service-picks.php';
+        $blogPickCatalog = new BlogCatalog(dirname(__DIR__, 2) . '/data/blog');
+        if ($blogPickSections) {
+            $blogServiceSections = blogBuildServicePickSections($serviceContent, $blogPickCatalog);
+            ob_start();
+            require __DIR__ . '/../blog/related-service-sections.php';
+            $blogEmbedMarkup = (string) ob_get_clean();
+        } else {
+            $pickSlugs = is_array($serviceContent['blog_pick_slugs'] ?? null) ? $serviceContent['blog_pick_slugs'] : [];
+            if ($pickSlugs) {
+                $picked = [];
+                foreach ($pickSlugs as $pickSlug) {
+                    if (!is_string($pickSlug) || $pickSlug === '') {
+                        continue;
+                    }
+                    $pickedArticle = $blogPickCatalog->find($pickSlug);
+                    if (is_array($pickedArticle)) {
+                        $picked[] = $pickedArticle;
+                    }
+                }
+            } else {
+                $picked = $blogSelections['service'];
+            }
+            if ($picked) {
+                $blogSelections['service'] = $picked;
+                if (is_scalar($serviceContent['blog_pick_title'] ?? null) && trim((string) $serviceContent['blog_pick_title']) !== '') {
+                    $blogSelections['service_title'] = trim((string) $serviceContent['blog_pick_title']);
+                }
+                if (is_scalar($serviceContent['blog_pick_intro'] ?? null) && trim((string) $serviceContent['blog_pick_intro']) !== '') {
+                    $blogSelections['service_intro'] = trim((string) $serviceContent['blog_pick_intro']);
+                }
+                ob_start();
+                require __DIR__ . '/../blog/related.php';
+                $blogEmbedMarkup = (string) ob_get_clean();
+            }
+        }
+        if ($blogEmbedMarkup !== '') {
+            echo '<link rel="stylesheet" href="/assets/css/blog/blog.css?v=service-blog-20261211-2">' . "\n";
+            $referenceWithBlog = preg_replace(
+                '~(<section\b(?=[^>]*\bclass="[^"]*\bservice-related\b)(?![^>]*\bservice-related--supplement\b)[^>]*>.*?</section>\s*)~si',
+                '$1' . $blogEmbedMarkup,
+                $referenceMarkup,
+                1
+            );
+            if (is_string($referenceWithBlog) && $referenceWithBlog !== $referenceMarkup) {
+                $referenceMarkup = $referenceWithBlog;
+            } else {
+                $referenceMarkup = preg_replace(
+                    '~(<section\b(?=[^>]*\bclass="[^"]*\bfaq\b)[^>]*>)~i',
+                    $blogEmbedMarkup . '$1',
+                    $referenceMarkup,
+                    1
+                ) ?? $referenceMarkup;
+            }
+        }
+    }
+}
+
 $mainClass = $isOutreach ? 'service-page service-page--outreach' : 'service-page service-page--adapted';
 echo '<main id="content" class="' . $referenceEscape($mainClass) . '">' . "\n" . $referenceMarkup . "\n</main>\n";
 echo "\n<script type=\"module\" src=\"/assets/js/modules/service-outreach-rich.js?v=clinic-slider-20261109-3\"></script>\n";

@@ -1,9 +1,11 @@
 export function initReviewsSlider() {
   const root = document.querySelector("[data-reviews]");
 
-  if (!root) {
+  if (!root || root.dataset.reviewsSliderInitialized === "true") {
     return;
   }
+
+  root.dataset.reviewsSliderInitialized = "true";
 
   const track = root.querySelector("[data-reviews-track]");
   const prevButton = root.querySelector("[data-reviews-prev]");

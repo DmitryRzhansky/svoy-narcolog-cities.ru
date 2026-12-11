@@ -61,8 +61,26 @@ function initOutreachTabs() {
   });
 }
 
+function placeServiceBlogAfterRelated() {
+  const main = document.querySelector("main#content.service-page--outreach");
+  if (!main) return;
+  const related = main.querySelector("section.service-related:not(.service-related--supplement)");
+  if (!related) return;
+  const blogSections = [...main.querySelectorAll("section.blog-related--service")];
+  if (!blogSections.length) return;
+  let anchor = related;
+  blogSections.forEach((section) => {
+    if (section.parentElement !== main) return;
+    if (section.previousElementSibling !== anchor) {
+      anchor.after(section);
+    }
+    anchor = section;
+  });
+}
+
 function initServiceOutreach() {
   reorderOutreachSections();
+  placeServiceBlogAfterRelated();
   moveLocationSectionsIntoTabs();
   initDispatchSliders();
   initOutreachTabs();

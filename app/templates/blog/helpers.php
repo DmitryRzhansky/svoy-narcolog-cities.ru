@@ -56,3 +56,14 @@ function blogIcon(string $icon): string
     $name = preg_match('/^[a-z0-9-]+$/D', $icon) ? $icon : 'check-circle';
     return '<span class="blog-icon ph ph-' . $name . '" aria-hidden="true"></span>';
 }
+
+function blogServiceLandingHeading(string $title): string
+{
+    if (preg_match('/^(.*\s)(запоя)(\s*)$/iu', $title, $match) === 1) {
+        return blogEscape($match[1])
+            . '<span class="title-accent">' . blogEscape($match[2]) . '</span>'
+            . blogEscape($match[3]);
+    }
+
+    return blogEscape($title);
+}

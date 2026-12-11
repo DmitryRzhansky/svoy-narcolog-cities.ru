@@ -1,0 +1,673 @@
+/* Визуальный слой для трёх статей о капельнице после запоя — текст не трогаем, только оболочка */
+
+.nova-kapelnitsa {
+  --nova-accent: #0975a6;
+  --nova-soft: #e8f4fa;
+  --nova-warm: #fff6f0;
+  --nova-icon-fill: #064d6f;
+  --nova-icon-surface: #ffffff;
+  --nova-icon-ring: #2fa3c8;
+}
+
+.nova-kapelnitsa .clinical-icon {
+  color: var(--nova-icon-fill);
+  background-color: currentColor;
+}
+
+/* Сброс маски «стрелки» из guide.css — у каждого значка свой SVG */
+.nova-kapelnitsa .clinical-icon.ic-clock {
+  mask: url('/assets/icons/clock.svg') center / contain no-repeat;
+  -webkit-mask: url('/assets/icons/clock.svg') center / contain no-repeat;
+}
+
+.nova-kapelnitsa .clinical-icon.ic-ambulance {
+  mask: url('/assets/icons/ambulance.svg') center / contain no-repeat;
+  -webkit-mask: url('/assets/icons/ambulance.svg') center / contain no-repeat;
+}
+
+.nova-kapelnitsa .clinical-icon.ic-drop {
+  mask: url('/assets/icons/drop.svg') center / contain no-repeat;
+  -webkit-mask: url('/assets/icons/drop.svg') center / contain no-repeat;
+}
+
+.nova-kapelnitsa .clinical-icon.ic-heart {
+  mask: url('/assets/icons/heart.svg') center / contain no-repeat;
+  -webkit-mask: url('/assets/icons/heart.svg') center / contain no-repeat;
+}
+
+.nova-kapelnitsa .clinical-icon.ic-first-aid-kit {
+  mask: url('/assets/icons/first-aid-kit.svg') center / contain no-repeat;
+  -webkit-mask: url('/assets/icons/first-aid-kit.svg') center / contain no-repeat;
+}
+
+.nova-kapelnitsa .clinical-icon.ic-hospital {
+  mask: url('/assets/icons/hospital.svg') center / contain no-repeat;
+  -webkit-mask: url('/assets/icons/hospital.svg') center / contain no-repeat;
+}
+
+.nova-kapelnitsa > .nova-intro {
+  display: grid;
+  gap: 1.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.nova-chapter {
+  margin: 2.5rem 0 2rem;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.nova-chapter > h2 {
+  display: block;
+  margin-bottom: 1.35rem !important;
+  margin-top: 0 !important;
+  padding: 0;
+  border: 0;
+}
+
+.nova-chapter > h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0;
+  border: 0;
+}
+
+.nova-chapter > p {
+  margin: 1.15rem 0;
+  line-height: 1.68;
+}
+
+.nova-panel-stack {
+  display: grid;
+  gap: 1rem;
+  margin: 1.35rem 0 1.5rem;
+}
+
+.nova-panel {
+  position: relative;
+  margin: 0;
+  padding: 1.2rem 1.25rem 1.2rem 4.35rem;
+  border: 1px solid #c5dfea;
+  border-radius: 18px;
+  background: #fff;
+  line-height: 1.62;
+  box-shadow: 0 6px 22px #153d5108;
+}
+
+.nova-panel::before {
+  content: "";
+  position: absolute;
+  left: 1.15rem;
+  top: 1.25rem;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 14px;
+  background: var(--nova-icon-surface);
+  border: 1px solid #8ecce0;
+  box-shadow: 0 3px 10px #064d6f1a;
+}
+
+.nova-panel::after {
+  content: "";
+  position: absolute;
+  left: 1.78rem;
+  top: 1.88rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: var(--nova-icon-fill);
+  -webkit-mask: center / 100% no-repeat;
+  mask: center / 100% no-repeat;
+}
+
+.nova-panel--symptoms::after {
+  mask-image: url('/assets/icons/heart.svg');
+}
+
+.nova-panel--timeline::after {
+  mask-image: url('/assets/icons/clock.svg');
+}
+
+.nova-panel--meds::after {
+  mask-image: url('/assets/icons/drop.svg');
+}
+
+.nova-panel--goal::after {
+  mask-image: url('/assets/icons/first-aid-kit.svg');
+}
+
+.nova-panel--intox::after {
+  mask-image: url('/assets/icons/drop.svg');
+}
+
+.nova-panel--sedative::after {
+  mask-image: url('/assets/icons/heart.svg');
+}
+
+.nova-panel--beer::after {
+  mask-image: url('/assets/icons/drop.svg');
+}
+
+.nova-panel--relapse::after {
+  mask-image: url('/assets/icons/clock.svg');
+}
+
+.nova-panel--study::after {
+  mask-image: url('/assets/icons/first-aid-kit.svg');
+}
+
+.nova-panel--disulfiram::after {
+  mask-image: url('/assets/icons/hospital.svg');
+}
+
+.nova-panel-stack .nova-panel--auto:nth-child(4n + 1)::after {
+  mask-image: url('/assets/icons/heart.svg');
+}
+
+.nova-panel-stack .nova-panel--auto:nth-child(4n + 2)::after {
+  mask-image: url('/assets/icons/clock.svg');
+}
+
+.nova-panel-stack .nova-panel--auto:nth-child(4n + 3)::after {
+  mask-image: url('/assets/icons/drop.svg');
+}
+
+.nova-panel-stack .nova-panel--auto:nth-child(4n + 4)::after {
+  mask-image: url('/assets/icons/first-aid-kit.svg');
+}
+
+.nova-panel > p {
+  margin: 0;
+}
+
+.nova-series {
+  margin: 2.25rem 0 1.5rem;
+  padding: clamp(1.15rem, 2.8vw, 1.65rem);
+  border: 1px solid #b5dce9;
+  border-radius: 20px;
+  background: #f7fbfe;
+  line-height: 1.55;
+}
+
+.nova-series__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  color: #0c3d56;
+}
+
+.nova-series__list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nova-series__list li {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 48rem) {
+  .nova-series__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.nova-series__cover {
+  flex: none;
+  width: 8.5rem;
+  height: 4.75rem;
+  object-fit: cover;
+  object-position: left top;
+  border-radius: 10px;
+  border: 1px solid #c5dfea;
+  background: #e8f4fa;
+}
+
+.nova-series__card {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.95rem;
+  width: 100%;
+  min-height: 6.25rem;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid #c5dfea;
+  border-radius: 16px;
+  background: #fff;
+  color: #073d5c !important;
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: 0 4px 16px #153d510a;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.nova-series__card:hover,
+.nova-series__card:focus-visible {
+  border-color: var(--nova-icon-ring);
+  box-shadow: 0 8px 22px #153d5118;
+  transform: translateY(-1px);
+  color: #095f8e !important;
+  text-decoration: none;
+}
+
+.nova-series__icon {
+  flex: none;
+  width: 3.35rem;
+  height: 3.35rem;
+  padding: 0.72rem;
+  box-sizing: border-box;
+  border-radius: 15px;
+  background: var(--nova-icon-surface);
+  border: 1px solid #7ec0dc;
+  box-shadow: 0 3px 12px #064d6f22;
+  color: var(--nova-icon-fill);
+}
+
+.nova-series__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.nova-series__hint {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #4a7084;
+}
+
+.nova-series__name {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1.02rem;
+  line-height: 1.38;
+  color: #0c3d56;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+  text-wrap: pretty;
+}
+
+.nova-related {
+  margin: 1.75rem 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.nova-related .nova-series__card {
+  min-height: 5.75rem;
+}
+
+.article-prose .nova-series__card:any-link,
+.article-prose .nova-series__card .nova-series__hint,
+.article-prose .nova-series__card .nova-series__name {
+  text-decoration: none;
+}
+
+.article-prose .nova-series__card:any-link:hover .nova-series__name,
+.article-prose .nova-series__card:any-link:focus-visible .nova-series__name {
+  text-decoration: none;
+}
+
+.nova-series__card .read-arrow {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--nova-icon-fill);
+}
+
+.nova-kapelnitsa .visit-box--nova {
+  position: relative;
+  overflow: hidden;
+  margin-top: 1.5rem;
+}
+
+.nova-kapelnitsa .visit-box--nova::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: 0.5rem;
+  bottom: -2rem;
+  width: 12.5rem;
+  height: 12.5rem;
+  pointer-events: none;
+  opacity: 0.34;
+  background: url('/assets/icons/ambulance.svg') center / contain no-repeat;
+  filter: opacity(0.85) drop-shadow(0 0 0 #075981);
+}
+
+@media (min-width: 40rem) {
+  .nova-kapelnitsa .visit-box--nova::before {
+    right: 1.5rem;
+    bottom: -1.5rem;
+    width: 13.5rem;
+    height: 13.5rem;
+    opacity: 0.38;
+  }
+}
+
+.nova-kapelnitsa .visit-box--nova > div,
+.nova-kapelnitsa .visit-box--nova a {
+  position: relative;
+  z-index: 1;
+}
+
+.nova-kapelnitsa .visit-box--nova > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nova-kapelnitsa--flow .nova-panel--auto {
+  display: contents;
+}
+
+.nova-kapelnitsa--flow .nova-chapter > p,
+.nova-kapelnitsa--flow .nova-chapter p {
+  margin: 1.1rem 0;
+  line-height: 1.68;
+}
+
+.nova-kapelnitsa--flow .visit-alert,
+.nova-kapelnitsa--flow .visit-grounds,
+.nova-kapelnitsa--flow .decision-map,
+.nova-kapelnitsa--flow .guide-scroll {
+  margin: 1.75rem 0;
+}
+
+.nova-kapelnitsa--flow .nova-intro > p:first-of-type {
+  font-size: 1.06rem;
+}
+
+.nova-kapelnitsa--ledger .guide-scroll {
+  box-shadow: 0 8px 28px #153d5110;
+}
+
+.nova-kapelnitsa--ledger .visit-grounds {
+  background: #f7fbfe;
+}
+
+.blog article:has(.nova-kapelnitsa) .blog-cover {
+  object-position: var(--nova-cover-position, 68% 44%);
+}
+
+.blog article:has(.nova-kapelnitsa) > header > h1 {
+  text-wrap: balance;
+  max-width: 22em;
+}
+
+@media (max-width: 40rem) {
+  .blog article:has(.nova-kapelnitsa) .blog-cover {
+    object-position: 90% 46% !important;
+  }
+}
+
+.nova-kapelnitsa .visit-grounds {
+  background: #fff;
+  border-radius: 18px;
+  padding: 0.5rem 1.15rem 1.15rem;
+  border: 1px solid #c9e3ed;
+  margin: 1.75rem 0;
+}
+
+.nova-kapelnitsa .visit-consultation {
+  margin: 1.75rem 0;
+  padding: clamp(1.15rem, 3vw, 1.75rem);
+}
+
+.nova-kapelnitsa .visit-consultation > p {
+  margin: 0.65rem 0 1rem;
+}
+
+.nova-kapelnitsa .prep-list {
+  background: #fff;
+  margin: 0.5rem 0 0;
+  padding: 0.35rem 1rem 0.75rem;
+}
+
+.prep-list--check .prep-list__label {
+  display: grid;
+  grid-template-columns: 1.35rem 1fr;
+  gap: 0.85rem 1rem;
+  align-items: start;
+  cursor: pointer;
+}
+
+.prep-list--check .prep-list__check {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.2rem;
+  accent-color: #0975a6;
+  cursor: pointer;
+}
+
+.prep-list--check .clinical-icon {
+  display: none;
+}
+
+.nova-kapelnitsa .prep-list li {
+  padding: 1.1rem 0 1.15rem;
+  line-height: 1.58;
+}
+
+.nova-kapelnitsa .prep-list--check li {
+  padding: 1.05rem 0 1.1rem;
+}
+
+.nova-kapelnitsa .prep-list li strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1.05rem;
+  color: #0c3d56;
+}
+
+.nova-kapelnitsa .prep-list .clinical-icon {
+  top: 1.1rem;
+  left: 0.1rem;
+  width: 2.65rem;
+  height: 2.65rem;
+  padding: 0.45rem;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: var(--nova-icon-surface);
+  border: 1px solid #8ecce0;
+  box-shadow: 0 2px 8px #064d6f18;
+  color: var(--nova-icon-fill);
+}
+
+.nova-kapelnitsa .prep-list li sup {
+  display: block;
+  margin-top: 0.55rem;
+  line-height: 1.4;
+}
+
+.nova-kapelnitsa .prep-list li .blog-citation {
+  white-space: normal;
+}
+
+.nova-kapelnitsa .guide-scroll {
+  border-radius: 18px;
+  border: 1px solid #c5dfea;
+  background: #fff;
+  margin: 1.5rem 0;
+}
+
+.nova-pull,
+.nova-callout {
+  position: relative;
+  margin: 1.35rem 0 1.6rem;
+  padding: 1.2rem 1.35rem 1.2rem 4.25rem;
+  border: 1px solid #e0d4c8;
+  border-radius: 18px;
+  background: #fff9f4;
+  font-size: 1.05rem;
+  font-weight: 550;
+  line-height: 1.58;
+  color: #3d2e24;
+  overflow: hidden;
+}
+
+.nova-pull::before,
+.nova-callout::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  translate: 0 -50%;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #e8cdb8;
+  box-shadow: 0 2px 8px #5a3a2214;
+  mask: url('/assets/icons/first-aid-kit.svg') center / 58% no-repeat;
+  -webkit-mask: url('/assets/icons/first-aid-kit.svg') center / 58% no-repeat;
+  background-color: var(--nova-icon-fill);
+}
+
+.nova-kapelnitsa .decision-map {
+  display: block;
+  margin: 1.5rem 0 1.75rem;
+  padding: 0.25rem 1.15rem 0.75rem;
+  border-radius: 18px;
+  background: #eef7fc;
+  border: 1px solid #c5dfea;
+}
+
+.nova-kapelnitsa .decision-map > strong {
+  display: block;
+  margin: 0.85rem 0 0.35rem;
+  font-size: 1.12rem;
+  color: #0c3d56;
+}
+
+.nova-kapelnitsa .decision-card {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: 0.85rem 1rem;
+  align-items: start;
+  padding: 0.95rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-top: 1px solid #c5dfea;
+}
+
+.nova-kapelnitsa .decision-card:first-of-type {
+  border-top: 0;
+}
+
+.nova-kapelnitsa .decision-card__icon {
+  width: 2.65rem;
+  height: 2.65rem;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background-color: var(--nova-icon-fill);
+  border: 1px solid #8ecce0;
+  -webkit-mask: center / 72% no-repeat;
+  mask: center / 72% no-repeat;
+}
+
+.nova-kapelnitsa .decision-card__icon.ic-drop {
+  -webkit-mask-image: url('/assets/icons/drop.svg');
+  mask-image: url('/assets/icons/drop.svg');
+}
+
+.nova-kapelnitsa .decision-card__icon.ic-heart {
+  -webkit-mask-image: url('/assets/icons/heart.svg');
+  mask-image: url('/assets/icons/heart.svg');
+}
+
+.nova-kapelnitsa .decision-card__icon.ic-hospital {
+  -webkit-mask-image: url('/assets/icons/hospital.svg');
+  mask-image: url('/assets/icons/hospital.svg');
+}
+
+.nova-kapelnitsa .decision-card__body strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1.03rem;
+  color: #0c3d56;
+}
+
+.nova-kapelnitsa .decision-card__body p {
+  margin: 0;
+  line-height: 1.55;
+  color: #2f5062;
+}
+
+.nova-kapelnitsa .urgent-note,
+.nova-kapelnitsa .visit-alert {
+  margin: 1.5rem 0;
+}
+
+.nova-kapelnitsa .urgent-note {
+  border-left: 0;
+  border-radius: 18px;
+}
+
+@media (max-width: 40rem) {
+  .nova-chapter {
+    margin: 1.75rem 0;
+    padding-left: 0.15rem;
+    padding-right: 0.15rem;
+    box-shadow: none;
+    background: transparent;
+  }
+  .nova-panel {
+    padding-left: 1.15rem;
+    padding-top: 3.5rem;
+  }
+  .nova-panel::before,
+  .nova-panel::after {
+    left: 1rem;
+    top: 1rem;
+  }
+  .nova-series__list {
+    grid-template-columns: 1fr;
+  }
+  .nova-chapter .visit-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .article-prose .nova-kapelnitsa .visit-box--nova {
+    margin: 1.35rem 0;
+    padding: 1.05rem 1.1rem 1.1rem;
+    gap: 0.85rem;
+    align-items: stretch;
+  }
+
+  .nova-kapelnitsa .visit-box--nova > div {
+    flex: 0 0 auto;
+    padding-right: 4.5rem;
+  }
+
+  .nova-kapelnitsa .visit-box--nova::before {
+    width: 4.5rem;
+    height: 4.5rem;
+    right: 0.55rem;
+    top: 0.75rem;
+    bottom: auto;
+    opacity: 0.26;
+  }
+
+  .blog .article-prose .nova-kapelnitsa .visit-box--nova a:any-link {
+    width: 100%;
+    justify-content: space-between;
+    box-sizing: border-box;
+    margin-top: 0.15rem;
+  }
+}

@@ -156,7 +156,8 @@ final class PageRenderer
         }
 
         $blogSelections = [];
-        if ($requestPath === '/vrachi/') {
+        if ($requestPath === '/vrachi/'
+            || preg_match('~\A/uslugi/kapelnitsa/ot-zapoya(?:/oblast/[a-z]+)?/\z~', $requestPath) === 1) {
             require_once __DIR__ . '/blog/BlogController.php';
             $blogSelections = (new BlogCatalog(__DIR__ . '/data/blog'))->selections($requestPath);
         }

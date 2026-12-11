@@ -12,10 +12,16 @@ $body = blogRenderQuotes($blog['body'], $article);
     <header>
       <?php if ($article['status'] === 'placeholder'): ?><span class="blog-badge">Материал готовится</span><?php endif ?>
       <h1><?= blogEscape($article['title']) ?></h1>
-      <img class="blog-cover" src="<?= blogEscape($article['cover']) ?>" alt="<?= blogEscape($article['cover_alt'] ?? '') ?>" width="<?= (int) ($article['cover_width'] ?? 1600) ?>" height="<?= (int) ($article['cover_height'] ?? 900) ?>" fetchpriority="high" decoding="async">
+      <?php
+        $coverStyle = '';
+        if (!empty($article['cover_object_position']) && is_string($article['cover_object_position'])) {
+            $coverStyle = ' style="object-position:' . blogEscape($article['cover_object_position']) . '"';
+        }
+      ?>
+      <img class="blog-cover" src="<?= blogEscape($article['cover']) ?>" alt="<?= blogEscape($article['cover_alt'] ?? '') ?>" width="<?= (int) ($article['cover_width'] ?? 1600) ?>" height="<?= (int) ($article['cover_height'] ?? 900) ?>" fetchpriority="high" decoding="async"<?= $coverStyle ?>>
       <?php require __DIR__ . '/credits.php'; ?>
     </header>
-    <?php if (!empty($article['summary'])): ?>
+    <?php if (!empty($article['summary']) && empty($article['summary_hide'])): ?>
       <section class="blog-summary">
         <h2 id="blog-summary">Краткая выжимка статьи</h2>
         <?php if (!empty($article['summary_lead'])): ?><p><?= $article['summary_lead'] ?></p><?php endif ?>

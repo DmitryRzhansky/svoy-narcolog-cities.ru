@@ -1,9 +1,11 @@
 export function initFaq() {
   const root = document.querySelector("[data-faq]");
 
-  if (!root) {
+  if (!root || root.dataset.faqInitialized === "true") {
     return;
   }
+
+  root.dataset.faqInitialized = "true";
 
   const items = Array.from(root.querySelectorAll("[data-faq-item]"));
 

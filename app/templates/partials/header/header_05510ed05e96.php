@@ -3,7 +3,7 @@
         <a class="header__logo" href="/" aria-label="Свой нарколог">
           <img
             class="header__mark"
-            src="../../../../assets/images/logo-mark.webp"
+            src="/assets/images/logo-mark.webp"
             alt=""
             width="71"
             height="92"
@@ -90,12 +90,12 @@
             <ul class="header__social">
               <li>
                 <a class="header__social-link header__social-link--brand" href="https://t.me/rehab_pro" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-                  <img src="../../../../assets/icons/telegram.svg" alt="" width="24" height="24">
+                  <img src="/assets/icons/telegram.svg" alt="" width="24" height="24">
                 </a>
               </li>
               <li>
                 <a class="header__social-link header__social-link--brand" href="https://wa.me/79854014382" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                  <img src="../../../../assets/icons/whatsapp.svg" alt="" width="24" height="24">
+                  <img src="/assets/icons/whatsapp.svg" alt="" width="24" height="24">
                 </a>
               </li>
             </ul>

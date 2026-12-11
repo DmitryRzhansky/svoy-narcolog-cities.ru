@@ -89,8 +89,6 @@
 
 
     <script type="module" src="/assets/js/main.js?v=consult-form-20261127-1"></script>
-
-    <script type="module" src="/assets/js/main.js?v=consult-form-20261127-1"></script>
       <script>
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href^="tel:"]');

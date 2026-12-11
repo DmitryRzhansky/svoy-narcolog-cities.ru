@@ -1,0 +1,186 @@
+{
+    "title": "Плохое состояние после капельницы от запоя: причины и что делать",
+    "meta_title": "Плохо после капельницы от запоя: сколько длится и когда нужна помощь",
+    "description": "Почему после капельницы от запоя может стать хуже, в том числе на следующий день. Сколько может длиться недомогание, что означают сонливость и изменения давления, когда вызывать скорую.",
+    "status": "published",
+    "published_at": "2026-12-10",
+    "updated_at": "2026-12-11",
+    "day_order": 5,
+    "author": "morozov-ruslan",
+    "reviewer": "paramonov-sergey-vladimirovich",
+    "cover": "/assets/images/blog/ploho-posle-kapelnitsy-ot-zapoya.webp",
+    "cover_alt": "Врач осматривает пациента при ухудшении самочувствия после капельницы от запоя.",
+    "cover_width": 1600,
+    "cover_height": 900,
+    "cover_object_position": "84% 50%",
+    "summary": [
+        "Почему после капельницы от запоя может стать хуже, в том числе на следующий день. Сколько может длиться недомогание, что означают сонливость и изменения давлени",
+        "Материал ориентирован на семьи в Шуе и Ивановской области: когда ждать улучшения нельзя и куда обратиться.",
+        "В тексте — сноски на клинические рекомендации и справочники; схему лечения подбирает врач."
+    ],
+    "summary_icons": [
+        "warning",
+        "stethoscope",
+        "book-open"
+    ],
+    "summary_hide": true,
+    "styles": [
+        "/assets/css/blog/guide.css",
+        "/assets/css/blog/nova-kapelnitsa.css"
+    ],
+    "scripts": [],
+    "sources": [
+        {
+            "title": "American Society of Addiction Medicine (ASAM). The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management. 2020. Краткое руководство:",
+            "url": "https://eguideline.guidelinecentral.com/i/1254278-alcohol-withdrawal-management/3",
+            "links": [
+                {
+                    "title": "I.8–I.9",
+                    "url": "https://eguideline.guidelinecentral.com/i/1254278-alcohol-withdrawal-management/4"
+                },
+                {
+                    "title": "II.1–II.6",
+                    "url": "https://eguideline.guidelinecentral.com/i/1254278-alcohol-withdrawal-management/5"
+                },
+                {
+                    "title": "IV.1–IV.5",
+                    "url": "https://eguideline.guidelinecentral.com/i/1254278-alcohol-withdrawal-management/13"
+                },
+                {
+                    "title": "IV.6–IV.11",
+                    "url": "https://eguideline.guidelinecentral.com/i/1254278-alcohol-withdrawal-management/14"
+                }
+            ]
+        },
+        {
+            "title": "ГУ МЧС России по Псковской области. Важно: о номерах телефонов вызова экстренных служб. 04.03.2025.",
+            "url": "https://60.mchs.gov.ru/deyatelnost/press-centr/novosti/5469897",
+            "links": []
+        },
+        {
+            "title": "Минздрав России. Приказ от 03.05.2024 № 220н «Об утверждении Порядка оказания первой помощи».",
+            "url": "https://www.consultant.ru/document/cons_doc_LAW_477698/ab7e0e5c6438ee774233426ee6df5ca635a58219/",
+            "links": [
+                {
+                    "title": "приложение 2",
+                    "url": "https://www.consultant.ru/document/cons_doc_LAW_477698/b3bff558c42175d685ba919d095586a664ff2f7d/"
+                }
+            ]
+        },
+        {
+            "title": "NHS. Alcohol poisoning. Разделы Symptoms, Immediate action required, Things you can do to help someone, Treatment. Проверено 04.06.2026.",
+            "url": "https://www.nhs.uk/conditions/alcohol-poisoning/",
+            "links": []
+        },
+        {
+            "title": "NHS. Heart attack.",
+            "url": "https://www.nhs.uk/conditions/heart-attack/",
+            "links": []
+        },
+        {
+            "title": "NHS. Symptoms of a stroke. Проверено 12.09.2024.",
+            "url": "https://www.nhs.uk/conditions/stroke/symptoms/",
+            "links": []
+        },
+        {
+            "title": "NHS. Vomiting blood. Проверено 18.08.2025.",
+            "url": "https://www.nhs.uk/symptoms/vomiting-blood/",
+            "links": []
+        },
+        {
+            "title": "NHS. Anaphylaxis. Симптомы и экстренная помощь.",
+            "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+            "links": []
+        },
+        {
+            "title": "DailyMed / National Library of Medicine. Diazepam injection, маркировка инъекционного препарата (США). Разделы Drug Interactions, Adverse Reactions.",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=52fc91f4-992f-47cb-a7d2-b26d74577481",
+            "links": []
+        },
+        {
+            "title": "NICE. Intravenous fluid therapy in adults in hospital (CG174). 2013, обновлено 05.05.2017. Рекомендации 1.1.2–1.1.8, 1.2.1–1.2.4, 1.4.3, 1.5.1–1.5.2.",
+            "url": "https://www.nice.org.uk/guidance/cg174/chapter/Recommendations",
+            "links": []
+        },
+        {
+            "title": "Российское общество психиатров. Психические и поведенческие расстройства, вызванные употреблением алкоголя. Синдром отмены алкоголя (алкогольное абстинентное состояние). Клинические рекомендации, 2024, ID 784_1. Разделы 1.1, 2, 3.1, 6.1–6.2.",
+            "url": "https://cr.minzdrav.gov.ru/preview-cr/784_1",
+            "links": [
+                {
+                    "title": "официальный текст",
+                    "url": "https://apicr.minzdrav.gov.ru/api.ashx?id=784_1&op=GetClinrecPdf"
+                },
+                {
+                    "title": "HTML-копия",
+                    "url": "https://legalacts.ru/doc/klinicheskie-rekomendatsii-psikhicheskie-i-povedencheskie-rasstroistva-vyzvannye-upotrebleniem-alkogolja_2/"
+                }
+            ]
+        },
+        {
+            "title": "Tiglao S. M., Meisenheimer E. S., Oh R. C. Alcohol Withdrawal Syndrome: Outpatient Management. American Family Physician. 2021;104(3):253–262. Диагностические критерии, таблицы 2–3, наблюдение и последующий контроль.",
+            "url": "https://www.aafp.org/afp/2021/0900/p253",
+            "links": []
+        },
+        {
+            "title": "Wood E. et al. Will This Hospitalized Patient Develop Severe Alcohol Withdrawal Syndrome? The Rational Clinical Examination Systematic Review. JAMA. 2018;320(8):825–833. DOI: 10.1001/jama.2018.10574.",
+            "url": "https://jamanetwork.com/journals/jama/article-abstract/2698497",
+            "links": [
+                {
+                    "title": "поправка 2019 г.",
+                    "url": "https://jamanetwork.com/journals/jama/fullarticle/2738525"
+                }
+            ]
+        },
+        {
+            "title": "American Heart Association. When To Call 911 About High Blood Pressure. Проверено 14.08.2025.",
+            "url": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/when-to-call-911-for-high-blood-pressure",
+            "links": []
+        },
+        {
+            "title": "NHS. Acute pancreatitis. Проверено 11.03.2026. Разделы Symptoms, Urgent advice, Immediate action required, Causes.",
+            "url": "https://www.nhs.uk/conditions/acute-pancreatitis/",
+            "links": []
+        },
+        {
+            "title": "Australian Commission on Safety and Quality in Health Care. Management of Peripheral Intravenous Catheters Clinical Care Standard. 2021. Quality statements 8 и 10.",
+            "url": "https://www.safetyandquality.gov.au/clinical-care-standards/management-peripheral-intravenous-catheters",
+            "links": []
+        },
+        {
+            "title": "Gloucestershire Hospitals NHS Foundation Trust. Peripheral intravenous (IV) cannula. GHPI0935_07_25, следующая проверка июль 2028. Разделы Please tell a member of staff и When will the cannula be removed?",
+            "url": "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/peripheral-intravenous-iv-cannula/",
+            "links": []
+        },
+        {
+            "title": "Resuscitation Council UK. Adult basic life support Guidelines. 2025. Разделы Recognising cardiac arrest, Alerting the ambulance service.",
+            "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+            "links": []
+        },
+        {
+            "title": "Российская ассоциация аллергологов и клинических иммунологов; Федерация анестезиологов и реаниматологов. Анафилактический шок. Клинические рекомендации, 2025, ID 263_2. Определение, разделы 1.6, 2, 3.1 (рекомендация 7).",
+            "url": "https://bazanpa.ru/minzdrav-rossii-klinicheskie-rekomendatsii-ot01012025-h6713297/",
+            "links": []
+        },
+        {
+            "title": "NHS. Stomach ache. Разделы Urgent advice и Immediate action required. Проверено 26.05.2023.",
+            "url": "https://www.nhs.uk/symptoms/stomach-ache/",
+            "links": []
+        }
+    ],
+    "faq_title": "Частые вопросы",
+    "faq": [
+        {
+            "question": "Нормально ли, если на второй день снова дрожат руки?",
+            "answer": "<p>Симптомы отмены могут возвращаться или усиливаться. Это не повод ждать без врача: сообщите специалисту и при опасных признаках вызывайте скорую.</p>"
+        },
+        {
+            "question": "Обязательно ли ставить вторую капельницу?",
+            "answer": "<p>Нет. Повторный осмотр нужен, чтобы выяснить причину жалоб; врач решает, какая помощь показана дальше.</p>"
+        }
+    ],
+    "services": [
+        "/uslugi/kapelnitsa/ot-zapoya/",
+        "/uslugi/kapelnitsa/ot-zapoya/oblast/shuya/"
+    ],
+    "specialist": "paramonov-sergey-vladimirovich"
+}
